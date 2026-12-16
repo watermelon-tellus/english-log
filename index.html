@@ -8,7 +8,7 @@
 <title>英文學習紀錄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B2540'/%3E%3Crect x='20' y='6' width='8' height='6' rx='2' fill='%2316968A'/%3E%3Crect x='20' y='14' width='8' height='6' rx='2' fill='%23E3A21A'/%3E%3Crect x='20' y='22' width='8' height='5' rx='2' fill='%23DD5A3E'/%3E%3Crect x='6' y='7' width='11' height='18' rx='2' fill='%23F6F7F4'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -32,13 +32,18 @@
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --page:#11151F; --paper:#181E2B; --ink:#E6E9F0; --ink-2:#B6BDCC; --ink-3:#8E96A9; --rule:#2D3446; --rule-soft:#232A3A;
-  --spine:#0B0E15; --spine-2:#20283C; --spine-ink:#AEB7CB;
-  --p1:#5B8DEB; --p3:#2E9CC4; --p4:#7282E0; --p7:#B27BD0; --ok:#45C08A; --warn:#E0A645; --bad:#F07A6E;
-  --on-ink:#11151F; --btn-hover:#FFFFFF; --tint:#232A3A; --hover:#ffffff0d; --sel:#232C42; --cell-hover:#1F2638; --dash:#3B4459;
-  --err-bd:#6B302A; --err-bg:#2E1A1A; --err-ink:#F3A79E; --bad-bg:#3A1E1C; --ok-bg:#16342A;
-  --ban-bg:#332B17; --ban-bd:#6B5622; --ban-ink:#F3D99A; --shadow:#00000099; --hl:#2F4A7A;
+  --page:#151412; --paper:#1D1C19; --ink:#EAE6DE; --ink-2:#BCB6AB; --ink-3:#8E887E; --rule:#34312C; --rule-soft:#272522;
+  --spine:#0E0D0C; --spine-2:#2A2824; --spine-ink:#B3ADA3;
+  --p1:#6F9CF2; --p2:#3DBBA5; --p3:#47AFD6; --p4:#9A96F2; --p5:#EDB441; --p6:#F07F61; --p7:#C88BE8;
+  --ok:#6DB68F; --warn:#D3A452; --bad:#E08A7C;
+  --on-ink:#151412; --btn-hover:#FFFFFF; --tint:#262421; --hover:#ffffff0a; --sel:#2B2925; --cell-hover:#232120; --dash:#45413B;
+  --err-bd:#5A3A33; --err-bg:#2A1F1C; --err-ink:#E9A898; --bad-bg:#33221F; --ok-bg:#1E2C24;
+  --ban-bg:#2B2519; --ban-bd:#57492A; --ban-ink:#E5D2A3; --shadow:#000000a6; --hl:#4A4232;
 }
+:root[data-theme="dark"] .btn:not(.ghost):not(.danger){background:var(--ink);border-color:var(--ink)}
+:root[data-theme="dark"] .panel, :root[data-theme="dark"] .rec, :root[data-theme="dark"] .vcell{box-shadow:none}
+:root[data-theme="dark"] .tabchip{background:color-mix(in srgb,var(--c) 24%,var(--paper));color:color-mix(in srgb,var(--c) 55%,white);border-bottom-color:var(--c)}
+:root[data-theme="dark"] .brand-mark{background:#E8E3DA}
 :root[data-theme="dark"] select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B6BDCC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 :root[data-theme="dark"] .thumb.dk, :root[data-theme="dark"] .pos{color:#fff}
 *{box-sizing:border-box}
@@ -57,7 +62,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100dvh}
 .spine{background:var(--spine);color:var(--spine-ink);position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;padding:26px 16px 18px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:18px;letter-spacing:.02em;padding:0 8px 26px}
-.brand-mark{width:26px;height:30px;border-radius:4px;background:var(--page);position:relative;flex:none}
+.brand-mark{width:26px;height:30px;border-radius:4px;background:#F2EFE8;position:relative;flex:none}
 .brand-mark i{position:absolute;right:-6px;width:8px;height:7px;border-radius:0 3px 3px 0}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--spine-ink);text-decoration:none;font-weight:500;transition:background .18s var(--ease),color .18s}
@@ -425,8 +430,8 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .btn .i{transition:transform .3s var(--ease)}
 .btn.ghost:hover{transform:translateY(-2px);border-color:var(--ink);background:var(--paper);box-shadow:0 8px 18px -12px var(--shadow)}
 .btn.ghost:active{transform:translateY(0)}
-.btn[data-act^="export"]:hover .i,.btn[data-act^="tpl"]:hover .i,.btn[data-act="exportJson"]:hover .i{animation:nudge-down .9s var(--ease) infinite}
-.btn[data-act^="import"]:hover .i{animation:nudge-up .9s var(--ease) infinite}
+.btn[data-act^="export"]:hover .i,.btn[data-act^="tpl"]:hover .i,.btn[data-act="exportJson"]:hover .i,.seg>button[data-act^="export"]:hover .i{animation:nudge-down .9s var(--ease) infinite}
+.btn[data-act^="import"]:hover .i,.seg>button[data-act^="import"]:hover .i{animation:nudge-up .9s var(--ease) infinite}
 @keyframes nudge-down{0%,100%{transform:translateY(0)}45%{transform:translateY(3px)}}
 @keyframes nudge-up{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.btn.ghost:hover{transform:none}.btn:hover .i{animation:none!important}}
@@ -443,6 +448,96 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .rec[data-rid]>summary{position:relative}
 .chips.groups{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 @media (max-width:760px){.pickbar{top:calc(58px + env(safe-area-inset-top,0px))}}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-h h3{margin:0}
+.optbar{position:static;margin:12px 0 4px}
+.opt.pickable{cursor:pointer;font:inherit;color:inherit}
+.opt.pickable[aria-pressed="true"]{background:var(--sel);border-color:var(--p1);box-shadow:inset 0 0 0 1px var(--p1)}
+.opt .sug{width:auto;height:auto;border-radius:4px;display:inline;color:var(--p1);font-size:12px;padding:0 4px;white-space:nowrap}
+.opt .sug:hover{background:var(--tint);color:var(--p1);text-decoration:underline}
+.opt.pickable{padding:3px 12px;background:var(--paper)}
+.histbtns{display:inline-flex;gap:6px}
+/* toolbar: grouped controls of different weights instead of a row of identical buttons */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb-sep{width:1px;height:24px;background:var(--rule)}
+.seg{display:inline-flex;align-items:stretch;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.seg>button{border:0;background:none;min-height:38px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:background .15s}
+.seg>button+button{border-left:1px solid var(--rule)}
+.seg>button:hover:not(:disabled){background:var(--tint)}
+.seg>button:disabled{color:var(--ink-3);opacity:.45;cursor:default}
+.seg>button .i{width:17px;height:17px}
+.seg .seg-l{display:inline-flex;align-items:center;padding:0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);background:var(--tint);border-right:1px solid var(--rule)}
+.tog{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:var(--r);border:1px solid transparent;background:none;color:var(--ink-2);font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.tog:hover{background:var(--tint);color:var(--ink)}
+.tog[aria-pressed="true"]{background:var(--sel);color:var(--ink);border-color:var(--p1);box-shadow:inset 0 0 0 1px var(--p1)}
+.tog .i{width:17px;height:17px}
+.readhint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--ink-2);margin:-10px 0 16px;padding:8px 12px;border-left:3px solid var(--p1);background:var(--tint);border-radius:0 8px 8px 0}
+.readhint .i{width:16px;height:16px;color:var(--p1)}
+/* reader */
+.reader header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.reader .bd{gap:18px}
+.rd-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rd-w{font-size:34px;font-weight:900;letter-spacing:-.015em;line-height:1.15;overflow-wrap:anywhere}
+.rd-m{font-size:20px;font-weight:700;line-height:1.5}
+.reader section{margin:0!important;padding:0;border:0}
+.reader section h3{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);margin-bottom:6px}
+.rd-t{white-space:pre-wrap;color:var(--ink-2);line-height:1.75;padding:12px 14px;background:var(--paper);border:1px solid var(--rule-soft);border-radius:10px}
+.reader footer{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;border-top:1px solid var(--rule)}
+.reader footer .r{display:flex;gap:8px}
+/* guide: text column + sticky side panel */
+.helpgrid{display:grid;grid-template-columns:minmax(0,72ch) minmax(240px,300px);gap:56px;align-items:start}
+.help-aside{display:flex;flex-direction:column;gap:16px;align-self:stretch}
+.help-aside .toc-v{position:sticky;top:24px}
+.aside-card{border:1px solid var(--rule);border-radius:12px;background:var(--paper);padding:16px 18px}
+.aside-card h3{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);margin-bottom:10px}
+.aside-card p{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.aside-dl{display:grid;gap:8px}.aside-dl .btn{justify-content:flex-start}
+.toc-v{display:grid;gap:2px}
+.toc-v a{display:flex;gap:10px;align-items:baseline;padding:5px 8px;margin:0 -8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.toc-v a span{font-size:11px;color:var(--ink-3);font-weight:700}
+.toc-v a:hover{background:var(--tint)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:13px;margin:0}
+.keys dd{margin:0;color:var(--ink-2)}
+kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;background:var(--page);color:var(--ink)}
+
+@media (min-width:1101px){.toc{display:none}}
+@media (max-width:1100px){.helpgrid{grid-template-columns:1fr;gap:28px}.help-aside .toc-v{display:none}}
+@media (max-width:760px){.toolbar{width:100%}.toolbar .btn{flex:1}.tb-sep{display:none}}
+/* palette */
+.themebtn{position:fixed;top:16px;right:18px;z-index:30;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);cursor:pointer;box-shadow:0 6px 16px -10px var(--shadow);transition:transform .2s var(--ease),color .15s,border-color .15s}
+.themebtn:hover{color:var(--ink);border-color:var(--ink-3);transform:rotate(-12deg)}
+.themebtn .i{width:20px;height:20px}
+.themepop{position:fixed;z-index:60;width:270px;padding:8px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);box-shadow:0 18px 40px -18px var(--shadow);display:grid;gap:2px}
+.themepop[hidden]{display:none}
+.tp-h{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);padding:6px 10px 4px}
+.themepop button{display:flex;align-items:center;gap:12px;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.themepop button:hover{background:var(--tint)}
+.themepop button[aria-checked="true"]{background:var(--sel);box-shadow:inset 0 0 0 1px var(--p1)}
+.themepop b{display:block;font-size:14px}.themepop small{display:block;font-size:12px;color:var(--ink-3);line-height:1.4}
+.sw{flex:none;width:38px;height:30px;border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--rule)}
+.sw i{position:absolute}
+.sw i:nth-child(1){left:0;top:0;bottom:0;width:11px}
+.sw i:nth-child(2){left:15px;right:5px;top:8px;height:3px;border-radius:2px}
+.sw i:nth-child(3){left:15px;right:12px;top:15px;height:3px;border-radius:2px}
+.sw-index{background:#F6F7F4}.sw-index i:nth-child(1){background:#1B2540}.sw-index i:nth-child(2){background:#2F6FDB}.sw-index i:nth-child(3){background:#C9CED8}
+.sw-paper{background:#F3EEE4}.sw-paper i:nth-child(1){background:#3A2F26}.sw-paper i:nth-child(2){background:#B5764A}.sw-paper i:nth-child(3){background:#D9CFBF}
+.sw-dark{background:#1D1C19}.sw-dark i:nth-child(1){background:#0E0D0C}.sw-dark i:nth-child(2){background:#EDB441}.sw-dark i:nth-child(3){background:#45413B}
+@media (max-width:760px){.themebtn{display:none}}
+/* today header */
+.dayhero{display:flex;align-items:center;gap:18px}
+.dh-num{font-family:"Noto Serif TC",Georgia,serif;font-weight:900;font-size:76px;line-height:.85;letter-spacing:-.04em;color:var(--ink);padding-right:18px;border-right:3px solid var(--ink)}
+.dh-meta{display:grid;gap:10px;justify-items:start}
+.dh-date{font-size:20px!important;font-weight:900;letter-spacing:.02em;color:var(--ink-2);line-height:1.2!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.goalchip{display:inline-flex;align-items:stretch;border:1px solid var(--rule);border-radius:8px;background:var(--paper);text-decoration:none;color:var(--ink-2);font-size:14px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.goalchip:hover{border-color:var(--ink-3);box-shadow:0 6px 14px -10px var(--shadow)}
+.goalchip>span{display:inline-flex;align-items:center;gap:4px;padding:5px 12px}
+.goalchip>span+span{border-left:1px solid var(--rule-soft)}
+.goalchip b{font-size:18px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.gc-ex{background:var(--c);color:#fff;font-weight:700;letter-spacing:.04em}
+.gc-edit{font-size:12px;color:var(--ink-3)}
+.goalchip:hover .gc-edit{color:var(--p1)}
+@media (max-width:760px){.dh-num{font-size:60px;padding-right:14px}.dayhero{gap:14px}.goalchip{flex-wrap:wrap}.goalchip>span{padding:4px 9px}}
 </style>
 </head>
 <body>
@@ -453,6 +548,10 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
   <symbol id="i-cards" viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v11"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.6 1.6-1.6h2.1a4.1 4.1 0 0 0 4.1-4.1C20.5 6.6 16.7 3.5 12 3.5Z"/><circle cx="7.6" cy="11.2" r="1.1"/><circle cx="10.4" cy="7.4" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -477,11 +576,14 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
     <div class="brand"><span class="brand-mark" aria-hidden="true" style="width:20px;height:24px"><i style="top:3px;background:var(--p2)"></i><i style="top:10px;background:var(--p5)"></i><i style="top:17px;background:var(--p6)"></i></span>英文學習紀錄</div>
     <div class="r">
       <button class="iconbtn" id="mSync" type="button" aria-label="立即同步" style="display:flex;width:auto;padding:0 8px;gap:6px;align-items:center"><span class="dot" id="mSyncDot"></span><svg class="i"><use href="#i-cloud"/></svg></button>
+      <button class="iconbtn" type="button" data-act="themeMenu" aria-label="版面樣式" aria-haspopup="true" style="color:#fff"><svg class="i"><use href="#i-palette"/></svg></button>
       <a class="iconbtn" href="#help" aria-label="使用說明" style="color:#fff"><svg class="i"><use href="#i-help"/></svg></a>
       <a class="iconbtn" href="#settings" aria-label="設定與同步" style="color:#fff"><svg class="i"><use href="#i-gear"/></svg></a>
     </div>
   </header>
   <main id="main" tabindex="-1"></main>
+  <button class="themebtn" type="button" data-act="themeMenu" aria-label="版面樣式" aria-haspopup="true" title="版面樣式"><svg class="i"><use href="#i-palette"/></svg></button>
+  <div class="themepop" id="themePop" role="menu" aria-label="版面樣式" hidden></div>
   <aside class="thumbs" id="thumbs" aria-label="多益各 Part 錯題索引"></aside>
   <nav class="mtabs" id="mtabs" aria-label="主要導覽"></nav>
 </div>
@@ -532,6 +634,13 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 </dialog>
 
 <!-- word dialog -->
+<dialog id="dlgRead" aria-label="閱讀單字">
+  <div class="dlg reader">
+    <header><span class="small muted" id="readPos"></span><button class="iconbtn" type="button" data-close aria-label="關閉"><svg class="i"><use href="#i-x"/></svg></button></header>
+    <div class="bd" id="readBody"></div>
+    <footer><button class="btn ghost" type="button" id="readPrev">← 上一張</button><div class="r"><button class="btn ghost" type="button" id="readEdit">編輯</button><button class="btn" type="button" id="readNext">下一張 →</button></div></footer>
+  </div>
+</dialog>
 <dialog id="dlgWord" aria-labelledby="dlgWordTitle">
   <form class="dlg" id="wordForm" method="dialog" novalidate>
     <header><h2 id="dlgWordTitle">新增單字</h2><button class="iconbtn" type="button" data-close aria-label="關閉"><svg class="i"><use href="#i-x"/></svg></button></header>
@@ -542,10 +651,8 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
       </div>
       <label class="field"><span>中文意思</span><input class="input" name="mean" required placeholder="例如 遵守"></label>
       <label class="field"><span>用法／例句</span><textarea class="input" name="use" style="min-height:84px" placeholder="例如 comply with the regulations（comply 後面接 with）"></textarea></label>
-      <div class="grid2">
-        <label class="field"><span>群組（選填，多個用逗號分開）</span><input class="input" name="tag" list="groupList" placeholder="例如 Part 5、商務" autocomplete="off"></label><datalist id="groupList"></datalist>
-        <label class="field"><span>筆記（選填）</span><input class="input" name="memo" placeholder="同義字、易混淆字"></label>
-      </div>
+      <label class="field"><span>筆記（選填）</span><textarea class="input" name="memo" style="min-height:130px" placeholder="同義字、易混淆字、常見搭配……可以換行"></textarea></label>
+      <label class="field"><span>群組（選填，多個用逗號分開）</span><input class="input" name="tag" list="groupList" placeholder="例如 Part 5、商務" autocomplete="off"></label><datalist id="groupList"></datalist>
       <p class="small muted" id="wordDup"></p>
     </div>
     <footer><button class="btn danger sm" type="button" id="wordDelete" hidden>刪除這個單字</button><div class="r"><button class="btn ghost" type="button" data-close>取消</button><button class="btn ghost" type="button" id="wordSaveNext">儲存並新增下一個</button><button class="btn" type="submit">儲存</button></div></footer>
@@ -597,17 +704,17 @@ const SK = [["L","聽力"],["R","閱讀"],["W","寫作"],["S","口說"]];
 /* from 多益各Part整理.md (common mistakes per Part); labels that already existed are kept so old records still count */
 const DEFAULT_ERRORS = [
   ["Part 1 照片描述",["動作與狀態搞混（being + p.p.）","選了照片沒出現的東西","相似音陷阱","推測過頭（照片看不出的情緒、目的）"]],
-  ["Part 2 應答問題",["沒聽到開頭疑問詞","重複字陷阱","題型不合（Yes/No 答 WH、選擇問句）","時態或主詞對不上","間接回答沒反應（反問、推給別人）","把反問選項當無關刪掉","陳述句不知道怎麼接","題目句聽不出（不認識的字）","連音、弱讀聽不出"]],
+  ["Part 2 應答問題",["沒聽到開頭疑問詞","重複字陷阱","題型不合（Yes/No 答 WH、選擇問句）","時態或主詞對不上","間接回答沒反應（反問、推給別人）","把反問選項當無關刪掉","陳述句不知道怎麼接","題目句聽不出（不認識的字）","題目句認識但聽不出（連音、口音）","連音、弱讀聽不出"]],
   ["Part 3–4 對話與獨白",["改寫（同義替換）沒認出","照抄原文的選項是陷阱","圖表題沒結合對話","意圖題只看字面","數字、時間被更正","卡在上一題、漏聽下一組開頭","注意力中斷、漏聽下一題","三人對話分不清誰說的"]],
-  ["Part 5 句子填空",["詞性判斷錯","時態、語態錯","主詞動詞一致","連接詞與介系詞混用","固定搭配不熟","單一題卡太久"]],
-  ["Part 6 段落填空",["前後文時態沒看","句子插入指代沒接上","連接副詞邏輯錯"]],
-  ["Part 7 閱讀",["改寫沒認出（閱讀）","推論過頭","NOT 題漏看 NOT","同義字題用字典意思","跨篇題只看一篇","多篇閱讀漏看一篇","金額、數量計算錯","日期、時間判斷錯（改期、截止日）","句子插入沒看轉折詞","題意理解錯","時間不夠、沒做完"]],
-  ["通用",["語意沒聽清楚","語意沒看懂","單字量不足","口音不熟","粗心","用猜的"]]
+  ["Part 5 句子填空",["詞性判斷錯","時態、語態錯","主動、被動搞錯","主詞動詞一致","連接詞與介系詞混用","固定搭配不熟","單一題卡太久"]],
+  ["Part 6 段落填空",["只看空格那一句","前後文時態沒看","句子插入指代沒接上","連接副詞邏輯錯"]],
+  ["Part 7 閱讀",["改寫沒認出（閱讀）","推論過頭","NOT 題漏看 NOT","同義字題用字典意思","跨篇題只看一篇","多篇閱讀漏看一篇","金額、數量計算錯","跨篇計算漏看數量","日期、時間判斷錯（改期、截止日）","句子插入沒看轉折詞","題意理解錯","時間不夠、沒做完"]],
+  ["通用",["語意沒聽清楚","語意沒看懂","單字量不足","數字、單位看錯","口音不熟","粗心","用猜的","錯因未記錄"]]
 ];
 const POS = [["n.","名詞"],["v.","動詞"],["adj.","形容詞"],["adv.","副詞"],["prep.","介系詞"],["conj.","連接詞"],["pron.","代名詞"],["phr.","片語"],["idiom","慣用語"],["other","其他"]];
 const POS_COLOR = {"n.":"var(--p1)","v.":"var(--p2)","adj.":"var(--p5)","adv.":"var(--p7)","prep.":"var(--p3)","conj.":"var(--p4)","pron.":"var(--p4)","phr.":"var(--p6)","idiom":"var(--p6)","other":"#6B7487"};
 const PART_COLOR = {1:"var(--p1)",2:"var(--p2)",3:"var(--p3)",4:"var(--p4)",5:"var(--p5)",6:"var(--p6)",7:"var(--p7)"};
-const CAT_COLOR = {"多益":"var(--p1)","雅思":"var(--p6)","托福":"var(--p2)","自由練習":"var(--p5)","課程":"var(--p7)"};
+const CAT_COLOR = {"多益":"#5E6A85","雅思":"var(--p6)","托福":"var(--p2)","自由練習":"var(--p5)","課程":"var(--p7)"};
 const DARK_TEXT = new Set(["var(--p5)"]);
 const PART_Q = {1:6,2:25,3:39,4:30,5:30,6:16,7:54};
 const PART_NAME = {1:"照片描述",2:"應答問題",3:"簡短對話",4:"簡短獨白",5:"句子填空",6:"段落填空",7:"單篇與多篇閱讀"};
@@ -663,7 +770,7 @@ function normalize(d){
   }
   delete settings.exam; delete settings.target; delete settings.examDate;
   if(!MODES.some(m=>m[0]===settings.mode)) settings.mode = "多益";
-  return { ...b, ...d, settings, opts:{...b.opts, ...(d.opts||{}), tskill:{...((d.opts||{}).tskill||{})}}, records:(Array.isArray(d.records)?d.records:[]).filter(r=>r&&r.id&&typeof r.date==="string"), words:(Array.isArray(d.words)?d.words:[]).filter(w=>w&&w.id&&typeof w.word==="string"), tomb:d.tomb||{}, log:d.log||{} };
+  return { ...b, ...d, settings, opts:{...b.opts, ...(d.opts||{}), tskill:{...((d.opts||{}).tskill||{})}, errors:((d.opts||{}).errors||[]).filter(e=>!DEFAULT_ERRORS.some(g=>g[1].includes(e)))}, records:(Array.isArray(d.records)?d.records:[]).filter(r=>r&&r.id&&typeof r.date==="string"), words:(Array.isArray(d.words)?d.words:[]).filter(w=>w&&w.id&&typeof w.word==="string"), tomb:d.tomb||{}, log:d.log||{} };
 }
 const mode = () => db.settings.mode;
 const modeExam = () => EXAMS.includes(mode()) ? mode() : null;
@@ -679,7 +786,32 @@ const misses = r => r.total > 0 ? (+r.wrong||0) : (r.errs||[]).reduce((a,e)=>a+(
 function nearestExam(){ const t=today(); return EXAMS.map(e=>({e, d:goalOf(e).date})).filter(x=>x.d && x.d>=t).map(x=>({...x, left:diffDays(x.d,t)})).sort((a,b)=>a.left-b.left); }
 const on = k => db.settings.mod[k] !== false;
 const homeOn = k => db.settings.home[k] !== false;
-async function save(){ db.updatedAt = Date.now(); try{ await idb.set("db", db); } catch(e){ toast("儲存失敗：空間不足，請刪除較大的附件"); } scheduleSync(); }
+/* undo/redo over records, words, deletions and custom options.
+   shortcut: keeps whole JSON snapshots (attachments included), capped at 30 steps; switch to diffs if attachments get large */
+const hist = {undo:[], redo:[], cur:null};
+const snap = () => JSON.stringify({records:db.records, words:db.words, tomb:db.tomb, opts:db.opts});
+function restoreSnap(str){
+  const o = JSON.parse(str), now = Date.now();
+  for(const k of ["records","words"]){
+    const cur = new Map(db[k].map(x=>[x.id, JSON.stringify(x)])), keep = new Set(o[k].map(x=>x.id));
+    for(const x of o[k]) if(cur.get(x.id) !== JSON.stringify(x)) x.u = now; // newer than the remote copy and any tombstone, so sync keeps the undo
+    for(const id of cur.keys()) if(!keep.has(id)) o.tomb[id] = now;     // undoing an add deletes it everywhere
+    db[k] = o[k];
+  }
+  db.tomb = o.tomb; db.opts = {...o.opts, u:now}; rq = null; pick = null;
+}
+async function undo(){ if($("dialog[open]")) return; if(!hist.undo.length) return toast("沒有可以回到的上一步"); hist.redo.push(hist.cur); restoreSnap(hist.undo.pop()); await save(true); toast("已回到上一步"); rerender(); }
+async function redo(){ if($("dialog[open]")) return; if(!hist.redo.length) return toast("沒有下一步"); hist.undo.push(hist.cur); restoreSnap(hist.redo.pop()); await save(true); toast("已重做"); rerender(); }
+const histBtns = () => `<span class="seg" role="group" aria-label="復原"><button type="button" data-act="undo" ${hist.undo.length?"":"disabled"} title="上一步（Ctrl+Z）" aria-label="上一步">${icon("undo")}</button><button type="button" data-act="redo" ${hist.redo.length?"":"disabled"} title="下一步（Ctrl+Y）" aria-label="下一步">${icon("redo")}</button></span>`;
+const pickBtn = () => `<button class="tog" type="button" data-act="${pick?"pickEnd":"pickStart"}" aria-pressed="${!!pick}">${icon("check")}${pick?"選擇中":"選擇"}</button>`;
+document.addEventListener("keydown", e => {
+  if(!(e.ctrlKey||e.metaKey) || $("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || !["records","words"].includes(route.name)) return;
+  const k = e.key.toLowerCase();
+  if(k==="z" && !e.shiftKey){ e.preventDefault(); undo(); } else if(k==="y" || (k==="z" && e.shiftKey)){ e.preventDefault(); redo(); }
+});
+async function save(fromHistory){
+  const now = snap(); if(!fromHistory && hist.cur!==null && hist.cur!==now){ hist.undo.push(hist.cur); if(hist.undo.length>30) hist.undo.shift(); hist.redo = []; } hist.cur = now;
+  db.updatedAt = Date.now(); try{ await idb.set("db", db); } catch(e){ toast("儲存失敗：空間不足，請刪除較大的附件"); } scheduleSync(); }
 
 /* ================= derived helpers ================= */
 const cats = () => [...DEFAULT_CATS, ...db.opts.cats.filter(c=>!DEFAULT_CATS.includes(c))];
@@ -800,6 +932,7 @@ function render(keepScroll){
   route = parseHash();
   document.documentElement.dataset.theme = db.settings.theme || "";
   if(pick && pick.kind!==route.name) pick = null;
+  if(route.name!=="settings") optSel = null;
   renderNav(); renderThumbs();
   const m = $("#main");
   const fn = {today:vToday, records:vRecords, stats:vStats, review:vReview, words:vWords, settings:vSettings, help:vHelp}[route.name];
@@ -869,6 +1002,17 @@ function renderThumbs(){
 
 /* ================= views ================= */
 function daysLeft(){ const g = goal(); return g.date ? diffDays(g.date, today()) : null; }
+/* today header: the goal as an index tab — exam, target, days left */
+function goalChip(){
+  const m = mode(), g = goal(), href = "#settings?sec=goal";
+  const tab = (label, c) => `<span class="gc-ex" style="--c:${c}">${esc(label)}</span>`;
+  const days = left => left==null ? `<span class="gc-d muted">還沒設定考試日期</span>` : left<0 ? `<span class="gc-d">考試日已過</span>` : left===0 ? `<span class="gc-d"><b>今天</b>考試，加油！</span>` : `<span class="gc-d">還有 <b>${left}</b> 天</span>`;
+  let body;
+  if(m==="一般") body = tab("一般","var(--p5)") + `<span class="gc-d">連續學習 <b>${streak()}</b> 天</span>`;
+  else if(m==="混合"){ const nx = nearestExam(); body = tab("混合","var(--p7)") + (nx.length ? nx.map(x=>`<span class="gc-d">${x.e} <b>${x.left}</b> 天</span>`).join("") : days(null)); }
+  else body = tab(m, catColor(m)) + (g.target!==""&&g.target!=null ? `<span class="gc-t">目標 <b>${esc(g.target)}</b></span>` : "") + days(daysLeft());
+  return `<a class="goalchip" href="${href}" title="到設定調整檢定、目標分數和考試日期">${body}<span class="gc-edit">調整</span></a>`;
+}
 function examLine(){
   const m = mode(); const g = goal(); let txt;
   if(m==="一般") txt = `一般模式・連續學習 ${streak()} 天`;
@@ -954,7 +1098,7 @@ function vToday(){
       ? `<section><h2 class="sec">單字進度<span class="aside"><a href="#words">單字一覽</a></span></h2>${wordProgress()}</section>`
       : `<section><h2 class="sec">${esc(m)}預測分數<span class="aside">${on("stats")?`<a href="#stats">看完整統計</a>`:""}</span></h2>${predFor(m, true)}</section>`) : "";
   return `
-  <header class="vhead"><div><h1>${fmtDate(t)}</h1><p>${examLine()}</p></div>
+  <header class="vhead"><div class="dayhero"><div class="dh-num" aria-hidden="true">${parseD(t).getDate()}</div><div class="dh-meta"><h1 class="dh-date"><span class="sr">${fmtDate(t)}</span><span aria-hidden="true">${parseD(t).getMonth()+1} 月・週${WK[parseD(t).getDay()]}</span></h1>${goalChip()}</div></div>
     <div class="actions">${R?`<button class="btn" type="button" data-act="addRecord">${icon("plus")}新增練習紀錄</button>`:""}${W?`<button class="btn ${R?"ghost":""}" type="button" data-act="addWord">${icon("plus")}新增單字</button>`:""}</div></header>
   <div class="figs" style="--n:${figs.length}">${figs.join("")}</div>
   ${wordsSec||predSec ? `<div class="cols ${wordsSec&&predSec?"":"one"}">${wordsSec}${predSec}</div>` : ""}
@@ -983,7 +1127,7 @@ function vRecords(){
   const typeGroupsF = fc ? typeGroups(fc).map(([g,a])=>[g, a.filter(t=>used.includes(t))]) : [...new Set(RV().map(r=>r.cat))].map(c => [c, [...new Set(RV().filter(r=>r.cat===c).map(r=>r.type).filter(Boolean))]]);
   const inGroups = new Set(typeGroupsF.flatMap(g=>g[1])); const rest = used.filter(t=>!inGroups.has(t));
   if(rest.length) typeGroupsF.push(["其他", rest]);
-  return `<header class="vhead"><div><h1>練習紀錄</h1><p>共 ${RV().length} 筆${list.length!==RV().length?`，篩選後 ${list.length} 筆`:""}</p></div><div class="actions"><button class="btn ghost" type="button" data-act="${pick?"pickEnd":"pickStart"}" aria-pressed="${!!pick}">${icon("check")}${pick?"取消選擇":"選擇"}</button><button class="btn ghost" type="button" data-act="importRecCsv">${icon("up")}匯入 CSV</button><button class="btn ghost" type="button" data-act="exportRecCsv">${icon("down")}下載 CSV</button><button class="btn" type="button" data-act="addRecord">${icon("plus")}新增練習紀錄</button></div></header>${pickBar()}
+  return `<header class="vhead"><div><h1>練習紀錄</h1><p>共 ${RV().length} 筆${list.length!==RV().length?`，篩選後 ${list.length} 筆`:""}</p></div><div class="toolbar">${histBtns()}<span class="tb-sep" aria-hidden="true"></span>${pickBtn()}<span class="seg" role="group" aria-label="CSV 檔案"><span class="seg-l">CSV</span><button type="button" data-act="importRecCsv">${icon("up")}匯入</button><button type="button" data-act="exportRecCsv">${icon("down")}下載</button></span><button class="btn" type="button" data-act="addRecord">${icon("plus")}新增練習紀錄</button></div></header>${pickBar()}
   <div class="filters">
     <select class="input" style="width:auto" data-filter="cat" aria-label="類別"><option value="">全部類別</option>${[...new Set([...cats(), ...RV().map(r=>r.cat)])].map(c=>`<option ${c===fc?"selected":""}>${esc(c)}</option>`).join("")}</select>
     ${fk?`<button class="chip" aria-pressed="true" type="button" data-filter-clear="skill">${esc(fk)} ✕</button>`:""}
@@ -1122,7 +1266,7 @@ function vReview(){
     <div class="card3d ${rq.flipped?"flip":""}" id="card" role="button" tabindex="0" aria-label="翻面">
       <div class="cardin">
         <div class="face front"><div class="w">${esc(w.word)}</div><div>${posBadge(w.pos)}</div><button class="say" type="button" data-say="${esc(w.word)}" aria-label="朗讀">${icon("speak")}</button><span class="hint">點卡片或按空白鍵翻面</span></div>
-        <div class="face back"><div style="display:flex;align-items:center;gap:10px"><span class="w">${esc(w.word)}</span>${posBadge(w.pos)}<button class="say" type="button" data-say="${esc(w.word)}" aria-label="朗讀" style="margin-left:auto">${icon("speak")}</button></div><hr><div class="m">${esc(w.mean)}</div>${w.use?`<div class="u">${esc(w.use)}</div>`:""}${w.memo?`<div class="small muted">筆記：${esc(w.memo)}</div>`:""}${w.tag?`<div class="small muted">標籤：${esc(w.tag)}</div>`:""}</div>
+        <div class="face back"><div style="display:flex;align-items:center;gap:10px"><span class="w">${esc(w.word)}</span>${posBadge(w.pos)}<button class="say" type="button" data-say="${esc(w.word)}" aria-label="朗讀" style="margin-left:auto">${icon("speak")}</button></div><hr><div class="m">${esc(w.mean)}</div>${w.use?`<div class="u">${esc(w.use)}</div>`:""}${w.memo?`<div class="small muted u">筆記：${esc(w.memo)}</div>`:""}${w.tag?`<div class="small muted">群組：${esc(w.tag)}</div>`:""}</div>
       </div>
     </div>
     <button class="btn showbtn" type="button" id="showBtn" ${rq.flipped?"hidden":""}>顯示答案 <span class="small" style="opacity:.7;font-weight:400">空白鍵</span></button>
@@ -1149,7 +1293,7 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---- words ---- */
-let wq = {s:"", pos:"", sort:"new", group:""};
+let wq = {s:"", pos:"", sort:"new", group:"", read:false}, wordList = [];
 const allGroups = () => [...new Set(WV().flatMap(groupsOf))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
 function vWords(){
   const due = WV().filter(isDue).length;
@@ -1157,20 +1301,19 @@ function vWords(){
   if(wq.group && !allGroups().includes(wq.group)) wq.group = "";
   let list = WV().filter(w => (!wq.pos || w.pos===wq.pos) && (!wq.group || groupsOf(w).includes(wq.group)) && (!s || [w.word,w.mean,w.use,w.tag,w.memo].join(" ").toLowerCase().includes(s)));
   const sorts = {new:(a,b)=>(b.c||0)-(a.c||0), az:(a,b)=>a.word.localeCompare(b.word,"en",{sensitivity:"base"}), due:(a,b)=>(a.srs?.due||"9999").localeCompare(b.srs?.due||"9999"), hard:(a,b)=>(b.srs?.lapses||0)-(a.srs?.lapses||0)};
-  list.sort(sorts[wq.sort]); if(pick) pick.visible = list.map(w=>w.id);
+  list.sort(sorts[wq.sort]); wordList = list.map(w=>w.id); if(pick) pick.visible = wordList;
   const posCount = {}; WV().forEach(w=>posCount[w.pos]=(posCount[w.pos]||0)+1);
   const t = today();
-  return `<header class="vhead"><div class="wtotal"><div><h1>單字一覽</h1><p>今天新增 ${WV().filter(w=>w.cd===t).length} 個・到期 ${due} 張・新卡 ${WV().filter(isNewW).length} 張</p></div></div>
-    <div class="actions"><button class="btn ghost" type="button" data-act="${pick?"pickEnd":"pickStart"}" aria-pressed="${!!pick}">${icon("check")}${pick?"取消選擇":"選擇"}</button><button class="btn" type="button" data-act="addWord">${icon("plus")}新增單字</button><a class="btn ghost" href="#review">${icon("cards")}複習</a></div></header>${pickBar()}
+  return `<header class="vhead"><div class="wtotal"><div><h1>單字一覽</h1><p>今天新增 ${WV().filter(w=>w.cd===t).length} 個・到期 ${due} 張・新卡 ${WV().filter(isNewW).length} 張（每天最多出 ${db.settings.newPerDay ?? 15} 張，今天還剩 ${newLeft()} 張）</p></div></div>
+    <div class="toolbar">${histBtns()}<span class="tb-sep" aria-hidden="true"></span>${pickBtn()}<button class="tog" type="button" data-act="readMode" aria-pressed="${wq.read}" title="開啟後點單字看完整內容，可以一張一張往下讀">${icon("eye")}閱讀模式</button><a class="tog" href="#review">${icon("cards")}複習</a><button class="btn" type="button" data-act="addWord">${icon("plus")}新增單字</button></div></header>
+  ${wq.read&&!pick?`<p class="readhint">${icon("eye")}閱讀模式：點任一個單字看完整內容，用 ← → 或「下一張」往下讀。${wordList.length?`<button class="link" type="button" data-act="readStart">從第一張開始</button>`:""}</p>`:""}${pickBar()}
   <div class="wtotal" style="margin-bottom:18px"><strong>${WV().length}</strong><span class="muted">個單字</span><span class="small muted">${POS.filter(([p])=>posCount[p]).map(([p,n])=>`${n} ${posCount[p]}`).join("・")}</span></div>
   ${allGroups().length ? `<div class="chips groups" role="group" aria-label="群組"><button class="chip" type="button" data-wgroup="" aria-pressed="${!wq.group}">全部 ${WV().length}</button>${allGroups().map(g=>`<button class="chip" type="button" data-wgroup="${esc(g)}" aria-pressed="${wq.group===g}">${esc(g)} ${WV().filter(w=>groupsOf(w).includes(g)).length}</button>`).join("")}${wq.group?`<a class="btn sm" href="#review?group=${encodeURIComponent(wq.group)}">${icon("cards")}練習這組</a>`:""}</div>` : ""}
   <div class="filters">
     <input class="input" type="search" id="wSearch" style="flex:1;min-width:160px;width:auto" placeholder="搜尋單字、中文、例句…" value="${esc(wq.s)}" aria-label="搜尋單字">
     <select class="input" id="wPos" style="width:auto" aria-label="詞性"><option value="">全部詞性</option>${POS.map(([p,n])=>`<option value="${p}" ${wq.pos===p?"selected":""}>${p} ${n}</option>`).join("")}</select>
     <select class="input" id="wSort" style="width:auto" aria-label="排序">${[["new","最新加入"],["az","A → Z"],["due","最先到期"],["hard","最常忘記"]].map(([k,l])=>`<option value="${k}" ${wq.sort===k?"selected":""}>${l}</option>`).join("")}</select>
-    <button class="btn ghost sm" type="button" data-act="exportCsv">${icon("down")}下載 CSV</button>
-    <button class="btn ghost sm" type="button" data-act="exportTsv">${icon("down")}Anki 匯入檔</button>
-    <button class="btn ghost sm" type="button" data-act="importCsv">${icon("up")}匯入</button>
+    <span class="seg" role="group" aria-label="檔案"><span class="seg-l">檔案</span><button type="button" data-act="importCsv">${icon("up")}匯入 CSV</button><button type="button" data-act="exportCsv">${icon("down")}下載 CSV</button><button type="button" data-act="exportTsv">${icon("down")}Anki</button></span>
   </div>
   ${list.length ? `<div class="vgrid" id="vgrid">${list.map(w=>{ const d=w.srs?.due; const dn = isNewW(w) ? "新卡" : d<=t ? "今天到期" : `${fmtShort(d)} 複習`; return `<button class="vcell${pick?.ids.has(w.id)?" picked":""}" type="button" data-word="${w.id}" ${pick?`aria-pressed="${pick.ids.has(w.id)}"`:""}><span class="top"><b>${esc(w.word)}</b>${posBadge(w.pos)}</span><span class="m">${esc(w.mean)}</span>${w.use?`<span class="u">${esc(w.use)}</span>`:""}<span class="due ${!isNewW(w)&&d<=t?"now":""}">${dn}${w.srs?.lapses?`・忘記 ${w.srs.lapses} 次`:""}${groupsOf(w).length?`・${esc(groupsOf(w).join("、"))}`:""}</span></button>`; }).join("")}</div>`
    : WV().length ? `<div class="empty"><b>找不到符合的單字</b></div>` : `<div class="empty"><b>單字表是空的</b><span>可以一個一個新增，也可以匯入 CSV（欄位：單字, 詞性, 中文意思, 用法／例句）。</span><div class="actions"><button class="btn sm" type="button" data-act="addWord">＋ 新增單字</button><button class="btn ghost sm" type="button" data-act="importCsv">匯入 CSV</button></div></div>`}
@@ -1181,7 +1324,7 @@ after.words = () => {
   const s=$("#wSearch"); s.addEventListener("input",()=>{ wq.s=s.value; clearTimeout(after.wt); after.wt=setTimeout(()=>{ const p=s.selectionStart; rerender(); const n=$("#wSearch"); n.focus(); n.setSelectionRange(p,p); },200); });
   $("#wPos").addEventListener("change",e=>{ wq.pos=e.target.value; rerender(); });
   $("#wSort").addEventListener("change",e=>{ wq.sort=e.target.value; rerender(); });
-  $("#vgrid")?.addEventListener("click", e=>{ const b=e.target.closest("[data-word]"); if(!b) return; if(pick) togglePick(b.dataset.word); else openWord(b.dataset.word); });
+  $("#vgrid")?.addEventListener("click", e=>{ const b=e.target.closest("[data-word]"); if(!b) return; if(pick) togglePick(b.dataset.word); else if(wq.read) openReader(b.dataset.word); else openWord(b.dataset.word); });
   $$("[data-wgroup]").forEach(b=>b.addEventListener("click",()=>{ wq.group=b.dataset.wgroup; rerender(); }));
 };
 
@@ -1197,6 +1340,8 @@ function vSettings(){
     ["錯題類型", db.opts.errors.map(v=>["err",v,""])]
   ].filter(([,a])=>a.length);
   const xs = icon("x").replace('class="i"','class="i" style="width:14px;height:14px"');
+  const optAll = optGroups.flatMap(([,a])=>a.map(([k,v,c])=>optKey(k,v,c)));
+  if(optSel) for(const k of [...optSel]) if(!optAll.includes(k)) optSel.delete(k);
   return `<header class="vhead"><div><h1>設定與同步</h1><p>資料存在這個瀏覽器，並可同步到你自己的 GitHub 帳號。</p></div><div class="actions"><a class="btn ghost" href="#help">${icon("help")}使用說明</a></div></header>
   <div class="two" style="align-items:start">
   <div>
@@ -1210,8 +1355,6 @@ function vSettings(){
         <div><button class="btn" type="submit">儲存目標</button></div>
       </form></div>
     <div class="panel" id="layout"><h3>版面</h3><p>不需要的功能可以關掉，導覽列和首頁會跟著隱藏。資料不會被刪除，重新打開就回來。所有模式通用。</p>
-      <div class="tg-title" style="margin-bottom:8px">版面樣式</div>
-      <div class="modes" role="radiogroup" aria-label="版面樣式" style="margin-bottom:18px">${THEMES.map(([k,l,d])=>`<label class="modecard"><input type="radio" name="theme" value="${k}" ${(s.theme||"")===k?"checked":""}><span><b>${l}</b><small>${d}</small></span></label>`).join("")}</div>
       <div class="toggles"><div class="tg-title">功能</div>
         ${chk("mod","records","練習紀錄","記錄題目、錯題和筆記")}
         ${chk("mod","stats","統計與預測","正確率、錯題排行、預測分數")}
@@ -1224,11 +1367,15 @@ function vSettings(){
         ${chk("home","today","今天的紀錄","",!on("records"))}
         ${chk("home","week","近 14 天練習時間","",!on("records"))}
       </div></div>
-    <div class="panel" id="options"><h3>自訂選項</h3><p>在新增紀錄的下拉選單選「＋ 自訂…」加入的選項會列在這裡，按 ✕ 刪除。刪除選項不會刪掉已經記錄的紀錄。</p>
-      ${optGroups.length ? optGroups.map(([gname,a])=>`<div class="optgroup"><div class="small muted">${esc(gname)}</div><div class="optlist">${a.map(([k,v,c])=>`<span class="opt">${esc(v)}${k==="type"&&db.opts.tskill?.[v]?`<span class="muted small">${esc(db.opts.tskill[v])}</span>`:""}<button type="button" data-delopt="${k}" data-val="${esc(v)}" data-group="${esc(c)}" aria-label="刪除 ${esc(v)}">${xs}</button></span>`).join("")}</div></div>`).join("") : `<p class="small muted">還沒有自訂選項。</p>`}
-    </div>
   </div>
   <div>
+    <div class="panel" id="options"><div class="panel-h"><h3>自訂選項</h3>${optGroups.length?`<button class="btn ghost sm" type="button" data-act="${optSel?"optEnd":"optStart"}" aria-pressed="${!!optSel}">${icon("check")}${optSel?"完成":"選擇"}</button>`:""}</div>
+      <p>在新增紀錄的下拉選單選「＋ 自訂…」加入的選項會列在這裡。按「選擇」可以一次改名、合併或刪除；改名成已經有的選項就是合併，舊紀錄會一起改過去。只刪除選項不會改到紀錄。</p>
+      ${optSel ? `<div class="pickbar optbar"><b>已選 ${optSel.size} 個</b><button class="btn ghost sm" type="button" data-act="${optSel.size===optAll.length?"optNone":"optAll"}">${optSel.size===optAll.length?"全不選":`全選（${optAll.length}）`}</button>
+        <span class="pk-edit"><input class="input" id="optNew" list="optList" placeholder="改名或合併成…" autocomplete="off" aria-label="新名稱"><datalist id="optList"></datalist><button class="btn sm" type="button" data-act="optRename" ${optSel.size?"":"disabled"}>套用</button></span>
+        <button class="btn danger sm" type="button" data-act="optDel" ${optSel.size?"":"disabled"}>刪除</button></div>` : ""}
+      ${optGroups.length ? optGroups.map(([gname,a])=>`<div class="optgroup"><div class="small muted">${esc(gname)}</div><div class="optlist">${a.map(([k,v,c])=>{ const key=optKey(k,v,c), sug = k==="err" ? errSuggest(v) : ""; return optSel ? `<button type="button" class="opt pickable" data-optkey="${esc(key)}" aria-pressed="${optSel.has(key)}">${esc(v)}${k==="type"&&db.opts.tskill?.[v]?`<span class="muted small">${esc(db.opts.tskill[v])}</span>`:""}</button>` : `<span class="opt">${esc(v)}${k==="type"&&db.opts.tskill?.[v]?`<span class="muted small">${esc(db.opts.tskill[v])}</span>`:""}${sug?`<button type="button" class="sug" data-merge="${esc(key)}" data-to="${esc(sug)}" title="合併到「${esc(sug)}」">→ ${esc(sug)}</button>`:""}<button type="button" data-delopt="${k}" data-val="${esc(v)}" data-group="${esc(c)}" aria-label="刪除 ${esc(v)}">${xs}</button></span>`; }).join("")}</div></div>`).join("") : `<p class="small muted">還沒有自訂選項。</p>`}
+    </div>
     <div class="panel" id="sync"><h3>電腦與手機同步（GitHub Gist）</h3>
       <p>資料會存成你帳號下的一個<b>私人 Gist</b>。電腦和手機各貼一次同一組 token，就會自動找到同一份資料。</p>
       <ol class="steps"><li>到 GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token。</li><li>只勾選 <b>gist</b> 權限，產生後複製。</li><li>貼到下面（只存在這台裝置的瀏覽器，不會被同步或上傳到其他地方）。</li></ol>
@@ -1249,13 +1396,46 @@ after.settings = () => {
   $("#setForm").addEventListener("submit", async e => { e.preventDefault(); const f = new FormData(e.target); const s=db.settings; 
     for(const ex of EXAMS){ const g = s.goals[ex]; if(f.has("target:"+ex)) g.target = f.get("target:"+ex)==="" ? "" : +f.get("target:"+ex); if(f.has("date:"+ex)) g.date = f.get("date:"+ex); }
     s.dailyGoal=+f.get("dailyGoal")||60; s.newPerDay=Math.max(0,+f.get("newPerDay")||0); s.u=Date.now(); rq=null; await save(); toast("目標已儲存"); rerender(); });
-  $$('input[name="theme"]').forEach(r=>r.addEventListener("change", async ()=>{ db.settings.theme=r.value; db.settings.u=Date.now(); await save(); rerender(); }));
   $$('input[name="mode"]').forEach(r=>r.addEventListener("change", async ()=>{ db.settings.mode=r.value; db.settings.u=Date.now(); statCat=null; await save(); toast(`已切換到${MODES.find(x=>x[0]===r.value)[1]}`); rerender(); }));
   $("[data-share]")?.addEventListener("change", async e => { db.settings.share = e.target.checked; db.settings.u=Date.now(); statCat=null; rq=null; await save(); rerender(); });
   $$("[data-mod],[data-home]").forEach(c=>c.addEventListener("change", async ()=>{ const grp = c.dataset.mod ? "mod" : "home"; db.settings[grp][c.dataset[grp]] = c.checked; db.settings.u=Date.now(); await save(); rerender(); }));
   $("#autoIn").addEventListener("change", e => { localStorage.setItem(AUTO_KEY, e.target.checked?"1":"0"); });
+  $$("[data-optkey]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.optkey; optSel.has(k)?optSel.delete(k):optSel.add(k); rerender(); }));
+  $$("[data-merge]").forEach(b=>b.addEventListener("click", async ()=>{ const [k,g,v]=JSON.parse(b.dataset.merge); if(!confirm(`把「${v}」合併到「${b.dataset.to}」？用到它的紀錄會一起改過去。`)) return; const n=renameOpt(k,v,g,b.dataset.to); await save(); toast(`已合併，改了 ${n} 筆紀錄`); rerender(); }));
+  if(optSel){ const ks=[...optSel].map(x=>JSON.parse(x)); const kinds=new Set(ks.map(([k,g])=>k+"|"+g)); const [k0,g0]=ks[0]||[];
+    $("#optList").innerHTML = (kinds.size!==1 ? [] : k0==="err" ? [...DEFAULT_ERRORS.flatMap(x=>x[1]), ...db.opts.errors] : k0==="cat" ? cats() : flatTypes(g0)).map(o=>`<option value="${esc(o)}">`).join(""); }
   $$("[data-delopt]").forEach(b=>b.addEventListener("click", async ()=>{ if(!confirm(`刪除自訂選項「${b.dataset.val}」？已經記錄的紀錄不受影響。`)) return; removeOpt(b.dataset.delopt, b.dataset.val, b.dataset.group); await save(); toast("已刪除"); rerender(); }));
 };
+/* custom options: select, rename / merge */
+let optSel = null;
+const optKey = (k,v,c) => JSON.stringify([k,c,v]);
+/* suggest a built-in cause for a custom one when most of its characters match (user confirms) */
+function errSuggest(v){
+  const norm = x => new Set([...x.replace(/[\s、，,（）()「」.。：:／/+-]/g,"").toLowerCase()]);
+  const a = norm(v); if(a.size < 2) return "";
+  let best = "", bs = 0, bmin = 0;
+  for(const d of DEFAULT_ERRORS.flatMap(g=>g[1])){ const b = norm(d); let hit = 0; a.forEach(ch=>{ if(b.has(ch)) hit++; });
+    const sc = Math.max(hit/a.size, hit/b.size), mn = Math.min(hit/a.size, hit/b.size); // one name mostly contained in the other
+    if(sc > bs || (sc === bs && mn > bmin)){ bs = sc; bmin = mn; best = d; } }
+  return bs >= .75 ? best : "";
+}
+function renameOpt(k, old, group, nv){
+  const now = Date.now(); let n = 0;
+  if(k==="err"){
+    db.opts.errors = db.opts.errors.filter(x=>x!==old);
+    if(!DEFAULT_ERRORS.some(g=>g[1].includes(nv)) && !db.opts.errors.includes(nv)) db.opts.errors.push(nv);
+    for(const r of db.records){ if(!(r.errs||[]).some(e=>e.c===old)) continue; const m = new Map(); for(const e of r.errs){ const c = e.c===old ? nv : e.c; m.set(c, (m.get(c)||0) + (+e.n||1)); } r.errs = [...m].map(([c,n2])=>({c, n:n2})); r.u = now; n++; }
+  } else if(k==="cat"){
+    db.opts.cats = db.opts.cats.filter(x=>x!==old); if(!cats().includes(nv)) db.opts.cats.push(nv);
+    if(db.opts.types[old]){ db.opts.types[nv] = [...new Set([...(db.opts.types[nv]||[]), ...db.opts.types[old]])]; delete db.opts.types[old]; }
+    for(const r of db.records) if(r.cat===old){ r.cat = nv; r.u = now; n++; }
+  } else {
+    const a = (db.opts.types[group]||[]).filter(x=>x!==old); if(!flatTypes(group).includes(nv) && !a.includes(nv)) a.push(nv); db.opts.types[group] = a;
+    if(db.opts.tskill[old] && !db.opts.tskill[nv]) db.opts.tskill[nv] = db.opts.tskill[old]; delete db.opts.tskill[old];
+    for(const r of db.records) if(r.cat===group && r.type===old){ r.type = nv; r.u = now; n++; }
+  }
+  db.opts.u = now; return n;
+}
 function removeOpt(k, v, group){
   if(k==="cat"){ db.opts.cats = db.opts.cats.filter(x=>x!==v); delete db.opts.types[v]; }
   else if(k==="err") db.opts.errors = db.opts.errors.filter(x=>x!==v);
@@ -1264,10 +1444,12 @@ function removeOpt(k, v, group){
 }
 
 /* ---- help ---- */
+const SAMPLE_LINKS = `<a class="btn ghost sm" data-act="tplRec" href="samples/練習紀錄範例.csv" download="練習紀錄範例.csv">${icon("down")}練習紀錄範例 CSV</a><a class="btn ghost sm" data-act="tplWords" href="samples/單字範例.csv" download="單字範例.csv">${icon("down")}單字範例 CSV</a>`;
+const HELP_SECS = ["快速開始","選擇模式","記錄練習","自訂選項","統計與預測分數","單字卡","匯出與備份","電腦手機同步"];
 function vHelp(){
-  return `<header class="vhead"><div><h1>使用說明</h1><p>花兩分鐘看完，就能把這個網站用順手。</p></div><div class="actions"><a class="btn ghost" href="#settings">前往設定</a></div></header>
-  <nav class="toc" aria-label="目錄">${["快速開始","選擇模式","記錄練習","自訂選項","統計與預測分數","單字卡","匯出與備份","電腦手機同步"].map((t,i)=>`<a href="#help?sec=h${i}">${t}</a>`).join("")}</nav>
-  <div class="help">
+  return `<header class="vhead"><div><h1>使用說明</h1><p>求你了，看看說明吧，我不會說是因為我把它搞得有點複雜了。</p></div><div class="actions"><a class="btn ghost" href="#settings">前往設定</a></div></header>
+  <nav class="toc" aria-label="目錄">${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}">${t}</a>`).join("")}</nav>
+  <div class="helpgrid"><div class="help">
   <section class="help-sec" id="h0"><h2 class="sec">快速開始</h2><ol>
     <li>到「設定 → 模式與目標」選你要準備的檢定，填目標分數和考試日期，首頁會自動倒數。</li>
     <li>每做完一組題目，按「新增練習紀錄」，至少填類別、題目類型、題數和答錯數。</li>
@@ -1287,10 +1469,12 @@ function vHelp(){
     <li>題型選「完整模考」會出現各項分數欄位，模考分數在預測裡的權重最高。</li>
     <li><b>錯題類型</b>可以加好幾個，每個可以用 − / + 記次數。題目不好貼的話，在「錯題筆記」寫重點，或上傳截圖、檔案。</li>
     <li><b>一次修改或刪除很多筆</b>：在練習紀錄或單字一覽按「選擇」，點要處理的項目（或按「全選」，會選取目前篩選出來的全部），再用上方的工具列批次改類別、來源、日期，或加入、移出群組、改詞性、重設為新卡、刪除。按「完成」離開選擇模式。</li>
+    <li><b>上一步／下一步</b>：練習紀錄和單字一覽上方有「↶ 上一步」「下一步 ↷」，也可以按 Ctrl+Z、Ctrl+Y。改錯、刪錯、批次修改都能還原，最多記 30 步；重新整理網頁或從另一台裝置同步進新資料後會重新計算。</li>
     <li>填到一半按 Esc 或關閉時，如果有未儲存的內容會先問你，避免不小心關掉。在欄位裡按 Enter 不會直接送出。</li></ul></section>
   <section class="help-sec" id="h3"><h2 class="sec">自訂選項</h2><ul>
     <li>類別、題目類型、錯題類型的下拉選單最下面都有「＋ 自訂…」。自訂題目類型時可以選它屬於聽力、閱讀、寫作、口說或綜合。</li>
-    <li><b>刪除</b>：在新增紀錄視窗裡選到自訂的類別或題型時，下方會出現「刪除這個自訂選項」；也可以到「設定 → 自訂選項」按 ✕。刪除選項不會刪掉已記錄的紀錄。</li></ul></section>
+    <li><b>刪除</b>：在新增紀錄視窗裡選到自訂的類別或題型時，下方會出現「刪除這個自訂選項」；也可以到「設定 → 自訂選項」按 ✕。刪除選項不會刪掉已記錄的紀錄。</li>
+    <li><b>改名與合併</b>：在「設定 → 自訂選項」按「選擇」，勾選要處理的選項，輸入新名稱後按「套用」。改成已經有的名稱就是合併，用到它的紀錄會一起改過去，次數也會加在一起。自訂的錯題類型如果和內建的很像，旁邊會出現「→ 內建名稱」，點一下就能合併。</li></ul></section>
   <section class="help-sec" id="h4"><h2 class="sec">統計與預測分數</h2><ul>
     <li>預測依近 60 天的紀錄估算，越新的紀錄權重越高，並顯示依據幾筆紀錄。</li>
     <li><b>多益</b>：各 Part 正確率依正式考試題數加權，換算成聽力、閱讀各 5–495 分的區間；有模考分數時以模考為主。官方不公布換算表，這是依一般經驗的估計。</li>
@@ -1298,13 +1482,14 @@ function vHelp(){
     <li><b>托福</b>：各項 1–6 分，總分是四項平均，取到 0.5。</li>
     <li>錯題類型排行可以依聽力、閱讀或 Part 篩選，點錯因就能看相關紀錄和筆記。</li></ul></section>
   <section class="help-sec" id="h5"><h2 class="sec">單字卡</h2><ul>
-    <li>每個單字可以填詞性、中文意思、用法或例句、群組和筆記。</li>
+    <li>每個單字可以填詞性、中文意思、用法或例句、群組和筆記，用法和筆記都可以換行。</li>
+    <li><b>閱讀模式</b>：在單字一覽按「閱讀模式」，再點單字就會打開完整內容（不會進入編輯），可以用「下一張」或鍵盤 ← → 一張一張讀；要修改時按「編輯」。</li>
     <li><b>群組</b>：一個單字可以放進好幾個群組（例如「Part 5, 商務」）。單字一覽上方會出現群組按鈕，點一下只看那組，再按「練習這組」；單字卡頁上方也可以直接選群組。這組今天的卡片做完後，可以按「整組再練一次」把整組全部刷一遍。</li>
     <li>複習方式和 Anki 一樣：看正面回想，翻面後按「重來／困難／良好／簡單」，越熟的字越晚再出現。按鈕下方會顯示下次出現的時間。</li>
     <li>鍵盤：空白鍵翻面，1–4 評分。按喇叭圖示可以聽發音。</li>
     <li>新卡每天最多出現的數量可以在設定調整；今天刷完還想多學，可以按「再加 10 張新卡」。</li></ul></section>
   <section class="help-sec" id="h6"><h2 class="sec">匯出與備份</h2>
-    <p class="actions" style="margin:0 0 12px;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" type="button" data-act="tplRec">${icon("down")}練習紀錄範例 CSV</button><button class="btn ghost sm" type="button" data-act="tplWords">${icon("down")}單字範例 CSV</button></p>
+    <p class="actions" style="margin:0 0 12px;gap:8px;flex-wrap:wrap">${SAMPLE_LINKS}</p>
     <p class="small muted" style="margin:0 0 12px">下載後用 Excel 或 Google 試算表打開，照範例填好，存成 CSV 再匯入。範例列可以直接刪掉或保留試試看。</p><ul>
     <li><b>單字一覽 → 下載 CSV／匯入</b>：用 Excel、Google 試算表、Numbers 開啟。匯入欄位依序是：單字、詞性、中文意思、用法／例句、筆記、群組（多個用逗號分開）；重複的單字會略過。</li>
     <li><b>練習紀錄 → 下載 CSV／匯入 CSV</b>：第一列放欄位名稱，至少要有「日期」和「題目類型」，其他可用欄位：類別、來源、分鐘、題數、答錯、分數、聽力、閱讀、寫作、口說、錯題類型、筆記。錯題類型用「；」分開，次數寫成「單字量不足×3」。下載的檔案可以直接改完再匯入，完全一樣的紀錄會略過。</li>
@@ -1317,10 +1502,23 @@ function vHelp(){
     <li>電腦和手機都到「設定 → 同步」貼上同一組 token，按「儲存並同步」。</li>
     <li>之後打開網頁會自動下載，修改後幾秒自動上傳。兩台同時改也會合併，以最後修改的為準。左下角（手機在右上角）的小圓點是同步狀態：綠色完成、黃色同步中、紅色失敗。</li></ol>
     <p class="note">token 只存在該裝置的瀏覽器，不會被上傳。附件會一起同步，單檔最好在 1 MB 以下。</p></section>
-  </div>`;
+  </div>
+  <aside class="help-aside">
+    <div class="aside-card"><h3>範例檔</h3><p>照範例的欄位填，就能一次匯入很多筆。</p><div class="aside-dl">${SAMPLE_LINKS}</div></div>
+    <div class="aside-card"><h3>鍵盤快捷鍵</h3><dl class="keys">
+      <dt><kbd>空白鍵</kbd></dt><dd>單字卡翻面</dd>
+      <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>重來、困難、良好、簡單</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>閱讀模式換上一張、下一張</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>Z</kbd></dt><dd>上一步</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>Y</kbd></dt><dd>下一步</dd>
+      <dt><kbd>Esc</kbd></dt><dd>關閉視窗</dd></dl></div>
+    <nav class="aside-card toc-v" aria-label="目錄"><h3>目錄</h3>${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}"><span>${String(i+1).padStart(2,"0")}</span>${t}</a>`).join("")}</nav>
+  </aside></div>`;
 }
 
 /* ================= global actions ================= */
+document.addEventListener("click", e => { const pop=$("#themePop"); if(pop && !pop.hidden && !e.target.closest("#themePop,[data-act=themeMenu]")) pop.hidden=true; }, true);
+document.addEventListener("keydown", e => { if(e.key==="Escape") $("#themePop").hidden=true; });
 document.addEventListener("click", async e => {
   const sayB = e.target.closest("[data-say]"); if(sayB){ e.preventDefault(); e.stopPropagation(); say(sayB.dataset.say); return; }
   const b = e.target.closest("[data-act]"); if(!b) return;
@@ -1332,13 +1530,26 @@ document.addEventListener("click", async e => {
   else if(a==="moreNew"){ if(!WV().filter(isNewW).length) return openWord(null); logDay().nw = Math.max(0,(logDay().nw||0)-10); rq=null; await save(); rerender(); }
   else if(a==="loadSample"){ loadSample(); await save(); toast("已載入範例資料"); rerender(); }
   else if(a==="clearSample"){ const now=Date.now(); db.records.filter(r=>r.sample).forEach(r=>db.tomb[r.id]=now); db.words.filter(w=>w.sample).forEach(w=>db.tomb[w.id]=now); db.records=db.records.filter(r=>!r.sample); db.words=db.words.filter(w=>!w.sample); rq=null; await save(); toast("範例資料已清除"); rerender(); }
-  else if(a==="pickStart"){ pick = {kind:route.name, ids:new Set(), visible:[]}; rerender(); }
+  else if(a==="pickStart"){ pick = {kind:route.name, ids:new Set(), visible:route.name==="words"?wordList:[]}; rerender(); }
   else if(a==="pickEnd"){ pick = null; rerender(); }
   else if(a==="pickAll"){ pick.visible.forEach(id=>pick.ids.add(id)); rerender(); }
   else if(a==="pickNone"){ pick.ids.clear(); rerender(); }
   else if(a==="pickApply") pickApply();
   else if(a==="pickDel"){ const n = pick.ids.size, isR = pick.kind==="records"; if(!confirm(`刪除選取的 ${n} ${isR?"筆紀錄":"個單字"}？無法復原。`)) return; const now=Date.now(); pick.ids.forEach(id=>db.tomb[id]=now); if(isR) db.records=db.records.filter(r=>!pick.ids.has(r.id)); else { db.words=db.words.filter(w=>!pick.ids.has(w.id)); rq=null; } pick.ids.clear(); await save(); toast(`已刪除 ${n} ${isR?"筆":"個"}`); rerender(); }
   else if(a==="cramGroup"){ const g = rq?.group; const ids = WV().filter(w=>groupsOf(w).includes(g)).map(w=>w.id).sort(()=>Math.random()-.5); rq = {ids, done:0, flipped:false, total:ids.length, group:g}; rerender(); }
+  else if(a==="optStart"){ optSel = new Set(); rerender(); }
+  else if(a==="optEnd"){ optSel = null; rerender(); }
+  else if(a==="optAll"){ $$("[data-optkey]").forEach(x=>optSel.add(x.dataset.optkey)); rerender(); }
+  else if(a==="optNone"){ optSel.clear(); rerender(); }
+  else if(a==="optDel"){ if(!confirm(`刪除選取的 ${optSel.size} 個自訂選項？已經記錄的紀錄不受影響。`)) return; for(const x of optSel){ const [k,g,v]=JSON.parse(x); removeOpt(k,v,g); } optSel.clear(); await save(); toast("已刪除"); rerender(); }
+  else if(a==="optRename"){ const nv=$("#optNew").value.trim(); if(!nv) return toast("請先填新名稱"); const ks=[...optSel].map(x=>JSON.parse(x)); if(new Set(ks.map(([k,g])=>k+"|"+g)).size!==1) return toast("一次只能改同一種選項（同一組的類別、題型或錯題類型）"); let n=0; for(const [k,g,v] of ks) if(v!==nv) n+=renameOpt(k,v,g,nv); optSel.clear(); await save(); toast(`已改成「${nv}」，更新了 ${n} 筆紀錄`); rerender(); }
+  else if(a==="themeMenu"){ const pop=$("#themePop"); if(!pop.hidden){ pop.hidden=true; return; } const r=b.getBoundingClientRect(); pop.style.top=(r.bottom+8)+"px"; pop.style.right=Math.max(8, innerWidth-r.right)+"px";
+    pop.innerHTML = `<div class="tp-h">版面樣式</div>` + THEMES.map(([k,l,d])=>`<button type="button" role="menuitemradio" aria-checked="${(db.settings.theme||"")===k}" data-act="setTheme" data-theme="${k}"><span class="sw sw-${k||"index"}" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${l}</b><small>${d}</small></span></button>`).join(""); pop.hidden=false; }
+  else if(a==="setTheme"){ db.settings.theme=b.dataset.theme; db.settings.u=Date.now(); $("#themePop").hidden=true; await save(); rerender(); }
+  else if(a==="readMode"){ wq.read = !wq.read; if(wq.read) pick = null; rerender(); }
+  else if(a==="readStart"){ if(wordList.length) openReader(wordList[0]); }
+  else if(a==="undo") undo();
+  else if(a==="redo") redo();
   else if(a==="exportCsv") exportWords("csv");
   else if(a==="exportTsv") exportWords("tsv");
   else if(a==="importCsv") $("#importCsv").click();
@@ -1346,16 +1557,6 @@ document.addEventListener("click", async e => {
   else if(a==="importJson") $("#importJson").click();
   else if(a==="exportRecCsv") exportRecords();
   else if(a==="importRecCsv") $("#importRecCsv").click();
-  else if(a==="tplRec") download("練習紀錄範例.csv", "\ufeff"+[REC_COLS,
-      ["2026-12-01","多益","Part 2 應答問題","多益官方全真試題 Test 1",15,25,6,"","","","","","","沒聽到開頭疑問詞×3；相似音陷阱×2","Where/When 問句聽成 What"],
-      ["2026-12-07","多益","完整模考","多益官方全真試題 Test 3",120,200,44,"","",405,370,"","","單字量不足×6",""],
-      ["2026/12/09","雅思","Writing Task 2 議論文","劍橋雅思 19",40,"","","",6.5,"","","","","","寫作、口說沒有題數，填分數"],
-      ["2026-12-12","自由練習","跟讀 Shadowing","TED Talk",25,"","","","","","","","","","只填日期和題型也可以"]].map(r=>r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
-  else if(a==="tplWords") download("單字範例.csv", "\ufeff"+[["單字","詞性","中文意思","用法／例句","筆記","群組"],
-      ["allocate","v.","分配、撥出","allocate funds to the project","常和 to 一起用","多益"],
-      ["tentative","adj.","暫定的","a tentative schedule","","多益"],
-      ["in lieu of","phr.","代替","in lieu of payment","詞性可填 n. v. adj. adv. prep. conj. pron. phr. idiom","多益"],
-      ["hypothesis","n.","假說","test a hypothesis","複數 hypotheses","托福"]].map(r=>r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
   else if(a==="saveToken"){ const v=$("#tokIn").value.trim(); if(!v && !localStorage.getItem(TOKEN_KEY)) return toast("請先貼上 token"); if(v){ localStorage.setItem(TOKEN_KEY, v); localStorage.removeItem(GIST_KEY); } localStorage.setItem(AUTO_KEY, $("#autoIn").checked?"1":"0"); await syncNow(true); rerender(); }
   else if(a==="syncNow"){ await syncNow(true); if(route.name==="settings") rerender(); }
   else if(a==="forgetToken"){ if(!confirm("移除這台裝置的 token？雲端資料不會被刪除。")) return; localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(GIST_KEY); setSync("off","未設定同步"); rerender(); }
@@ -1533,6 +1734,27 @@ $("#recDelete").addEventListener("click", async () => { if(!editing || !confirm(
 /* ================= word dialog ================= */
 const dW = $("#dlgWord"), fW = $("#wordForm"); let editingW = null;
 fW.elements.pos.innerHTML = POS.map(([p,n])=>`<option value="${p}">${p} ${n}</option>`).join("");
+/* reading mode: full word card, step through the current filtered list */
+const dRd = $("#dlgRead"); let readIdx = 0;
+function openReader(id){ readIdx = Math.max(0, wordList.indexOf(id)); showReader(); if(!dRd.open) dRd.showModal(); }
+function showReader(){
+  const w = db.words.find(x=>x.id===wordList[readIdx]); if(!w) return dRd.close();
+  const d = w.srs?.due, st = isNewW(w) ? "新卡" : d<=today() ? "今天到期" : `${fmtShort(d)} 複習・間隔 ${w.srs.ivl} 天`;
+  $("#readPos").textContent = `${readIdx+1} / ${wordList.length}`;
+  $("#readBody").innerHTML = `<div class="rd-top"><h2 class="rd-w">${esc(w.word)}</h2>${posBadge(w.pos)}<button class="say" type="button" data-say="${esc(w.word)}" aria-label="朗讀">${icon("speak")}</button></div>
+    <p class="rd-m">${esc(w.mean)}</p>
+    ${w.use?`<section><h3>用法／例句</h3><p class="rd-t">${esc(w.use)}</p></section>`:""}
+    ${w.memo?`<section><h3>筆記</h3><p class="rd-t">${esc(w.memo)}</p></section>`:""}
+    <p class="small muted">${groupsOf(w).length?`群組：${esc(groupsOf(w).join("、"))}・`:""}${st}${w.srs?.lapses?`・忘記 ${w.srs.lapses} 次`:""}</p>`;
+  $("#readBody").scrollTop = 0;
+  $("#readPrev").disabled = readIdx===0; $("#readNext").textContent = readIdx===wordList.length-1 ? "看完了" : "下一張 →";
+}
+$("#readPrev").addEventListener("click", ()=>{ if(readIdx>0){ readIdx--; showReader(); } });
+$("#readNext").addEventListener("click", ()=>{ if(readIdx<wordList.length-1){ readIdx++; showReader(); } else dRd.close(); });
+$("#readEdit").addEventListener("click", ()=>{ const id = wordList[readIdx]; dRd.close(); openWord(id); });
+dRd.querySelector("[data-close]").addEventListener("click", ()=>dRd.close());
+dRd.addEventListener("keydown", e=>{ if(e.key==="ArrowRight"||(e.key===" "&&!e.target.closest("button"))){ e.preventDefault(); $("#readNext").click(); } else if(e.key==="ArrowLeft"){ e.preventDefault(); $("#readPrev").click(); } });
+dRd.addEventListener("click", e=>{ if(e.target===dRd) dRd.close(); });
 function openWord(id){
   editingW = id ? db.words.find(w=>w.id===id) : null; const w = editingW||{};
   $("#dlgWordTitle").textContent = editingW ? "編輯單字" : "新增單字";
@@ -1591,7 +1813,7 @@ function importRecords(rows){
     if(!m || !type || (total!=null && wrong!=null && wrong>total) || (total!=null && total<0)){ out.bad.push(i+2); return; }
     const rec = { id:uid(), c:Date.now()+i, u:Date.now(), date:`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`, cat:get(r,"類別")||defaultCat(), type, source:get(r,"來源"),
       min:num(get(r,"分鐘")), total, wrong: total!=null && wrong==null ? 0 : wrong, score:get(r,"分數"),
-      errs: get(r,"錯題類型").split(/[；;、]/).map(x=>x.trim()).filter(Boolean).map(x=>{ const mm=/^(.*?)[×x*](\d+)$/.exec(x); return mm ? {c:mm[1].trim(), n:+mm[2]} : {c:x, n:1}; }),
+      errs: get(r,"錯題類型").split(/[；;\n]/) /* not 、: built-in causes contain it */.map(x=>x.trim()).filter(Boolean).map(x=>{ const mm=/^(.*?)[×x*](\d+)$/.exec(x); return mm ? {c:mm[1].trim(), n:+mm[2]} : {c:x, n:1}; }),
       note:get(r,"筆記"), files:[] };
     [["聽力","lScore"],["閱讀","rScore"],["寫作","wScore"],["口說","sScore"]].forEach(([h,k]) => { const v=num(get(r,h)); if(v!=null) rec[k]=v; });
     if(have.has(key(rec))){ out.skip++; return; }
@@ -1627,11 +1849,12 @@ $("#importCsv").addEventListener("change", async e => {
   const file=e.target.files[0]; e.target.value=""; if(!file) return;
   const rows = parseCSV(await file.text()); if(!rows.length) return toast("檔案是空的");
   const hasHead = /單字|word/i.test(rows[0][0]); const body = hasHead ? rows.slice(1) : rows;
-  const have = new Set(db.words.map(w=>w.word.toLowerCase())); let n=0, skip=0;
+  const key = (w,p) => w.toLowerCase()+"|"+p; const have = new Set(db.words.map(w=>key(w.word,w.pos))); let n=0, skip=0; // same word with another part of speech is a separate card
   const posKeys = POS.map(p=>p[0]); const byName = Object.fromEntries(POS.map(([p,nm])=>[nm,p]));
-  for(const r of body){ const word=(r[0]||"").trim(); if(!word){continue;} if(have.has(word.toLowerCase())){skip++;continue;}
+  for(const r of body){ const word=(r[0]||"").trim(); if(!word){continue;}
     let pos=(r[1]||"").trim(); pos = posKeys.includes(pos)?pos: byName[pos] || (posKeys.find(p=>p.replace(".","")===pos.replace(".","").toLowerCase())) || "other";
-    db.words.push({id:uid(), c:Date.now()+n, cd:today(), u:Date.now(), mode:mode(), word, pos, mean:(r[2]||"").trim(), use:(r[3]||"").trim(), memo:(r[4]||"").trim(), tag:(r[5]||"").trim(), srs:null}); have.add(word.toLowerCase()); n++; }
+    if(have.has(key(word,pos))){ skip++; continue; }
+    db.words.push({id:uid(), c:Date.now()+n, cd:today(), u:Date.now(), mode:mode(), word, pos, mean:(r[2]||"").trim(), use:(r[3]||"").trim(), memo:(r[4]||"").trim(), tag:(r[5]||"").trim(), srs:null}); have.add(key(word,pos)); n++; }
   rq=null; await save(); toast(`匯入 ${n} 個單字${skip?`，略過 ${skip} 個重複`:""}`); rerender();
 });
 $("#importJson").addEventListener("change", async e => {
@@ -1675,7 +1898,7 @@ async function syncNow(loud){
       if(f){ const text = f.truncated ? await (await fetch(f.raw_url)).text() : f.content; try{ remote = JSON.parse(text); }catch{} }
     }
     const before = JSON.stringify([db.records.length, db.words.length, db.updatedAt]);
-    if(remote){ db = merge(db, remote); }
+    if(remote){ db = merge(db, remote); const s2 = snap(); if(s2 !== hist.cur){ hist.undo = []; hist.redo = []; hist.cur = s2; } } // changes from another device: old steps no longer apply
     const body = JSON.stringify({description:"english-log sync（英文學習紀錄）", files:{[GIST_FILE]:{content:JSON.stringify(db)}}});
     if(id) await gh("/gists/"+id, {method:"PATCH", body});
     else { const g = await gh("/gists", {method:"POST", body: JSON.stringify({...JSON.parse(body), public:false})}); localStorage.setItem(GIST_KEY, g.id); }
@@ -1706,6 +1929,7 @@ function loadSample(){
 (async function boot(){
   await idb.open();
   db = normalize(await idb.get("db"));
+  hist.cur = snap();
   if(localStorage.getItem(TOKEN_KEY)){ const ls = localStorage.getItem(LASTSYNC_KEY); setSync("ok", ls ? `上次同步 ${fmtShort(ymd(new Date(ls)))}` : "已設定同步"); }
   render();
   if(localStorage.getItem(TOKEN_KEY) && localStorage.getItem(AUTO_KEY)!=="0") syncNow(false);
