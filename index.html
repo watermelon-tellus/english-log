@@ -45,7 +45,7 @@
 :root[data-theme="dark"] .tabchip{background:color-mix(in srgb,var(--c) 24%,var(--paper));color:color-mix(in srgb,var(--c) 55%,white);border-bottom-color:var(--c)}
 :root[data-theme="dark"] .brand-mark{background:#E8E3DA}
 :root[data-theme="dark"] select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B6BDCC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
-:root[data-theme="dark"] .thumb.dk, :root[data-theme="dark"] .pos{color:#fff}
+:root[data-theme="dark"] .pos{color:#fff}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);background:var(--page);color:var(--ink);font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -85,7 +85,7 @@ main{padding:36px 48px 72px;min-width:0;max-width:1240px;width:100%}
 /* thumb index (signature) */
 .thumbs{position:fixed;right:0;top:132px;display:flex;flex-direction:column;gap:5px;z-index:5}
 .thumb{display:flex;align-items:center;justify-content:flex-start;height:44px;width:var(--l,30px);padding-left:9px;border:0;border-radius:8px 0 0 8px;background:var(--c);color:#fff;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;transition:width .5s var(--ease),filter .15s;position:relative}
-.thumb.dk{color:var(--ink)}
+
 .thumb:hover{filter:brightness(1.07)}
 .thumb .tip{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%) translateX(4px);background:var(--ink);color:var(--on-ink);font-weight:500;font-size:12px;white-space:nowrap;padding:5px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:.16s var(--ease)}
 .thumb:hover .tip,.thumb:focus-visible .tip{opacity:1;transform:translateY(-50%)}
@@ -134,7 +134,7 @@ section+section,.block+.block,.cols+section{margin-top:44px}
 /* index-tab chips */
 .tabchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;line-height:1;padding:5px 8px 4px;border-radius:6px 6px 0 0;border-bottom:2px solid var(--c);background:color-mix(in srgb,var(--c) 13%,white);color:color-mix(in srgb,var(--c) 70%,#111);white-space:nowrap}
 .pos{display:inline-block;font-size:12px;font-weight:700;font-style:normal;padding:1px 7px;border-radius:4px;background:var(--c,var(--p2));color:#fff;line-height:1.6}
-.pos.dk{color:var(--ink)}
+
 
 /* words today */
 .wordrow{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:center}
@@ -413,7 +413,6 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
   .kv div:nth-child(n+3){border-top:1px solid var(--rule)}
   .mthumbs{display:flex;align-items:flex-end;gap:4px;height:96px;border-bottom:2px solid var(--ink);margin-bottom:6px}
   .mthumbs a{flex:1;background:var(--c);border-radius:6px 6px 0 0;color:#fff;font-size:11px;font-weight:700;text-align:center;padding-top:4px;text-decoration:none;height:var(--h)}
-  .mthumbs a.dk{color:var(--ink)}
   .vgrid{grid-template-columns:1fr 1fr}
   .vcell{min-height:104px;padding:10px 12px}
   .vcell b{font-size:16px}
@@ -998,7 +997,6 @@ const POS = [["n.","名詞"],["v.","動詞"],["adj.","形容詞"],["adv.","副�
 const POS_COLOR = {"n.":"var(--p1)","v.":"var(--p2)","adj.":"var(--p5)","adv.":"var(--p7)","prep.":"var(--p3)","conj.":"var(--p4)","pron.":"var(--p4)","phr.":"var(--p6)","idiom":"var(--p6)","other":"#6B7487"};
 const PART_COLOR = {1:"var(--p1)",2:"var(--p2)",3:"var(--p3)",4:"var(--p4)",5:"var(--p5)",6:"var(--p6)",7:"var(--p7)"};
 const CAT_COLOR = {"多益":"var(--toeic)","雅思":"var(--p6)","托福":"var(--p2)","自由練習":"var(--p5)","課程":"var(--p7)"};
-const DARK_TEXT = new Set(["var(--p5)"]);
 const PART_Q = {1:6,2:25,3:39,4:30,5:30,6:16,7:54};
 const PART_NAME = {1:"照片描述",2:"應答問題",3:"簡短對話",4:"簡短獨白",5:"句子填空",6:"段落填空",7:"單篇與多篇閱讀"};
 const L_CURVE=[[0,5],[10,40],[20,85],[30,135],[40,190],[50,245],[60,300],[70,355],[75,385],[80,415],[85,445],[90,470],[96,495],[100,495]];
@@ -1281,7 +1279,7 @@ function renderThumbs(){
     ? [1,2,3,4,5,6,7].map(p => ({label:`P${p}`, name:`Part ${p} ${PART_NAME[p]}`, c:PART_COLOR[p], hit:r=>r.cat==="多益" && partOf(r.type)===p, href:`#records?cat=多益&part=${p}`}))
     : [["聽","聽力","var(--p1)"],["讀","閱讀","var(--p6)"],["寫","寫作","var(--p5)"],["說","口說","var(--p2)"]].map(([l,n,c]) => ({label:l, name:n, c, hit:r=>skillOf(r.type)===n, href:`#records?${EXAMS.includes(m)?`cat=${m}&`:""}skill=${n}`}));
   const counts = items.map(it => recs.filter(it.hit).reduce((a,r)=>a+misses(r),0)); const max = Math.max(1, ...counts);
-  $("#thumbs").innerHTML = items.map((it,i) => `<a class="thumb ${DARK_TEXT.has(it.c)?"dk":""}" href="${it.href}" style="--c:${it.c};--l:${30 + Math.round(46*counts[i]/max)}px" aria-label="${esc(it.name)}，近 30 天錯 ${counts[i]} 次">${it.label}<span class="tip">${esc(it.name)}・近 30 天錯 ${counts[i]} 次</span></a>`).join("") + `<span class="thumbs-cap">錯得越多，凸得越長</span>`;
+  $("#thumbs").innerHTML = items.map((it,i) => `<a class="thumb" href="${it.href}" style="--c:${it.c};--l:${30 + Math.round(46*counts[i]/max)}px" aria-label="${esc(it.name)}，近 30 天錯 ${counts[i]} 次">${it.label}<span class="tip">${esc(it.name)}・近 30 天錯 ${counts[i]} 次</span></a>`).join("") + `<span class="thumbs-cap">錯得越多，凸得越長</span>`;
 }
 
 /* ================= views ================= */
@@ -1310,7 +1308,7 @@ function todaysWords(){
   const idx = ws.map((_,i)=>i); for(let i=idx.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
   return idx.slice(0,3).map(i=>ws[i]);
 }
-function posBadge(p){ const c = POS_COLOR[p] || "#6B7487"; return p ? `<i class="pos ${DARK_TEXT.has(c)?"dk":""}" style="--c:${c}">${esc(p)}</i>` : ""; }
+function posBadge(p){ const c = POS_COLOR[p] || "#6B7487"; return p ? `<i class="pos" style="--c:${c}">${esc(p)}</i>` : ""; }
 function predFor(exam, compact){ return exam==="多益" ? predBlock(predictToeic(RV()), compact) : bandBlock(exam, predictBands(exam, RV()), compact); }
 function predBlock(pr, compact){
   const T = +goalOf("多益").target || 850;
@@ -1469,7 +1467,7 @@ function barRow(label, a, c, extra, href){
 function scaleRow(){ return `<div class="scale"><span></span><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><span></span><span></span></div>`; }
 function partBars(recs){
   const t=today(); const w = partWrong(60);
-  const thumbs = (()=>{ const max=Math.max(1,...Object.values(w)); return `<div class="mthumbs" aria-hidden="true">${[1,2,3,4,5,6,7].map(p=>`<a class="${DARK_TEXT.has(PART_COLOR[p])?"dk":""}" href="#records?cat=多益&part=${p}" style="--c:${PART_COLOR[p]};--h:${18+Math.round(78*w[p]/max)}%">P${p}</a>`).join("")}</div><p class="small muted" style="margin-bottom:16px">標籤越高，近 60 天錯越多題。點一下看該 Part 的錯題。</p>`; })();
+  const thumbs = (()=>{ const max=Math.max(1,...Object.values(w)); return `<div class="mthumbs" aria-hidden="true">${[1,2,3,4,5,6,7].map(p=>`<a href="#records?cat=多益&part=${p}" style="--c:${PART_COLOR[p]};--h:${18+Math.round(78*w[p]/max)}%">P${p}</a>`).join("")}</div><p class="small muted" style="margin-bottom:16px">標籤越高，近 60 天錯越多題。點一下看該 Part 的錯題。</p>`; })();
   const rows = [1,2,3,4,5,6,7].map(p=>{ const rs = recs.filter(r=>partOf(r.type)===p && r.total>0 && diffDays(t,r.date)<=60); const tot=rs.reduce((a,r)=>a+ +r.total,0), wr=rs.reduce((a,r)=>a+(+r.wrong||0),0); const a = tot? (tot-wr)/tot : null; return barRow(`Part ${p} <span class="muted small">${PART_NAME[p]}</span>`, a, PART_COLOR[p], tot?`錯 ${wr}/${tot}`:"未練習", `#records?cat=多益&part=${p}`); });
   return thumbs + `<div class="bars"><div class="small muted" style="font-weight:700">聽力</div>${rows.slice(0,4).join("")}<div class="small muted" style="font-weight:700;margin-top:8px">閱讀</div>${rows.slice(4).join("")}</div>${scaleRow()}`;
 }
