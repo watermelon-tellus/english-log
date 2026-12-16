@@ -636,7 +636,11 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 /* teacher's red pen on every number */
 :root[data-theme="test"] :is(.fig strong,.pred strong,.rec .acc,.goalchip b,.wtotal b){font-family:"Caveat",cursive;font-weight:700;color:var(--red);letter-spacing:0}
 :root[data-theme="test"] .fig strong{font-size:50px;line-height:1;display:inline-block;transform:rotate(-6deg)}
-:root[data-theme="test"] .fig strong em,:root[data-theme="test"] .rec .acc small{font-family:var(--font);color:var(--ink-3)}
+:root[data-theme="test"] .fig strong em{font-family:var(--font);color:var(--ink-3)}
+:root[data-theme="test"] .rec .acc{display:flex;flex-direction:column;align-items:flex-end}
+:root[data-theme="test"] .rec .acc small{order:2;font:700 17px "Caveat",cursive;color:#B3424A;margin-top:3px}
+:root[data-theme="test"] .rec .acc::after{order:1;align-self:stretch}
+:root[data-theme="test"] .rec .acc:has(small:empty)::after{display:none}
 :root[data-theme="test"] .rec .acc{font-size:28px;transform:rotate(-5deg)}
 :root[data-theme="test"] .pred .sum strong{font-size:58px;display:inline-block;padding:0 18px;border:3px solid var(--red);border-radius:50% 46% 52% 44%/58% 50% 46% 52%;transform:rotate(-4deg)}
 :root[data-theme="test"] .pred .half strong{text-decoration:underline 2.5px var(--red);text-underline-offset:6px}
@@ -664,14 +668,14 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 .themebtn{position:fixed;top:16px;right:18px;z-index:30;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);cursor:pointer;box-shadow:0 6px 16px -10px var(--shadow);transition:transform .2s var(--ease),color .15s,border-color .15s}
 .themebtn:hover{color:var(--ink);border-color:var(--ink-3);transform:rotate(-12deg)}
 .themebtn .i{width:20px;height:20px}
-.themepop{position:fixed;z-index:60;width:270px;padding:8px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);box-shadow:0 18px 40px -18px var(--shadow);display:grid;gap:2px}
+.themepop{position:fixed;z-index:60;width:176px;padding:6px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);box-shadow:0 18px 40px -18px var(--shadow);display:grid;gap:2px}
 .themepop[hidden]{display:none}
 .tp-h{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);padding:6px 10px 4px}
-.themepop button{display:flex;align-items:center;gap:12px;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.themepop button{display:flex;align-items:center;gap:12px;padding:6px 8px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .themepop button:hover{background:var(--tint)}
 .themepop button[aria-checked="true"]{background:var(--sel);box-shadow:inset 0 0 0 1px var(--p1)}
 .themepop b{display:block;font-size:14px}.themepop small{display:block;font-size:12px;color:var(--ink-3);line-height:1.4}
-.sw{flex:none;width:38px;height:30px;border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--rule)}
+.sw{flex:none;width:34px;height:26px;border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--rule)}
 .sw i{position:absolute}
 .sw i:nth-child(1){left:0;top:0;bottom:0;width:11px}
 .sw i:nth-child(2){left:15px;right:5px;top:8px;height:3px;border-radius:2px}
@@ -1138,7 +1142,7 @@ async function pickApply(){
   await save(); toast(`已修改 ${n} ${pick.kind==="records"?"筆紀錄":"個單字"}`); rerender();
 }
 window.addEventListener("hashchange", () => render());
-const THEMES = [["","索引標籤","預設，白底深藍、彩色 Part 標籤"],["paper","紙本","米色紙張，看久眼睛比較舒服"],["dark","深色","晚上讀書用，降低亮度"],["journal","手帳風","粉橘點點紙、便條紙單字卡、紙膠帶"],["note","筆記風","橫線筆記本、標籤貼紙側欄、鋼筆數字"],["test","考試風","考卷、紅筆分數、劃卡選項"]];
+const THEMES = [["","預設"],["paper","米色"],["dark","深色"],["journal","手帳風"],["note","筆記風"],["test","考試風"]];
 function rerender(){ const y = scrollY; render(true); window.scrollTo(0,y); }
 
 function sampleBanner(){
@@ -1725,7 +1729,7 @@ document.addEventListener("click", async e => {
   else if(a==="optDel"){ if(!confirm(`刪除選取的 ${optSel.size} 個自訂選項？已經記錄的紀錄不受影響。`)) return; for(const x of optSel){ const [k,g,v]=JSON.parse(x); removeOpt(k,v,g); } optSel.clear(); await save(); toast("已刪除"); rerender(); }
   else if(a==="optRename"){ const nv=$("#optNew").value.trim(); if(!nv) return toast("請先填新名稱"); const ks=[...optSel].map(x=>JSON.parse(x)); if(new Set(ks.map(([k,g])=>k+"|"+g)).size!==1) return toast("一次只能改同一種選項（同一組的類別、題型或錯題類型）"); let n=0; for(const [k,g,v] of ks) if(v!==nv) n+=renameOpt(k,v,g,nv); optSel.clear(); await save(); toast(`已改成「${nv}」，更新了 ${n} 筆紀錄`); rerender(); }
   else if(a==="themeMenu"){ const pop=$("#themePop"); if(!pop.hidden){ pop.hidden=true; return; } const r=b.getBoundingClientRect(); pop.style.top=(r.bottom+8)+"px"; pop.style.right=Math.max(8, innerWidth-r.right)+"px";
-    pop.innerHTML = `<div class="tp-h">版面樣式</div>` + THEMES.map(([k,l,d])=>`<button type="button" role="menuitemradio" aria-checked="${(db.settings.theme||"")===k}" data-act="setTheme" data-theme="${k}"><span class="sw sw-${k||"index"}" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${l}</b><small>${d}</small></span></button>`).join(""); pop.hidden=false; }
+    pop.innerHTML = `<div class="tp-h">版面樣式</div>` + THEMES.map(([k,l])=>`<button type="button" role="menuitemradio" aria-checked="${(db.settings.theme||"")===k}" data-act="setTheme" data-theme="${k}"><span class="sw sw-${k||"index"}" aria-hidden="true"><i></i><i></i><i></i></span><b>${l}</b></button>`).join(""); pop.hidden=false; }
   else if(a==="setTheme"){ db.settings.theme=b.dataset.theme; db.settings.u=Date.now(); $("#themePop").hidden=true; await save(); rerender(); }
   else if(a==="readMode"){ wq.read = !wq.read; if(wq.read) pick = null; rerender(); }
   else if(a==="readStart"){ if(wordList.length) openReader(wordList[0]); }
