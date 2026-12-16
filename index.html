@@ -489,7 +489,9 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .reader footer .r{display:flex;gap:8px}
 /* guide: text column + sticky side panel */
 .helpgrid{display:grid;grid-template-columns:minmax(0,72ch) minmax(260px,1fr);gap:56px;align-items:start}
-.help-aside{position:sticky;top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));align-content:start;gap:16px;max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:thin;padding-right:2px}
+.help-aside{position:sticky;top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));align-content:start;gap:16px;max-height:calc(100vh - 20px);overflow:auto;scrollbar-width:none;padding:14px 10px 14px 2px;margin-right:-10px}
+/* still scrolls with the wheel when taller than the screen, just without a bar; the padding leaves room for tape, rings and shadows */
+.help-aside::-webkit-scrollbar{display:none}
 .aside-card{border:1px solid var(--rule);border-radius:12px;background:var(--paper);padding:16px 18px}
 .aside-card h3{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);margin-bottom:10px}
 .aside-card p{font-size:13px;color:var(--ink-2);margin-bottom:10px}
