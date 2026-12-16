@@ -1016,6 +1016,7 @@ const ymd = d => `${d.getFullYear()}-${z2(d.getMonth()+1)}-${z2(d.getDate())}`;
 const today = () => ymd(new Date());
 const parseD = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
 const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate()+n); return ymd(d); };
+const validDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && ymd(parseD(s))===s; // rejects 2026-13-40, 2026-02-30
 const diffDays = (a, b) => Math.round((parseD(a) - parseD(b)) / DAY);
 const WK = ["日","一","二","三","四","五","六"];
 const fmtDate = s => { const d = parseD(s); return `${d.getMonth()+1} 月 ${d.getDate()} 日・週${WK[d.getDay()]}`; };
@@ -1246,7 +1247,7 @@ function pickFieldSync(){
 async function pickApply(){
   const k = $("#pkField").value, v = $("#pkVal").value.trim(), now = Date.now();
   if(k!=="reset" && !v) return toast("請先填要改成的值");
-  if(k==="date" && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return toast("日期格式不對");
+  if(k==="date" && !validDate(v)) return toast("日期不對，請寫成 2026-12-01");
   if(k==="pos" && !POS.some(p=>p[0]===v)) return toast("詞性請從清單選：" + POS.map(p=>p[0]).join(" "));
   const list = pick.kind==="records" ? db.records : db.words; let n = 0;
   for(const x of list){ if(!pick.ids.has(x.id)) continue; n++; x.u = now;
@@ -2110,10 +2111,10 @@ function importRecords(rows){
   const key = r => [r.date,r.cat,r.type,r.source,r.total,r.wrong].join("|");
   const have = new Set(db.records.map(key)); const out = {n:0, skip:0, bad:[]};
   rows.slice(1).forEach((r,i) => {
-    const m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(get(r,"日期"));
+    const m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(get(r,"日期")), date = m && `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
     const type = get(r,"題目類型"); let total = num(get(r,"題數")), wrong = num(get(r,"答錯"));
-    if(!m || !type || (total!=null && wrong!=null && wrong>total) || (total!=null && total<0)){ out.bad.push(i+2); return; }
-    const rec = { id:uid(), c:Date.now()+i, u:Date.now(), date:`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`, cat:get(r,"類別")||defaultCat(), type, source:get(r,"來源"),
+    if(!m || !validDate(date) || !type || (total!=null && wrong!=null && wrong>total) || (total!=null && total<0)){ out.bad.push(i+2); return; }
+    const rec = { id:uid(), c:Date.now()+i, u:Date.now(), date, cat:get(r,"類別")||defaultCat(), type, source:get(r,"來源"),
       min:num(get(r,"分鐘")), total, wrong: total!=null && wrong==null ? 0 : wrong, score:get(r,"分數"),
       errs: get(r,"錯題類型").split(/[；;\n]/) /* not 、: built-in causes contain it */.map(x=>x.trim()).filter(Boolean).map(x=>{ const mm=/^(.*?)[×x*](\d+)$/.exec(x); return mm ? {c:mm[1].trim(), n:+mm[2]} : {c:x, n:1}; }),
       note:get(r,"筆記"), files:[] };
@@ -2150,7 +2151,7 @@ function parseCSV(text){
 $("#importCsv").addEventListener("change", async e => {
   const file=e.target.files[0]; e.target.value=""; if(!file) return;
   const rows = parseCSV(await file.text()); if(!rows.length) return toast("檔案是空的");
-  const hasHead = /單字|word/i.test(rows[0][0]); const body = hasHead ? rows.slice(1) : rows;
+  const hasHead = /^(單字|word|英文|英文單字)$/i.test(rows[0][0].trim()); /* exact match: a first word like "password" is data */ const body = hasHead ? rows.slice(1) : rows;
   const key = (w,p) => w.toLowerCase()+"|"+p; const have = new Set(db.words.map(w=>key(w.word,w.pos))); let n=0, skip=0; // same word with another part of speech is a separate card
   const posKeys = POS.map(p=>p[0]); const byName = Object.fromEntries(POS.map(([p,nm])=>[nm,p]));
   for(const r of body){ const word=(r[0]||"").trim(); if(!word){continue;}
