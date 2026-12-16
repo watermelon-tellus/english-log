@@ -663,7 +663,12 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .toggle input[type=checkbox]:checked{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
 :root[data-theme="test"] .vgrid,:root[data-theme="test"] .figs{border-top:3px double var(--ink)}
 :root[data-theme="test"] .face{border:1.5px solid var(--ink);border-radius:2px}
-@media (max-width:760px){:root[data-theme="test"] main{margin:0;box-shadow:none}:root[data-theme="test"] .view::after{position:static;display:block;margin:-14px 0 18px}}
+@media (max-width:760px){
+  /* phone: no room for the side marks, so move them to the edge and give text its own gutter */
+  :root[data-theme="test"] main{margin:0;box-shadow:none;padding-left:26px;background:repeating-linear-gradient(to bottom,#141414 0 4px,transparent 4px 22px) left 4px top 0/7px 100% no-repeat,var(--paper)}
+  :root[data-theme="test"] .view::after{display:none}
+  :root[data-theme="note"] main{padding-left:26px;background:linear-gradient(90deg,transparent 14px,#F3A6A6 14px 15.5px,transparent 15.5px),repeating-linear-gradient(transparent 0 31px,#DCE5F5 31px 32px)}
+}
 /* palette */
 .themebtn{position:fixed;top:16px;right:18px;z-index:30;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);cursor:pointer;box-shadow:0 6px 16px -10px var(--shadow);transition:transform .2s var(--ease),color .15s,border-color .15s}
 .themebtn:hover{color:var(--ink);border-color:var(--ink-3);transform:rotate(-12deg)}
