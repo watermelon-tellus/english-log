@@ -718,6 +718,44 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   :root[data-theme="test"] .view::after{display:none}
   :root[data-theme="note"] main{padding-left:26px;background:linear-gradient(90deg,transparent 14px,#F3A6A6 14px 15.5px,transparent 15.5px),repeating-linear-gradient(transparent 0 31px,#DCE5F5 31px 32px)}
 }
+/* ---------- guide side panel in the three styled themes ---------- */
+/* 手帳風: hand-drawn checklist, numbers in circles, sticker keys */
+:root[data-theme="journal"] .aside-card{margin-top:10px}
+:root[data-theme="journal"] .aside-card h3{display:inline-block;font-size:17px;letter-spacing:.04em;color:var(--ink);background:linear-gradient(transparent 55%,var(--hl) 55% 92%,transparent 92%);padding:0 4px}
+:root[data-theme="journal"] .toc-l a{font-size:15px;border-radius:12px}
+:root[data-theme="journal"] .toc-l a span{flex:none;display:inline-grid;place-items:center;width:28px;height:26px;border:2px solid var(--ink);border-radius:52% 48% 55% 45%/50% 56% 44% 50%;font:700 16px "Caveat",cursive;color:#D2654F;background:#fff}
+:root[data-theme="journal"] .toc-l a:nth-child(4n+2) span{background:#FFF1A8}
+:root[data-theme="journal"] .toc-l a:nth-child(4n+3) span{background:#CDEFE0}
+:root[data-theme="journal"] .toc-l a:nth-child(4n) span{background:#FFD6E0}
+:root[data-theme="journal"] .toc-l a:hover{background:linear-gradient(transparent 50%,var(--hl) 50% 90%,transparent 90%)}
+:root[data-theme="journal"] .toc-l a:hover span{transform:rotate(-10deg)}
+:root[data-theme="journal"] .keys kbd{border:2px solid var(--ink);border-radius:10px;background:#FFF1A8;box-shadow:2px 2px 0 var(--ink);font-family:"Caveat","LXGW WenKai TC",cursive;font-size:15px}
+:root[data-theme="journal"] .aside-dl .btn{border:2px dashed var(--ink);background:#fff;color:var(--ink);box-shadow:none}
+
+/* 筆記風: each card is an index card with a punched hole, red top line and blue rules */
+:root[data-theme="note"] .aside-card{position:relative;border:1px solid #D6DCE8;border-radius:6px;padding:16px 18px 16px 40px;
+  background:radial-gradient(circle at 20px 22px,var(--page) 5px,#C9D0DE 5.5px 6.5px,transparent 7px),
+    linear-gradient(transparent 44px,#F3A6A6 44px 45.5px,transparent 45.5px),
+    repeating-linear-gradient(transparent 0 33px,#E3EAF6 33px 34px) 0 46px/100% 100% no-repeat,#fff;
+  box-shadow:2px 3px 0 #E6E9F0,0 8px 14px -10px #1F243355}
+:root[data-theme="note"] .aside-card::before{content:"";position:absolute;left:11px;top:-9px;width:16px;height:30px;border:3px solid #A8AFBD;border-radius:9px;border-bottom-color:transparent;pointer-events:none}
+:root[data-theme="note"] .aside-card h3{font:700 22px var(--hand);letter-spacing:0;color:var(--pen);margin-bottom:12px}
+:root[data-theme="note"] .toc-l a{border-radius:0;padding:5px 8px;min-height:34px;align-items:center}
+:root[data-theme="note"] .toc-l a span{font:700 17px var(--hand);color:#C8324B;min-width:24px}
+:root[data-theme="note"] .toc-l a:hover{background:none;text-decoration:underline wavy var(--pen) 1.5px;text-underline-offset:5px}
+:root[data-theme="note"] .keys kbd{border:1.5px solid var(--pen);border-radius:5px;background:#fff;color:var(--pen);box-shadow:0 2px 0 var(--pen);font-family:var(--hand)}
+:root[data-theme="note"] .aside-dl .btn{border-color:var(--pen);color:var(--pen);background:#fff}
+
+/* 考試風: contents is the question list, numbers are answer-sheet bubbles */
+:root[data-theme="test"] .aside-card{border:1.5px solid var(--ink);border-radius:0;background:#fff;box-shadow:4px 4px 0 -1px #fff,4px 4px 0 0 #B9B6AE}
+:root[data-theme="test"] .aside-card h3{font:900 15px "Noto Serif TC",serif;letter-spacing:.12em;color:var(--ink);border-bottom:3px double var(--ink);padding-bottom:6px}
+:root[data-theme="test"] .toc-v h3::after{content:"（共 " attr(data-n) " 大題）";font-weight:500;font-size:12px;letter-spacing:0;color:var(--ink-3)}
+:root[data-theme="test"] .toc-l a{border-radius:0;font-family:"Noto Serif TC",serif;align-items:center}
+:root[data-theme="test"] .toc-l a span{flex:none;display:inline-grid;place-items:center;width:30px;height:18px;border:1.4px solid #D0202E;border-radius:50%;font:700 11px "Noto Serif TC",serif;color:#D0202E;transition:background .15s,color .15s}
+:root[data-theme="test"] .toc-l a:hover{background:none}
+:root[data-theme="test"] .toc-l a:hover span{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111;color:#fff}
+:root[data-theme="test"] .keys kbd{border:1.5px solid var(--ink);border-radius:0;background:#fff;box-shadow:none;font-family:"Noto Serif TC",serif}
+:root[data-theme="test"] .aside-dl .btn{border-radius:0;border:1.5px solid var(--ink)}
 /* palette */
 .themebtn{position:fixed;top:16px;right:18px;z-index:30;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);cursor:pointer;box-shadow:0 6px 16px -10px var(--shadow);transition:transform .2s var(--ease),color .15s,border-color .15s}
 .themebtn:hover{color:var(--ink);border-color:var(--ink-3);transform:rotate(-12deg)}
@@ -1757,7 +1795,7 @@ function vHelp(){
     <p class="note">token 只存在該裝置的瀏覽器，不會被上傳。附件會一起同步，單檔最好在 1 MB 以下。</p></section>
   </div>
   <aside class="help-aside">
-    <nav class="aside-card toc-v" aria-label="目錄"><h3>目錄</h3><div class="toc-l" style="--rows:${Math.ceil(HELP_SECS.length/2)}">${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}"><span>${String(i+1).padStart(2,"0")}</span>${t}</a>`).join("")}</div></nav>
+    <nav class="aside-card toc-v" aria-label="目錄"><h3 data-n="${HELP_SECS.length}">目錄</h3><div class="toc-l" style="--rows:${Math.ceil(HELP_SECS.length/2)}">${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}"><span>${String(i+1).padStart(2,"0")}</span>${t}</a>`).join("")}</div></nav>
     <div class="aside-card"><h3>範例檔</h3><p>照範例的欄位填，就能一次匯入很多筆。</p><div class="aside-dl">${SAMPLE_LINKS}</div></div>
     <div class="aside-card"><h3>鍵盤快捷鍵</h3><dl class="keys">
       <dt><kbd>空白鍵</kbd></dt><dd>單字卡翻面</dd>
