@@ -98,7 +98,7 @@ main{padding:36px 48px 72px;min-width:0;max-width:1240px;width:100%}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 h2.sec{font-size:17px;font-weight:700;display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
 h2.sec .aside{margin-left:auto;font-size:13px;font-weight:500}
-section+section,.block+.block{margin-top:44px}
+section+section,.block+.block,.cols+section{margin-top:44px}
 .muted{color:var(--ink-3)}
 .small{font-size:13px}
 
@@ -461,6 +461,14 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 /* toolbar: grouped controls of different weights instead of a row of identical buttons */
 .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tb-sep{width:1px;height:24px;background:var(--rule)}
+/* phone: undo/redo moves up beside the page title so the toggles share one row */
+@media (max-width:760px){
+  .vhead:has(.toolbar>.seg[aria-label="復原"]){position:relative}
+  .vhead:has(.toolbar>.seg[aria-label="復原"]) h1{padding-right:96px}
+  .toolbar>.seg[aria-label="復原"]{position:absolute;top:0;right:0}
+  .toolbar>.seg[aria-label="復原"]+.tb-sep{display:none}
+  .toolbar .tog{padding:0 9px}
+}
 .seg{display:inline-flex;align-items:stretch;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);overflow:hidden}
 .seg>button{border:0;background:none;min-height:38px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:background .15s}
 .seg>button+button{border-left:1px solid var(--rule)}
