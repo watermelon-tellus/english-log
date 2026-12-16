@@ -179,7 +179,8 @@ section+section,.block+.block,.cols+section{margin-top:44px}
 .file img{width:44px;height:44px;object-fit:cover;border-radius:4px}
 .file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
 .rec .rowact{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
-.dayhead{font-size:13px;color:var(--ink-3);font-weight:700;padding:22px 4px 6px;border-bottom:2px solid var(--ink)}
+.dayhead{font-size:13px;color:var(--ink-3);font-weight:700;padding:22px 4px 6px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;gap:12px}
+.dayhead .daymin{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}.dayhead .daymin b{color:var(--ink);font-size:15px;font-weight:700}
 .dayhead:first-child{padding-top:0}
 
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
@@ -1404,7 +1405,9 @@ function vRecords(){
   const list = all.filter(r => (!fc||r.cat===fc) && (!ft||r.type===ft) && (!fp||partOf(r.type)===fp) && (!fk||skillOf(r.type)===fk) && (!fe||(r.errs||[]).some(e=>e.c===fe)) && (!fs || [r.type,r.source,r.note,r.cat,...(r.errs||[]).map(e=>e.c)].join(" ").toLowerCase().includes(fs)));
   if(pick) pick.visible = list.map(r=>r.id);
   let html = "", last = "";
-  for(const r of list){ if(r.date!==last){ html += `<div class="dayhead">${fmtDate(r.date)}</div>`; last=r.date; } html += recRow(r); }
+  const dayMin = {}; for(const r of list) dayMin[r.date] = (dayMin[r.date]||0) + (+r.min||0); // follows the filters, like the rows below it
+  const hm = m => m<60 ? `<b>${m}</b> 分鐘` : `<b>${Math.floor(m/60)}</b> 小時${m%60?` <b>${m%60}</b> 分`:""}`;
+  for(const r of list){ if(r.date!==last){ html += `<div class="dayhead">${fmtDate(r.date)}${dayMin[r.date]?`<span class="daymin">共 ${hm(dayMin[r.date])}</span>`:""}</div>`; last=r.date; } html += recRow(r); }
   /* only types that have records, grouped like the record form: a chosen category by skill; "all" groups the types already used by category */
   const used = [...new Set(RV().filter(r=>!fc||r.cat===fc).map(r=>r.type).filter(Boolean))];
   const typeGroupsF = fc ? typeGroups(fc).map(([g,a])=>[g, a.filter(t=>used.includes(t))]) : [...new Set(RV().map(r=>r.cat))].map(c => [c, [...new Set(RV().filter(r=>r.cat===c).map(r=>r.type).filter(Boolean))]]);
