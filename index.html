@@ -494,7 +494,10 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .aside-card h3{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);margin-bottom:10px}
 .aside-card p{font-size:13px;color:var(--ink-2);margin-bottom:10px}
 .aside-dl{display:grid;gap:8px}.aside-dl .btn{justify-content:flex-start}
-.toc-v{display:grid;gap:2px}
+.toc-v{container-type:inline-size}
+.toc-l{display:grid;gap:2px}
+/* wide enough: split the list into two columns, read top-to-bottom */
+@container (min-width:360px){.toc-l{grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;column-gap:28px}}
 .toc-v a{display:flex;gap:10px;align-items:baseline;padding:5px 8px;margin:0 -8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
 .toc-v a span{font-size:11px;color:var(--ink-3);font-weight:700}
 .toc-v a:hover{background:var(--tint)}
@@ -1754,7 +1757,7 @@ function vHelp(){
     <p class="note">token 只存在該裝置的瀏覽器，不會被上傳。附件會一起同步，單檔最好在 1 MB 以下。</p></section>
   </div>
   <aside class="help-aside">
-    <nav class="aside-card toc-v" aria-label="目錄"><h3>目錄</h3>${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}"><span>${String(i+1).padStart(2,"0")}</span>${t}</a>`).join("")}</nav>
+    <nav class="aside-card toc-v" aria-label="目錄"><h3>目錄</h3><div class="toc-l" style="--rows:${Math.ceil(HELP_SECS.length/2)}">${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}"><span>${String(i+1).padStart(2,"0")}</span>${t}</a>`).join("")}</div></nav>
     <div class="aside-card"><h3>範例檔</h3><p>照範例的欄位填，就能一次匯入很多筆。</p><div class="aside-dl">${SAMPLE_LINKS}</div></div>
     <div class="aside-card"><h3>鍵盤快捷鍵</h3><dl class="keys">
       <dt><kbd>空白鍵</kbd></dt><dd>單字卡翻面</dd>
