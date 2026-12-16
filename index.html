@@ -8,7 +8,7 @@
 <title>英文學習紀錄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@600;700&family=Huninn&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B2540'/%3E%3Crect x='20' y='6' width='8' height='6' rx='2' fill='%2316968A'/%3E%3Crect x='20' y='14' width='8' height='6' rx='2' fill='%23E3A21A'/%3E%3Crect x='20' y='22' width='8' height='5' rx='2' fill='%23DD5A3E'/%3E%3Crect x='6' y='7' width='11' height='18' rx='2' fill='%23F6F7F4'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -22,7 +22,7 @@
   --safe-b:env(safe-area-inset-bottom,0px);
   --on-ink:#fff; --btn-hover:#26335A; --tint:#EEF1F5; --hover:#1B25400a; --sel:#EEF1F7; --cell-hover:#F0F4FB; --dash:#B8C0CD;
   --err-bd:#E6B3AD; --err-bg:#FDF3F1; --err-ink:#8E251C; --bad-bg:#FCEEEC; --ok-bg:#E3F3EA;
-  --ban-bg:#FFF6E0; --ban-bd:#F0D58C; --ban-ink:#6B4A06; --shadow:#1B254080; --hl:#CFE0FA;
+  --ban-bg:#FFF6E0; --ban-bd:#F0D58C; --ban-ink:#6B4A06; --shadow:#1B254080; --hl:#CFE0FA; --toeic:#C8324B;
 }
 /* 版面樣式: 紙本 (warm paper) and 深色 (dark) swap the same tokens */
 :root[data-theme="paper"]{
@@ -38,7 +38,7 @@
   --ok:#6DB68F; --warn:#D3A452; --bad:#E08A7C;
   --on-ink:#151412; --btn-hover:#FFFFFF; --tint:#262421; --hover:#ffffff0a; --sel:#2B2925; --cell-hover:#232120; --dash:#45413B;
   --err-bd:#5A3A33; --err-bg:#2A1F1C; --err-ink:#E9A898; --bad-bg:#33221F; --ok-bg:#1E2C24;
-  --ban-bg:#2B2519; --ban-bd:#57492A; --ban-ink:#E5D2A3; --shadow:#000000a6; --hl:#4A4232;
+  --ban-bg:#2B2519; --ban-bd:#57492A; --ban-ink:#E5D2A3; --shadow:#000000a6; --hl:#4A4232; --toeic:#E0566C;
 }
 :root[data-theme="dark"] .btn:not(.ghost):not(.danger){background:var(--ink);border-color:var(--ink)}
 :root[data-theme="dark"] .panel, :root[data-theme="dark"] .rec, :root[data-theme="dark"] .vcell{box-shadow:none}
@@ -127,6 +127,7 @@ section+section,.block+.block{margin-top:44px}
 .fig .meter{height:4px;background:var(--rule-soft);border-radius:2px;margin-top:10px;overflow:hidden}
 .fig .meter i{display:block;height:100%;background:var(--p2);border-radius:2px;transition:width .6s var(--ease)}
 .fig a,.fig button.link{font-size:13px}
+.mnum{display:none}
 
 .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;margin-top:40px}
 
@@ -166,9 +167,9 @@ section+section,.block+.block{margin-top:44px}
 .rec>summary:hover{background:var(--hover)}
 .rec .t1{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rec .t2{font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rec .acc{font-weight:700;font-size:18px;text-align:right;min-width:56px}
-.rec .acc small{display:block;font-size:11px;font-weight:500;color:var(--ink-3)}
-.rec .min{font-size:13px;color:var(--ink-3);min-width:52px;text-align:right}
+.rec .acc{font-weight:700;font-size:24px;line-height:1.15;text-align:right;min-width:64px}
+.rec .acc small{display:block;font-size:13px;font-weight:500;color:var(--ink-3)}
+.rec .min{font-size:14px;color:var(--ink-3);min-width:56px;text-align:right}
 .rec .body{padding:6px 4px 18px 4px;display:grid;gap:12px;animation:viewIn .22s var(--ease)}
 .errs{display:flex;flex-wrap:wrap;gap:6px}
 .errtag{font-size:13px;padding:2px 10px;border-radius:14px;border:1px solid var(--err-bd);color:var(--err-ink);background:var(--err-bg)}
@@ -504,6 +505,161 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 @media (min-width:1101px){.toc{display:none}}
 @media (max-width:1100px){.helpgrid{grid-template-columns:1fr;gap:28px}.help-aside{position:static;max-height:none;overflow:visible}.help-aside .toc-v{display:none}}
 @media (max-width:760px){.toolbar{width:100%}.toolbar .btn{flex:1}.tb-sep{display:none}}
+/* ---------- 手帳風：粉橘點點紙、便條紙、紙膠帶、手繪線條 ---------- */
+:root[data-theme="journal"]{
+  --page:#FFF0E6; --paper:#FFFAF4; --ink:#4A3530; --ink-2:#6B5048; --ink-3:#8C7067; --rule:#F1CDBD; --rule-soft:#F8E2D6;
+  --spine:#E9806B; --spine-2:#D2654F; --spine-ink:#FFF3EC; --btn-hover:#5E443D; --tint:#FFE7DA; --hover:#E9806B14; --sel:#FFE3D4;
+  --cell-hover:#FFF4EC; --dash:#E7B7A3; --shadow:#8C4A3A55; --hl:#FFD0B8; --toeic:#E2506B; --p1:#3F7BE0;
+  --r:16px; --r-sm:12px;
+  --font:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --tape1:repeating-linear-gradient(45deg,#FF9F8A 0 7px,#FFC2B3 7px 14px);
+  --tape2:repeating-linear-gradient(90deg,#FFD36E 0 6px,#FFE6A8 6px 12px);
+  --tape3:radial-gradient(#fff 2px,transparent 2.5px) 0 0/10px 10px,#9FD3C0;
+}
+:root[data-theme="journal"] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4l4.5 10.5L36 16l-8.5 7.5L30 35l-10-6-10 6 2.5-11.5L4 16l11.5-1.5z' fill='%23FFC94D' stroke='%234A3530' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") right 34px bottom 46px/44px no-repeat fixed,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 34S5 25 5 14.5C5 9 9 6 13 6c3.5 0 5.8 2 7 4.5C21.2 8 23.5 6 27 6c4 0 8 3 8 8.5C35 25 20 34 20 34z' fill='%23FF8FA3' stroke='%234A3530' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") right 92px bottom 28px/30px no-repeat fixed,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%234A3530' stroke-width='1.5'%3E%3Ccircle cx='20' cy='10' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='30' cy='18' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='26' cy='30' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='14' cy='30' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='10' cy='18' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='20' cy='21' r='5' fill='%23FFE08A'/%3E%3C/g%3E%3C/svg%3E") left 258px bottom 22px/38px no-repeat fixed,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 30c6-14 16-20 22-14s-4 14-8 8 6-16 16-14' fill='none' stroke='%23F08A6B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") right 60px top 70px/54px no-repeat fixed,radial-gradient(#F0C2AE 1.2px,transparent 1.5px) 0 0/22px 22px,var(--page)}
+:root[data-theme="journal"] .spine{background:radial-gradient(circle,var(--page) 5px,#B8503D 5.5px 6.5px,transparent 7px) right -4px top 14px/20px 36px repeat-y,var(--spine)}
+:root[data-theme="journal"] .nav a[aria-current="page"]{background:#FFF6EE;color:var(--ink);transform:rotate(-1.5deg);box-shadow:2px 3px 0 #B8503D55}
+:root[data-theme="journal"] .brand-mark{transform:rotate(-6deg)}
+/* tape on everything that is a card */
+:root[data-theme="journal"] :is(.panel,.empty,.figs,.pred,.face,.aside-card){position:relative}
+:root[data-theme="journal"] :is(.panel,.empty,.figs,.pred,.face.front,.aside-card)::before{content:"";position:absolute;z-index:2;top:-12px;left:28px;width:96px;height:24px;transform:rotate(-4deg);opacity:.85;background:var(--tape1);clip-path:polygon(3% 0,97% 6%,100% 30%,96% 52%,100% 76%,97% 100%,2% 94%,0 70%,4% 48%,0 24%);pointer-events:none}
+:root[data-theme="journal"] :is(.panel,.pred,.aside-card):nth-of-type(3n+2)::before{background:var(--tape2);left:auto;right:34px;transform:rotate(3deg)}
+:root[data-theme="journal"] :is(.panel,.aside-card):nth-of-type(3n)::before{background:var(--tape3);width:70px}
+:root[data-theme="journal"] :is(.panel,.empty,.pred,.aside-card){border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:4px 5px 0 var(--rule)}
+:root[data-theme="journal"] .figs{border:0;background:var(--paper);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:0 0 0 2px var(--ink),4px 5px 0 2px var(--rule);padding:4px 8px;margin-top:8px}
+:root[data-theme="journal"] .vhead h1{background:linear-gradient(transparent 58%,var(--hl) 58% 92%,transparent 92%);display:inline;padding:0 6px}
+:root[data-theme="journal"] h2.sec{text-decoration:underline wavy #F08A6B 1.5px;text-underline-offset:6px}
+/* handwritten numbers */
+:root[data-theme="journal"] :is(.fig strong,.pred strong,.rec .acc,.dh-num,.goalchip b,.wtotal b){font-family:"Caveat","LXGW WenKai TC",cursive;font-weight:700;letter-spacing:0}
+:root[data-theme="journal"] .fig strong{font-size:46px;line-height:1}
+:root[data-theme="journal"] .dh-num{font-size:96px;transform:rotate(-4deg);color:#D2654F;border-right:3px dashed var(--ink)}
+/* hand-drawn bars: wobbly outline + crayon hatching */
+:root[data-theme="journal"] :is(.fig .meter,.bar .track,.pred .cap){height:14px;background:var(--paper);border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;overflow:hidden}
+:root[data-theme="journal"] :is(.fig .meter i,.bar .track i,.pred .cap i){background:repeating-linear-gradient(-55deg,var(--c,#F08A6B) 0 3px,transparent 3px 6px);border-radius:0}
+:root[data-theme="journal"] .fig .meter i{--c:#F08A6B}
+:root[data-theme="journal"] .week div{background:repeating-linear-gradient(-55deg,#F08A6B 0 3px,#FFE3D4 3px 6px);border:2px solid var(--ink);border-bottom:0;border-radius:10px 14px 0 0}
+:root[data-theme="journal"] .week div.today{background:repeating-linear-gradient(-55deg,#E2506B 0 3px,#FFD0B8 3px 6px)}
+:root[data-theme="journal"] .week div.zero{border:0;background:var(--ink)}
+/* words = sticky notes */
+:root[data-theme="journal"] .vgrid{border:0;gap:18px;padding:12px 4px}
+:root[data-theme="journal"] .vcell,:root[data-theme="journal"] .wordrow{--note:#FFF1A8;background:var(--note);border:0!important;border-radius:2px 2px 18px 2px;box-shadow:0 1px 0 #0000000d,3px 6px 10px -6px #8C4A3A80;transform:rotate(-1deg);transition:transform .2s var(--ease),box-shadow .2s}
+:root[data-theme="journal"] :is(.vcell,.wordrow):nth-child(4n+2){--note:#FFD6E0;transform:rotate(1.2deg)}
+:root[data-theme="journal"] :is(.vcell,.wordrow):nth-child(4n+3){--note:#CDEFE0;transform:rotate(-.4deg)}
+:root[data-theme="journal"] :is(.vcell,.wordrow):nth-child(4n){--note:#D6E6FF;transform:rotate(.8deg)}
+:root[data-theme="journal"] :is(.vcell,.wordrow):hover{transform:rotate(0) translateY(-3px);background:var(--note);box-shadow:0 1px 0 #0000000d,4px 12px 16px -8px #8C4A3A90}
+:root[data-theme="journal"] .wordrow{padding:14px 16px;margin-bottom:12px}
+:root[data-theme="journal"] .face{background:#FFF1A8;border:0;border-radius:2px 2px 28px 2px;box-shadow:4px 10px 18px -8px #8C4A3A90}
+:root[data-theme="journal"] .face.back{background:#FFF8D2}
+:root[data-theme="journal"] .grade{border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+:root[data-theme="journal"] :is(.chip,.tog,.goalchip,.btn,.seg,.input){border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+:root[data-theme="journal"] .btn:not(.ghost):not(.danger){background:#E9806B;border-color:var(--ink);border-width:2px;color:#fff;box-shadow:3px 3px 0 var(--ink)}
+:root[data-theme="journal"] .tabchip{border-radius:10px 10px 2px 2px}
+:root[data-theme="journal"] .rec,:root[data-theme="journal"] .goalchip{border-style:dashed}
+
+/* ---------- 筆記風：橫線筆記本、標籤貼紙側欄、鋼筆數字 ---------- */
+:root[data-theme="note"]{
+  --page:#FBFAF6; --paper:#FFFFFF; --ink:#1F2433; --ink-2:#3E4456; --ink-3:#646A7B; --rule:#CFD5E2; --rule-soft:#E4E8F0;
+  --spine:#E7E3DA; --spine-2:#FFFFFF; --spine-ink:#2E3446; --btn-hover:#2C3E7A; --tint:#EEF1F8; --hover:#1F3A930c; --sel:#E9EEFB;
+  --cell-hover:#F5F7FC; --dash:#B9C2D6; --shadow:#1F243366; --hl:#FFF0A0; --toeic:#C8324B; --p1:#2747A8; --pen:#1F3A93;
+  --r:8px; --r-sm:6px;
+  --font:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; --hand:"Kalam","Huninn",cursive;
+}
+:root[data-theme="note"] main{background:linear-gradient(90deg,transparent 30px,#F3A6A6 30px 31.5px,transparent 31.5px),repeating-linear-gradient(transparent 0 31px,#DCE5F5 31px 32px);background-attachment:local}
+/* sidebar = a sheet of sticker labels */
+:root[data-theme="note"] .spine{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate%28-35 20 20%29'%3E%3Crect x='7' y='16' width='23' height='8' fill='%23FFD45C' stroke='%232E3446' stroke-width='1.5'/%3E%3Crect x='2' y='16' width='5' height='8' fill='%23F4A3A3' stroke='%232E3446' stroke-width='1.5'/%3E%3Cpath d='M30 16l8 4-8 4z' fill='%23F1D9B5' stroke='%232E3446' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M36 19v2' stroke='%232E3446' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") right 18px bottom 96px/64px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate%2818 20 20%29'%3E%3Crect x='7' y='14' width='26' height='12' rx='2' fill='%23fff' stroke='%232E3446' stroke-width='1.5'/%3E%3Crect x='7' y='14' width='11' height='12' rx='2' fill='%237FB3E8' stroke='%232E3446' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") left 34px bottom 108px/38px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 26'%3E%3Crect x='2' y='6' width='76' height='14' fill='%23FFF3B0' stroke='%232E3446' stroke-width='1.5'/%3E%3Cpath d='M8 6v5M14 6v8M20 6v5M26 6v8M32 6v5M38 6v8M44 6v5M50 6v8M56 6v5M62 6v8M68 6v5' stroke='%232E3446' stroke-width='1.2'/%3E%3C/svg%3E") left 24px bottom 64px/160px no-repeat,repeating-linear-gradient(transparent 0 3px,#00000006 3px 4px),var(--spine);border-right:1px solid #D4CEC1}
+:root[data-theme="note"] .brand{color:var(--ink)}
+:root[data-theme="note"] .nav{gap:8px}
+:root[data-theme="note"] .nav a{background:#FFFFFF;color:var(--spine-ink);border:1px solid #D9D3C6;border-radius:10px;box-shadow:0 1px 0 #D4CEC1;position:relative;padding-left:18px}
+:root[data-theme="note"] .nav a::before{content:"";position:absolute;left:7px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#D9D3C6}
+:root[data-theme="note"] .nav a:hover{background:#FFFDF3;color:var(--ink);transform:translateX(2px)}
+:root[data-theme="note"] .nav a[aria-current="page"]{background:#FFE58A;color:var(--ink);border-color:#E6C65A;transform:rotate(-2deg) translateX(6px);box-shadow:3px 4px 0 #0000001a;clip-path:polygon(0 0,100% 0,100% 62%,88% 100%,0 100%)}
+:root[data-theme="note"] .nav a .count{background:var(--pen);color:#fff}
+:root[data-theme="note"] .spine-foot{color:var(--spine-ink)}
+:root[data-theme="note"] .spine-foot :is(a,button,span){color:var(--spine-ink)}
+@media (max-width:760px){:root[data-theme="note"] .mtop{background:#2E3446}:root[data-theme="note"] .mtop .brand{color:#fff}}
+/* fountain-pen numbers */
+:root[data-theme="note"] :is(.fig strong,.pred strong,.rec .acc,.dh-num,.goalchip b,.wtotal b){font-family:var(--hand);font-weight:700;color:var(--pen);letter-spacing:-.01em}
+:root[data-theme="note"] .fig strong{font-size:40px;line-height:1.1;transform:rotate(-2deg);transform-origin:left bottom}
+:root[data-theme="note"] .pred .sum strong{font-size:44px}
+:root[data-theme="note"] .rec .acc{font-size:24px}
+:root[data-theme="note"] .dh-num{font-size:84px;border-right:2px solid var(--pen)}
+:root[data-theme="note"] .fig strong em{font-family:var(--font);color:var(--ink-3)}
+:root[data-theme="note"] .figs{border-top:2px solid var(--pen)}
+:root[data-theme="note"] .vgrid{border-top-color:var(--pen)}
+:root[data-theme="note"] .panel{border-color:var(--rule);box-shadow:0 1px 0 var(--rule)}
+:root[data-theme="note"] .vhead h1{text-decoration:underline 2px var(--pen);text-underline-offset:8px}
+
+:root[data-theme="note"] h2.sec{font-weight:700}
+/* striped progress bars, filled with colour, number written beside */
+:root[data-theme="note"] :is(.fig .meter,.bar .track,.pred .cap){height:12px;background:#fff;border:1.5px solid var(--pen);border-radius:3px;overflow:hidden}
+:root[data-theme="note"] :is(.fig .meter i,.bar .track i,.pred .cap i){background:repeating-linear-gradient(-45deg,var(--c,var(--pen)) 0 4px,color-mix(in srgb,var(--c,var(--pen)) 55%,white) 4px 8px);border-radius:0}
+:root[data-theme="note"] .fig .meter{display:inline-block;vertical-align:middle;width:calc(100% - 54px)}
+:root[data-theme="note"] .mnum{display:inline-block;vertical-align:middle;margin:8px 0 0 8px;font:700 20px var(--hand);color:var(--pen);transform:rotate(-4deg)}
+:root[data-theme="note"] .bar .v{font:700 19px var(--hand);color:var(--pen)}
+:root[data-theme="note"] .week div{background:repeating-linear-gradient(-45deg,var(--pen) 0 4px,#8FA2D9 4px 8px);border-radius:2px 2px 0 0}
+:root[data-theme="note"] .week div.today{background:repeating-linear-gradient(-45deg,#C8324B 0 4px,#EBA0AD 4px 8px)}
+/* pen annotations: arrows and boxed reminders */
+:root[data-theme="note"] .figs{position:relative}
+:root[data-theme="note"] .figs::after{content:"今天的進度在這裡 ↓";position:absolute;left:46%;top:-30px;font:700 17px var(--hand);color:#C8324B;transform:rotate(-3deg);white-space:nowrap;pointer-events:none}
+:root[data-theme="note"] .pred{position:relative;overflow:visible;margin-bottom:34px}
+:root[data-theme="note"] .pred::after{content:"注意！只是估計，以實際考試為準";position:absolute;right:6px;bottom:-30px;padding:2px 10px;border:2px solid #C8324B;border-radius:6px 14px 8px 12px;font-size:13px;font-weight:700;color:#C8324B;background:#fff;transform:rotate(1.5deg);pointer-events:none}
+:root[data-theme="note"] .pred::before{content:"";position:absolute;z-index:2;top:-20px;left:22px;width:22px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M14 34V10a6 6 0 0 1 12 0v22a3.5 3.5 0 0 1-7 0V12' fill='none' stroke='%237C869C' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+:root[data-theme="note"] .wtotal:has(>strong)::after{content:"← 一個一個累積起來的！";font:700 17px var(--hand);color:#C8324B;transform:rotate(-3deg);white-space:nowrap}
+:root[data-theme="note"] .goalchip{position:relative;overflow:visible;box-shadow:0 0 0 2px #FFE58A}
+:root[data-theme="note"] .empty{position:relative;border:2px dashed var(--pen)}
+:root[data-theme="note"] .empty::before{content:"";position:absolute;top:-22px;right:26px;width:30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='14' r='9' fill='%23F2777A' stroke='%232E3446' stroke-width='1.5'/%3E%3Cpath d='M20 23v13' stroke='%232E3446' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='11' r='2.5' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") center/contain no-repeat}
+/* stationery on the desk */
+
+@media (max-width:1100px){:root[data-theme="note"] .figs::after{display:none}}
+@media (max-width:760px){:root[data-theme="note"] .wtotal:has(>strong)::after{display:none}}
+/* ---------- 考試風：考卷、紅筆分數、劃卡 ---------- */
+:root[data-theme="test"]{
+  --page:#DEDBD3; --paper:#FFFFFF; --ink:#141414; --ink-2:#333; --ink-3:#5A5A5A; --rule:#141414; --rule-soft:#D2D2CC;
+  --spine:#1A1A1A; --spine-2:#3A3A3A; --spine-ink:#D9D9D3; --btn-hover:#333; --tint:#F1F1EC; --hover:#1414140a; --sel:#F4F4EF;
+  --cell-hover:#FAFAF6; --dash:#9A9A94; --shadow:#14141480; --hl:#FCE1E4; --toeic:#C8102E; --bad:#D0202E; --err-ink:#A50D26; --red:#D0202E;
+  --r:2px; --r-sm:2px;
+}
+:root[data-theme="test"] main{background:repeating-linear-gradient(to bottom,#141414 0 5px,transparent 5px 24px) left 10px top 0/9px 100% no-repeat,var(--paper);box-shadow:0 0 0 1px #C9C6BD,6px 8px 0 #C9C6BD;margin:18px 0;max-width:1160px}
+:root[data-theme="test"] .view::before{content:"英文學習紀錄　階段測驗卷";display:flex;justify-content:space-between;font:700 13px "Noto Serif TC",serif;letter-spacing:.2em;border-bottom:3px double var(--ink);padding-bottom:8px;margin-bottom:22px}
+:root[data-theme="test"] .view::after{content:"班級＿＿＿　座號＿＿＿　姓名＿＿＿＿＿＿";position:absolute;right:0;top:0;font:500 13px "Noto Serif TC",serif;letter-spacing:.08em;color:var(--ink-2)}
+:root[data-theme="test"] .view{position:relative;counter-reset:q}
+:root[data-theme="test"] :is(.vhead h1,h2.sec,.panel h3,.brand,.dh-date){font-family:"Noto Serif TC",Georgia,serif}
+:root[data-theme="test"] h2.sec{counter-increment:q}
+:root[data-theme="test"] h2.sec::before{content:counter(q,cjk-ideographic) "、";font-weight:900}
+:root[data-theme="test"] :is(.panel,.empty,.pred){border:1.5px solid var(--ink);border-radius:2px;box-shadow:none}
+:root[data-theme="test"] .panel h3{border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+:root[data-theme="test"] .tabchip{border-radius:0;border:1px solid var(--c);border-bottom-width:2px}
+:root[data-theme="test"] :is(.vcell,.rec){border-color:var(--rule-soft)}
+:root[data-theme="test"] .goalchip{border:1.5px solid var(--ink);border-radius:2px}
+:root[data-theme="test"] .dh-num{border-right:3px double var(--ink)}
+:root[data-theme="test"] .brand-mark,:root[data-theme="test"] .thumb{border-radius:0}
+/* teacher's red pen on every number */
+:root[data-theme="test"] :is(.fig strong,.pred strong,.rec .acc,.goalchip b,.wtotal b){font-family:"Caveat",cursive;font-weight:700;color:var(--red);letter-spacing:0}
+:root[data-theme="test"] .fig strong{font-size:50px;line-height:1;display:inline-block;transform:rotate(-6deg)}
+:root[data-theme="test"] .fig strong em,:root[data-theme="test"] .rec .acc small{font-family:var(--font);color:var(--ink-3)}
+:root[data-theme="test"] .rec .acc{font-size:28px;transform:rotate(-5deg)}
+:root[data-theme="test"] .pred .sum strong{font-size:58px;display:inline-block;padding:0 18px;border:3px solid var(--red);border-radius:50% 46% 52% 44%/58% 50% 46% 52%;transform:rotate(-4deg)}
+:root[data-theme="test"] .pred .half strong{text-decoration:underline 2.5px var(--red);text-underline-offset:6px}
+:root[data-theme="test"] .dh-num{color:var(--red);font-family:"Caveat",cursive;font-size:104px;transform:rotate(-5deg)}
+:root[data-theme="test"] .rec .acc::after{content:"";display:block;height:3px;margin-top:-2px;background:var(--red);border-radius:2px;transform:rotate(-2deg)}
+/* answer-sheet bubbles: chips, toggles, mode cards and grade buttons are filled in like a 劃卡 */
+:root[data-theme="test"] .chip,:root[data-theme="test"] .tog{border-radius:2px;display:inline-flex;align-items:center;gap:7px}
+:root[data-theme="test"] .chip::before,:root[data-theme="test"] .modecard span::before,:root[data-theme="test"] .grade::before{content:"";flex:none;width:16px;height:10px;border:1.4px solid #D0202E;border-radius:50%;background:transparent;transition:background .15s}
+:root[data-theme="test"] .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--ink);font-weight:700}
+:root[data-theme="test"] .chip[aria-pressed="true"]::before,:root[data-theme="test"] .modecard input:checked+span::before{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
+:root[data-theme="test"] .chip:hover::before,:root[data-theme="test"] .grade:hover::before{background:#11111140}
+:root[data-theme="test"] .modecard span{border-radius:2px;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px}
+:root[data-theme="test"] .modecard span::before{margin-right:0}
+:root[data-theme="test"] .modecard small{flex-basis:100%;padding-left:26px}
+:root[data-theme="test"] .modecard input:checked+span{background:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}
+:root[data-theme="test"] .grade{border-radius:2px;border-color:var(--ink)}
+:root[data-theme="test"] .grade::before{margin-bottom:4px}
+:root[data-theme="test"] .grade:hover{background:var(--paper)}
+:root[data-theme="test"] .toggle input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:13px;border:1.4px solid #D0202E;border-radius:50%;margin-top:5px;cursor:pointer}
+:root[data-theme="test"] .toggle input[type=checkbox]:checked{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
+:root[data-theme="test"] .vgrid,:root[data-theme="test"] .figs{border-top:3px double var(--ink)}
+:root[data-theme="test"] .face{border:1.5px solid var(--ink);border-radius:2px}
+@media (max-width:760px){:root[data-theme="test"] main{margin:0;box-shadow:none}:root[data-theme="test"] .view::after{position:static;display:block;margin:-14px 0 18px}}
 /* palette */
 .themebtn{position:fixed;top:16px;right:18px;z-index:30;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);cursor:pointer;box-shadow:0 6px 16px -10px var(--shadow);transition:transform .2s var(--ease),color .15s,border-color .15s}
 .themebtn:hover{color:var(--ink);border-color:var(--ink-3);transform:rotate(-12deg)}
@@ -522,6 +678,9 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 .sw i:nth-child(3){left:15px;right:12px;top:15px;height:3px;border-radius:2px}
 .sw-index{background:#F6F7F4}.sw-index i:nth-child(1){background:#1B2540}.sw-index i:nth-child(2){background:#2F6FDB}.sw-index i:nth-child(3){background:#C9CED8}
 .sw-paper{background:#F3EEE4}.sw-paper i:nth-child(1){background:#3A2F26}.sw-paper i:nth-child(2){background:#B5764A}.sw-paper i:nth-child(3){background:#D9CFBF}
+.sw-journal{background:#FFF0E6 radial-gradient(#F0C2AE 1px,transparent 1.2px) 0 0/6px 6px}.sw-journal i:nth-child(1){background:#E9806B}.sw-journal i:nth-child(2){background:#FFF1A8;height:12px;top:5px;right:8px;transform:rotate(-6deg);box-shadow:1px 2px 2px #0002}.sw-journal i:nth-child(3){background:repeating-linear-gradient(45deg,#FF9F8A 0 3px,#FFC2B3 3px 6px);height:5px;top:2px;left:20px;right:12px}
+.sw-note{background:repeating-linear-gradient(transparent 0 6px,#DCE5F5 6px 7px) #fff}.sw-note i:nth-child(1){background:#E7E3DA;border-right:1px solid #D4CEC1}.sw-note i:nth-child(2){background:#FFE58A;left:2px;right:auto;width:8px;top:9px;height:5px;border-radius:1px}.sw-note i:nth-child(3){background:#1F3A93;height:2px;top:17px}
+.sw-test{background:#fff}.sw-test i:nth-child(1){background:#1A1A1A}.sw-test i:nth-child(2){left:16px;right:auto;width:16px;height:12px;top:5px;border:2px solid #D0202E;border-radius:50%;background:none}.sw-test i:nth-child(3){left:15px;right:auto;width:9px;height:5px;top:21px;border-radius:50%;background:#111}
 .sw-dark{background:#1D1C19}.sw-dark i:nth-child(1){background:#0E0D0C}.sw-dark i:nth-child(2){background:#EDB441}.sw-dark i:nth-child(3){background:#45413B}
 @media (max-width:760px){.themebtn{display:none}}
 /* today header */
@@ -716,7 +875,7 @@ const DEFAULT_ERRORS = [
 const POS = [["n.","名詞"],["v.","動詞"],["adj.","形容詞"],["adv.","副詞"],["prep.","介系詞"],["conj.","連接詞"],["pron.","代名詞"],["phr.","片語"],["idiom","慣用語"],["other","其他"]];
 const POS_COLOR = {"n.":"var(--p1)","v.":"var(--p2)","adj.":"var(--p5)","adv.":"var(--p7)","prep.":"var(--p3)","conj.":"var(--p4)","pron.":"var(--p4)","phr.":"var(--p6)","idiom":"var(--p6)","other":"#6B7487"};
 const PART_COLOR = {1:"var(--p1)",2:"var(--p2)",3:"var(--p3)",4:"var(--p4)",5:"var(--p5)",6:"var(--p6)",7:"var(--p7)"};
-const CAT_COLOR = {"多益":"#5E6A85","雅思":"var(--p6)","托福":"var(--p2)","自由練習":"var(--p5)","課程":"var(--p7)"};
+const CAT_COLOR = {"多益":"var(--toeic)","雅思":"var(--p6)","托福":"var(--p2)","自由練習":"var(--p5)","課程":"var(--p7)"};
 const DARK_TEXT = new Set(["var(--p5)"]);
 const PART_Q = {1:6,2:25,3:39,4:30,5:30,6:16,7:54};
 const PART_NAME = {1:"照片描述",2:"應答問題",3:"簡短對話",4:"簡短獨白",5:"句子填空",6:"段落填空",7:"單篇與多篇閱讀"};
@@ -979,7 +1138,7 @@ async function pickApply(){
   await save(); toast(`已修改 ${n} ${pick.kind==="records"?"筆紀錄":"個單字"}`); rerender();
 }
 window.addEventListener("hashchange", () => render());
-const THEMES = [["","索引標籤","預設，白底深藍、彩色 Part 標籤"],["paper","紙本","米色紙張，看久眼睛比較舒服"],["dark","深色","晚上讀書用，降低亮度"]];
+const THEMES = [["","索引標籤","預設，白底深藍、彩色 Part 標籤"],["paper","紙本","米色紙張，看久眼睛比較舒服"],["dark","深色","晚上讀書用，降低亮度"],["journal","手帳風","粉橘點點紙、便條紙單字卡、紙膠帶"],["note","筆記風","橫線筆記本、標籤貼紙側欄、鋼筆數字"],["test","考試風","考卷、紅筆分數、劃卡選項"]];
 function rerender(){ const y = scrollY; render(true); window.scrollTo(0,y); }
 
 function sampleBanner(){
@@ -1082,7 +1241,7 @@ function vToday(){
   const R = on("records"), W = on("words");
   const showWords = W && homeOn("words"), showPred = homeOn("pred") && (m==="一般" ? W : R);
   const figs = [
-    R && `<div class="fig"><small>今日練習</small><strong>${mins}<em>/ ${dg} 分鐘</em></strong><div class="meter"><i style="width:${Math.min(100,mins/dg*100)}%"></i></div></div>`,
+    R && `<div class="fig"><small>今日練習</small><strong>${mins}<em>/ ${dg} 分鐘</em></strong><div class="meter"><i style="width:${Math.min(100,mins/dg*100)}%"></i></div><b class="mnum">${Math.round(Math.min(100,mins/dg*100))}%</b></div>`,
     R && `<div class="fig"><small>今日題數</small><strong>${qs}<em>題</em></strong><div class="small muted" style="margin-top:6px">${qs?`正確率 ${pct((qs-wr)/qs)}`:"還沒開始"}</div></div>`,
     W && `<div class="fig"><small>待複習單字</small><strong>${due}<em>張</em></strong><div class="small" style="margin-top:6px">${due?`<a href="#review">開始複習</a>`:`<span class="muted">今日已複習 ${reviewed} 張</span>`}</div></div>`,
     W && !R && `<div class="fig"><small>單字總數</small><strong>${WV().length}<em>個</em></strong><div class="small muted" style="margin-top:6px">今天新增 ${WV().filter(w=>w.cd===t).length} 個</div></div>`,
@@ -1379,7 +1538,7 @@ function vSettings(){
     </div>
     <div class="panel" id="sync"><h3>電腦與手機同步（GitHub Gist）</h3>
       <p>資料會存成你帳號下的一個<b>私人 Gist</b>。電腦和手機各貼一次同一組 token，就會自動找到同一份資料。</p>
-      <ol class="steps"><li>到 GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token。</li><li>只勾選 <b>gist</b> 權限，產生後複製。</li><li>貼到下面（只存在這台裝置的瀏覽器，不會被同步或上傳到其他地方）。</li></ol>
+      <ol class="steps"><li>到 GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token。</li><li>只勾選 <b>gist</b> 權限，產生後複製。（用 Fine-grained token 也可以：Repository access 維持 Public repositories，Account permissions 加 <b>Gists：Read and write</b>。）</li><li>貼到下面（只存在這台裝置的瀏覽器，不會被同步或上傳到其他地方）。</li></ol>
       <div style="display:grid;gap:12px">
         <label class="field"><span>GitHub token</span><input class="input" id="tokIn" type="password" autocomplete="off" placeholder="${tok?"已設定（重新輸入可更換）":"ghp_…"}"></label>
         <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="autoIn" ${auto?"checked":""}> 自動同步（開啟網頁時下載、修改後自動上傳）</label>
@@ -1520,7 +1679,7 @@ function vHelp(){
     <li><b>設定 → 備份</b>：下載完整 JSON（含附件），也可以下載練習紀錄 CSV。</li></ul></section>
   <section class="help-sec" id="h7"><h2 class="sec">電腦手機同步</h2><ol>
     <li>GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token。</li>
-    <li>只勾 <b>gist</b> 權限，產生後複製。</li>
+    <li>只勾 <b>gist</b> 權限，產生後複製。也可以用 Fine-grained token：Account permissions 加「Gists：Read and write」，其他都不用開。</li>
     <li>電腦和手機都到「設定 → 同步」貼上同一組 token，按「儲存並同步」。</li>
     <li>之後打開網頁會自動下載，修改後幾秒自動上傳。兩台同時改也會合併，以最後修改的為準。左下角（手機在右上角）的小圓點是同步狀態：綠色完成、黃色同步中、紅色失敗。</li></ol>
     <p class="note">token 只存在該裝置的瀏覽器，不會被上傳。附件會一起同步，單檔最好在 1 MB 以下。</p></section>
