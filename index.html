@@ -466,7 +466,9 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .seg>button:hover:not(:disabled){background:var(--tint)}
 .seg>button:disabled{color:var(--ink-3);opacity:.45;cursor:default}
 .seg>button .i{width:17px;height:17px}
-.seg .seg-l{display:inline-flex;align-items:center;padding:0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);background:var(--tint);border-right:1px solid var(--rule)}
+.seg .seg-l{display:inline-flex;align-items:center;padding:0 10px;font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--on-ink);background:var(--ink-2);border-right:1px solid var(--ink-2)}
+.seg:has(.seg-l){border-color:var(--ink-3)}
+.seg>button[data-act^="import"]{font-weight:700}
 .tog{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:var(--r);border:1px solid transparent;background:none;color:var(--ink-2);font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
 .tog:hover{background:var(--tint);color:var(--ink)}
 .tog[aria-pressed="true"]{background:var(--sel);color:var(--ink);border-color:var(--p1);box-shadow:inset 0 0 0 1px var(--p1)}
@@ -486,8 +488,7 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .reader footer .r{display:flex;gap:8px}
 /* guide: text column + sticky side panel */
 .helpgrid{display:grid;grid-template-columns:minmax(0,72ch) minmax(240px,300px);gap:56px;align-items:start}
-.help-aside{display:flex;flex-direction:column;gap:16px;align-self:stretch}
-.help-aside .toc-v{position:sticky;top:24px}
+.help-aside{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:thin;padding-right:2px}
 .aside-card{border:1px solid var(--rule);border-radius:12px;background:var(--paper);padding:16px 18px}
 .aside-card h3{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);margin-bottom:10px}
 .aside-card p{font-size:13px;color:var(--ink-2);margin-bottom:10px}
@@ -501,7 +502,7 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;background:var(--page);color:var(--ink)}
 
 @media (min-width:1101px){.toc{display:none}}
-@media (max-width:1100px){.helpgrid{grid-template-columns:1fr;gap:28px}.help-aside .toc-v{display:none}}
+@media (max-width:1100px){.helpgrid{grid-template-columns:1fr;gap:28px}.help-aside{position:static;max-height:none;overflow:visible}.help-aside .toc-v{display:none}}
 @media (max-width:760px){.toolbar{width:100%}.toolbar .btn{flex:1}.tb-sep{display:none}}
 /* palette */
 .themebtn{position:fixed;top:16px;right:18px;z-index:30;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);cursor:pointer;box-shadow:0 6px 16px -10px var(--shadow);transition:transform .2s var(--ease),color .15s,border-color .15s}
@@ -529,14 +530,14 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 .dh-meta{display:grid;gap:10px;justify-items:start}
 .dh-date{font-size:20px!important;font-weight:900;letter-spacing:.02em;color:var(--ink-2);line-height:1.2!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.goalchip{display:inline-flex;align-items:stretch;border:1px solid var(--rule);border-radius:8px;background:var(--paper);text-decoration:none;color:var(--ink-2);font-size:14px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.goalchip:hover{border-color:var(--ink-3);box-shadow:0 6px 14px -10px var(--shadow)}
-.goalchip>span{display:inline-flex;align-items:center;gap:4px;padding:5px 12px}
-.goalchip>span+span{border-left:1px solid var(--rule-soft)}
+.goalchip{display:inline-flex;align-items:stretch;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink-2);font-size:14px;overflow:hidden}
+.goalchip>span,.goalchip>a{display:inline-flex;align-items:center;gap:4px;padding:5px 12px}
+.goalchip>*+*{border-left:1px solid var(--rule-soft)}
 .goalchip b{font-size:18px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
 .gc-ex{background:var(--c);color:#fff;font-weight:700;letter-spacing:.04em}
-.gc-edit{font-size:12px;color:var(--ink-3)}
-.goalchip:hover .gc-edit{color:var(--p1)}
+.gc-edit{color:var(--ink-3);text-decoration:none;padding:0 10px!important;transition:background .15s,color .15s}
+.gc-edit .i{width:16px;height:16px}
+.gc-edit:hover{background:var(--tint);color:var(--p1)}
 @media (max-width:760px){.dh-num{font-size:60px;padding-right:14px}.dayhero{gap:14px}.goalchip{flex-wrap:wrap}.goalchip>span{padding:4px 9px}}
 </style>
 </head>
@@ -549,6 +550,7 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
   <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.6 1.6-1.6h2.1a4.1 4.1 0 0 0 4.1-4.1C20.5 6.6 16.7 3.5 12 3.5Z"/><circle cx="7.6" cy="11.2" r="1.1"/><circle cx="10.4" cy="7.4" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M15.5 5.5l3 3M4.5 19.5l1-4L16 5a2.1 2.1 0 0 1 3 3L8.5 18.5z"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
   <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
@@ -1011,7 +1013,7 @@ function goalChip(){
   if(m==="一般") body = tab("一般","var(--p5)") + `<span class="gc-d">連續學習 <b>${streak()}</b> 天</span>`;
   else if(m==="混合"){ const nx = nearestExam(); body = tab("混合","var(--p7)") + (nx.length ? nx.map(x=>`<span class="gc-d">${x.e} <b>${x.left}</b> 天</span>`).join("") : days(null)); }
   else body = tab(m, catColor(m)) + (g.target!==""&&g.target!=null ? `<span class="gc-t">目標 <b>${esc(g.target)}</b></span>` : "") + days(daysLeft());
-  return `<a class="goalchip" href="${href}" title="到設定調整檢定、目標分數和考試日期">${body}<span class="gc-edit">調整</span></a>`;
+  return `<div class="goalchip">${body}<a class="gc-edit" href="${href}" title="調整檢定、目標分數和考試日期" aria-label="調整檢定、目標分數和考試日期">${icon("pencil")}</a></div>`;
 }
 function examLine(){
   const m = mode(); const g = goal(); let txt;
@@ -1305,7 +1307,7 @@ function vWords(){
   const posCount = {}; WV().forEach(w=>posCount[w.pos]=(posCount[w.pos]||0)+1);
   const t = today();
   return `<header class="vhead"><div class="wtotal"><div><h1>單字一覽</h1><p>今天新增 ${WV().filter(w=>w.cd===t).length} 個・到期 ${due} 張・新卡 ${WV().filter(isNewW).length} 張（每天最多出 ${db.settings.newPerDay ?? 15} 張，今天還剩 ${newLeft()} 張）</p></div></div>
-    <div class="toolbar">${histBtns()}<span class="tb-sep" aria-hidden="true"></span>${pickBtn()}<button class="tog" type="button" data-act="readMode" aria-pressed="${wq.read}" title="開啟後點單字看完整內容，可以一張一張往下讀">${icon("eye")}閱讀模式</button><a class="tog" href="#review">${icon("cards")}複習</a><button class="btn" type="button" data-act="addWord">${icon("plus")}新增單字</button></div></header>
+    <div class="toolbar">${histBtns()}<span class="tb-sep" aria-hidden="true"></span>${pickBtn()}<button class="tog" type="button" data-act="readMode" aria-pressed="${wq.read}" title="開啟後點單字看完整內容，可以一張一張往下讀">${icon("eye")}閱讀模式</button><a class="tog" href="#review">${icon("cards")}複習</a><span class="seg" role="group" aria-label="CSV 檔案"><span class="seg-l">CSV</span><button type="button" data-act="importCsv">${icon("up")}匯入</button><button type="button" data-act="exportCsv">${icon("down")}下載</button><button type="button" data-act="exportTsv" title="Anki 匯入檔（Tab 分隔）">${icon("down")}Anki</button></span><button class="btn" type="button" data-act="addWord">${icon("plus")}新增單字</button></div></header>
   ${wq.read&&!pick?`<p class="readhint">${icon("eye")}閱讀模式：點任一個單字看完整內容，用 ← → 或「下一張」往下讀。${wordList.length?`<button class="link" type="button" data-act="readStart">從第一張開始</button>`:""}</p>`:""}${pickBar()}
   <div class="wtotal" style="margin-bottom:18px"><strong>${WV().length}</strong><span class="muted">個單字</span><span class="small muted">${POS.filter(([p])=>posCount[p]).map(([p,n])=>`${n} ${posCount[p]}`).join("・")}</span></div>
   ${allGroups().length ? `<div class="chips groups" role="group" aria-label="群組"><button class="chip" type="button" data-wgroup="" aria-pressed="${!wq.group}">全部 ${WV().length}</button>${allGroups().map(g=>`<button class="chip" type="button" data-wgroup="${esc(g)}" aria-pressed="${wq.group===g}">${esc(g)} ${WV().filter(w=>groupsOf(w).includes(g)).length}</button>`).join("")}${wq.group?`<a class="btn sm" href="#review?group=${encodeURIComponent(wq.group)}">${icon("cards")}練習這組</a>`:""}</div>` : ""}
@@ -1313,7 +1315,6 @@ function vWords(){
     <input class="input" type="search" id="wSearch" style="flex:1;min-width:160px;width:auto" placeholder="搜尋單字、中文、例句…" value="${esc(wq.s)}" aria-label="搜尋單字">
     <select class="input" id="wPos" style="width:auto" aria-label="詞性"><option value="">全部詞性</option>${POS.map(([p,n])=>`<option value="${p}" ${wq.pos===p?"selected":""}>${p} ${n}</option>`).join("")}</select>
     <select class="input" id="wSort" style="width:auto" aria-label="排序">${[["new","最新加入"],["az","A → Z"],["due","最先到期"],["hard","最常忘記"]].map(([k,l])=>`<option value="${k}" ${wq.sort===k?"selected":""}>${l}</option>`).join("")}</select>
-    <span class="seg" role="group" aria-label="檔案"><span class="seg-l">檔案</span><button type="button" data-act="importCsv">${icon("up")}匯入 CSV</button><button type="button" data-act="exportCsv">${icon("down")}下載 CSV</button><button type="button" data-act="exportTsv">${icon("down")}Anki</button></span>
   </div>
   ${list.length ? `<div class="vgrid" id="vgrid">${list.map(w=>{ const d=w.srs?.due; const dn = isNewW(w) ? "新卡" : d<=t ? "今天到期" : `${fmtShort(d)} 複習`; return `<button class="vcell${pick?.ids.has(w.id)?" picked":""}" type="button" data-word="${w.id}" ${pick?`aria-pressed="${pick.ids.has(w.id)}"`:""}><span class="top"><b>${esc(w.word)}</b>${posBadge(w.pos)}</span><span class="m">${esc(w.mean)}</span>${w.use?`<span class="u">${esc(w.use)}</span>`:""}<span class="due ${!isNewW(w)&&d<=t?"now":""}">${dn}${w.srs?.lapses?`・忘記 ${w.srs.lapses} 次`:""}${groupsOf(w).length?`・${esc(groupsOf(w).join("、"))}`:""}</span></button>`; }).join("")}</div>`
    : WV().length ? `<div class="empty"><b>找不到符合的單字</b></div>` : `<div class="empty"><b>單字表是空的</b><span>可以一個一個新增，也可以匯入 CSV（欄位：單字, 詞性, 中文意思, 用法／例句）。</span><div class="actions"><button class="btn sm" type="button" data-act="addWord">＋ 新增單字</button><button class="btn ghost sm" type="button" data-act="importCsv">匯入 CSV</button></div></div>`}
@@ -1436,6 +1437,27 @@ function renameOpt(k, old, group, nv){
   }
   db.opts.u = now; return n;
 }
+/* cleanup for causes damaged by the old importer (it split names on 、) and custom names that duplicate built-in ones.
+   Idempotent, so it runs at start-up and after every sync. */
+const ERR_ALIAS = {"未記錄":"錯因未記錄","主動":"主動、被動搞錯","被動搞錯":"主動、被動搞錯","間接回答沒反應過來":"間接回答沒反應（反問、推給別人）",
+  "題目句聽不出來":"題目句聽不出（不認識的字）","把「反問」選項當成無關的問題刪掉":"把反問選項當無關刪掉","題型不合":"題型不合（Yes/No 答 WH、選擇問句）",
+  "連接副詞的邏輯關係判斷錯":"連接副詞邏輯錯","數字":"數字、單位看錯","單位看錯":"數字、單位看錯","數字、日期、單位看錯":"數字、單位看錯",
+  "日期":"日期、時間判斷錯（改期、截止日）","日期時間判斷錯":"日期、時間判斷錯（改期、截止日）","改寫沒認出來":"改寫沒認出（閱讀）"};
+function repairErrs(){
+  const known = new Set([...DEFAULT_ERRORS.flatMap(g=>g[1]), ...Object.keys(ERR_ALIAS)]), now = Date.now(); let changed = 0;
+  for(const r of db.records){
+    if(!r.errs?.length) continue; const before = JSON.stringify(r.errs); let es = r.errs.map(e=>({c:e.c, n:+e.n||1}));
+    // glue fragments back: 數字 / 日期 / 單位看錯 → 數字、日期、單位看錯 (count of the last fragment, which carried the ×n)
+    for(let i=0;i<es.length;i++) for(const len of [3,2]){ const run = es.slice(i,i+len); if(run.length===len && known.has(run.map(e=>e.c).join("、"))){ es.splice(i, len, {c:run.map(e=>e.c).join("、"), n:run[len-1].n}); break; } }
+    const m = new Map(); for(const e of es){ const c = ERR_ALIAS[e.c] || e.c; m.set(c, (m.get(c)||0) + e.n); }
+    const after = [...m].map(([c,n])=>({c,n}));
+    if(JSON.stringify(after) !== before){ r.errs = after; r.u = now; changed++; }
+  }
+  const errs = db.opts.errors.filter(e => !ERR_ALIAS[e] && !DEFAULT_ERRORS.some(g=>g[1].includes(e)));
+  const catsKeep = db.opts.cats.filter(c => !/^\d{1,2}\/\d{1,2}$/.test(c)); // a date is never a category: left over from a mis-aligned CSV row
+  if(errs.length!==db.opts.errors.length || catsKeep.length!==db.opts.cats.length){ db.opts.errors = errs; db.opts.cats = catsKeep; db.opts.u = now; changed++; }
+  return changed;
+}
 function removeOpt(k, v, group){
   if(k==="cat"){ db.opts.cats = db.opts.cats.filter(x=>x!==v); delete db.opts.types[v]; }
   else if(k==="err") db.opts.errors = db.opts.errors.filter(x=>x!==v);
@@ -1504,6 +1526,7 @@ function vHelp(){
     <p class="note">token 只存在該裝置的瀏覽器，不會被上傳。附件會一起同步，單檔最好在 1 MB 以下。</p></section>
   </div>
   <aside class="help-aside">
+    <nav class="aside-card toc-v" aria-label="目錄"><h3>目錄</h3>${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}"><span>${String(i+1).padStart(2,"0")}</span>${t}</a>`).join("")}</nav>
     <div class="aside-card"><h3>範例檔</h3><p>照範例的欄位填，就能一次匯入很多筆。</p><div class="aside-dl">${SAMPLE_LINKS}</div></div>
     <div class="aside-card"><h3>鍵盤快捷鍵</h3><dl class="keys">
       <dt><kbd>空白鍵</kbd></dt><dd>單字卡翻面</dd>
@@ -1512,7 +1535,6 @@ function vHelp(){
       <dt><kbd>Ctrl</kbd>+<kbd>Z</kbd></dt><dd>上一步</dd>
       <dt><kbd>Ctrl</kbd>+<kbd>Y</kbd></dt><dd>下一步</dd>
       <dt><kbd>Esc</kbd></dt><dd>關閉視窗</dd></dl></div>
-    <nav class="aside-card toc-v" aria-label="目錄"><h3>目錄</h3>${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}"><span>${String(i+1).padStart(2,"0")}</span>${t}</a>`).join("")}</nav>
   </aside></div>`;
 }
 
@@ -1898,7 +1920,7 @@ async function syncNow(loud){
       if(f){ const text = f.truncated ? await (await fetch(f.raw_url)).text() : f.content; try{ remote = JSON.parse(text); }catch{} }
     }
     const before = JSON.stringify([db.records.length, db.words.length, db.updatedAt]);
-    if(remote){ db = merge(db, remote); const s2 = snap(); if(s2 !== hist.cur){ hist.undo = []; hist.redo = []; hist.cur = s2; } } // changes from another device: old steps no longer apply
+    if(remote){ db = merge(db, remote); repairErrs(); const s2 = snap(); if(s2 !== hist.cur){ hist.undo = []; hist.redo = []; hist.cur = s2; } } // changes from another device: old steps no longer apply
     const body = JSON.stringify({description:"english-log sync（英文學習紀錄）", files:{[GIST_FILE]:{content:JSON.stringify(db)}}});
     if(id) await gh("/gists/"+id, {method:"PATCH", body});
     else { const g = await gh("/gists", {method:"POST", body: JSON.stringify({...JSON.parse(body), public:false})}); localStorage.setItem(GIST_KEY, g.id); }
@@ -1929,6 +1951,7 @@ function loadSample(){
 (async function boot(){
   await idb.open();
   db = normalize(await idb.get("db"));
+  if(repairErrs()) await idb.set("db", db);
   hist.cur = snap();
   if(localStorage.getItem(TOKEN_KEY)){ const ls = localStorage.getItem(LASTSYNC_KEY); setSync("ok", ls ? `上次同步 ${fmtShort(ymd(new Date(ls)))}` : "已設定同步"); }
   render();
