@@ -98,6 +98,15 @@ main{padding:36px 48px 72px;min-width:0;max-width:1240px;width:100%}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 h2.sec{font-size:17px;font-weight:700;display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
 h2.sec .aside{margin-left:auto;font-size:13px;font-weight:500}
+.infobtn{align-self:center;display:inline-grid;place-items:center;width:26px;height:26px;margin-left:-6px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink-3);cursor:pointer}
+.infobtn .i{width:17px;height:17px}.infobtn:hover,.infobtn:focus-visible{color:var(--ink);background:var(--tint)}
+.infopop{width:min(620px,calc(100vw - 32px));max-height:min(80vh,720px);overflow:auto;padding:22px 24px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 24px 60px -20px var(--shadow)}
+.infopop::backdrop{background:rgb(20 24 36 / .28)}
+.infopop h3{font-size:17px;margin:0 32px 4px 0}.infopop>p{margin:0 0 14px;font-size:13px;color:var(--ink-3)}
+.infopop h4{font-size:13px;margin:16px 0 6px;color:var(--ink-2)}
+.infopop ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.infopop li{font-size:13px;line-height:1.4;padding:3px 9px;border:1px solid var(--rule);border-radius:999px;background:var(--tint)}
+.infopop .x{position:absolute;top:14px;right:14px}
 section+section,.block+.block,.cols+section{margin-top:44px}
 .muted{color:var(--ink-3)}
 .small{font-size:13px}
@@ -842,6 +851,7 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.5c3.5 0 5.5 10 9 10H20M4 17h3.5c1.4 0 2.5-1.5 3.4-3.4M13.1 10.4C14 8.5 15.1 7 16.5 7H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.8v.2"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 16.8v.2"/></symbol>
   <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></symbol>
 </svg>
@@ -1497,7 +1507,9 @@ function errBlock(recs){
   const m = {}; rs.forEach(r=>(r.errs||[]).forEach(e=>{ m[e.c]=(m[e.c]||0)+(+e.n||1); }));
   const arr = Object.entries(m).sort((a,b)=>b[1]-a[1]); const max = arr[0]?.[1]||1; const total = arr.reduce((a,b)=>a+b[1],0);
   const chips = isT ? `<div class="chips" role="group" aria-label="依 Part 篩選">${[[0,"全部"],[8,"聽力"],[9,"閱讀"],...[1,2,3,4,5,6,7].map(p=>[p,`Part ${p}`])].map(([v,l])=>`<button class="chip" type="button" data-errpart="${v}" aria-pressed="${statErrPart===v}">${l}</button>`).join("")}</div>` : "";
-  return `<h2 class="sec">錯題類型排行<span class="aside muted">共 ${total} 次</span></h2>${chips}${arr.length ? `<div class="bars wide">${arr.slice(0,12).map(([k,v],i)=>`<div class="bar"><a class="lab" href="#records?err=${encodeURIComponent(k)}" style="color:inherit;text-decoration:none" title="${esc(k)}">${esc(k)}</a><div class="track"><i style="--c:${i===0?"var(--bad)":"#D98B80"};width:${v/max*100}%"></i></div><span class="v">${v}</span><span class="w">${Math.round(v/total*100)}%</span></div>`).join("")}</div>${arr[0]?`<p class="note">最常犯的是「${esc(arr[0][0])}」，佔 ${Math.round(arr[0][1]/total*100)}%。點錯因可以看相關紀錄與筆記。</p>`:""}` : `<p class="muted">這個範圍還沒有標記錯題類型。新增紀錄時選擇錯因，就會出現在這裡。</p>`}`;
+  const custom = db.opts.errors.filter(e=>!DEFAULT_ERRORS.some(g=>g[1].includes(e)));
+  const info = `<div class="infopop" id="errInfo" popover><h3>目前收錄的錯題類型</h3><p>新增紀錄時從這些選，也可以在紀錄表單選「＋ 自訂…」加新的；自訂的可以在設定改名或合併。</p>${[...DEFAULT_ERRORS, ...(custom.length?[["自訂", custom]]:[])].map(([g,a])=>`<h4>${esc(g)}<span class="muted" style="font-weight:400">・${a.length}</span></h4><ul>${a.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`).join("")}<button class="btn ghost sm x" type="button" popovertarget="errInfo" popovertargetaction="hide" aria-label="關閉">${icon("x")}</button></div>`;
+  return `<h2 class="sec">錯題類型排行<button class="infobtn" type="button" popovertarget="errInfo" aria-label="目前收錄的錯題類型" title="目前收錄的錯題類型">${icon("info")}</button><span class="aside muted">共 ${total} 次</span></h2>${info}${chips}${arr.length ? `<div class="bars wide">${arr.slice(0,12).map(([k,v],i)=>`<div class="bar"><a class="lab" href="#records?err=${encodeURIComponent(k)}" style="color:inherit;text-decoration:none" title="${esc(k)}">${esc(k)}</a><div class="track"><i style="--c:${i===0?"var(--bad)":"#D98B80"};width:${v/max*100}%"></i></div><span class="v">${v}</span><span class="w">${Math.round(v/total*100)}%</span></div>`).join("")}</div>${arr[0]?`<p class="note">最常犯的是「${esc(arr[0][0])}」，佔 ${Math.round(arr[0][1]/total*100)}%。點錯因可以看相關紀錄與筆記。</p>`:""}` : `<p class="muted">這個範圍還沒有標記錯題類型。新增紀錄時選擇錯因，就會出現在這裡。</p>`}`;
 }
 function streak(){ let n=0; let d=today(); const has = d => RV().some(r=>r.date===d) || (db.log[d]?.rev>0); if(!has(d)) d=addDays(d,-1); while(has(d)){ n++; d=addDays(d,-1); } return n; }
 function timeBlock(){
