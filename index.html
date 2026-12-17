@@ -1567,7 +1567,7 @@ async function grade(g){
   w.srs = schedule(w, g); w.u = Date.now();
   const L = logDay(); L.rev++; if(wasNew && !isNewW(w)) L.nw++; // count a new card once, when it leaves the new state
   if(g===1) rq.ids.push(id); else rq.done++;
-  rq.flipped=false; await save(); rerender();
+  rq.flipped=false; rerender(); await save(); // render first: a flip pressed during the save would otherwise land on the next card
 }
 after.review = () => { $("#revGroup")?.addEventListener("change", e => { location.hash = e.target.value ? "review?group="+encodeURIComponent(e.target.value) : "review"; }); $("#card")?.addEventListener("click", e => { if(e.target.closest("[data-say]")) return; flip(); }); $("#showBtn")?.addEventListener("click", flip); $$("[data-grade]").forEach(b=>b.addEventListener("click",()=>grade(+b.dataset.grade))); };
 document.addEventListener("keydown", e => {
@@ -2201,8 +2201,8 @@ async function syncNow(loud){
       const f = g?.files?.[GIST_FILE];
       if(f){ const text = f.truncated ? await (await fetch(f.raw_url)).text() : f.content; try{ remote = JSON.parse(text); }catch{} }
     }
-    const before = JSON.stringify([db.records.length, db.words.length, db.updatedAt]);
-    if(remote){ db = merge(db, remote); repairErrs(); const s2 = snap(); if(s2 !== hist.cur){ hist.undo = []; hist.redo = []; hist.cur = s2; } } // changes from another device: old steps no longer apply
+    const before = JSON.stringify([db.records, db.words]); let changed = false;
+    if(remote){ db = merge(db, remote); changed = JSON.stringify([db.records, db.words]) !== before; /* compared now: edits made during the upload below are not remote changes */ repairErrs(); const s2 = snap(); if(s2 !== hist.cur){ hist.undo = []; hist.redo = []; hist.cur = s2; } } // changes from another device: old steps no longer apply
     const body = JSON.stringify({description:"english-log sync（英文學習紀錄）", files:{[GIST_FILE]:{content:JSON.stringify(db)}}});
     if(id) await gh("/gists/"+id, {method:"PATCH", body});
     else { const g = await gh("/gists", {method:"POST", body: JSON.stringify({...JSON.parse(body), public:false})}); localStorage.setItem(GIST_KEY, g.id); }
@@ -2210,7 +2210,7 @@ async function syncNow(loud){
     const t = new Date(); localStorage.setItem(LASTSYNC_KEY, t.toISOString());
     setSync("ok", `已同步 ${z2(t.getHours())}:${z2(t.getMinutes())}`);
     if(loud) toast("同步完成");
-    if(remote && JSON.stringify([db.records.length, db.words.length, db.updatedAt]) !== before && !$("dialog[open]")){ rq=null; rerender(); }
+    if(changed && !$("dialog[open]")){ if(rq) rq.ids = rq.ids.filter(id=>db.words.some(w=>w.id===id)); rerender(); } // keep the review queue and the flipped card; only drop words deleted elsewhere
   }catch(e){ setSync("err", "同步失敗"); if(loud) toast("同步失敗："+e.message, 4200); console.warn(e); }
   finally{ syncing=false; if(syncAgain){ syncAgain=false; setTimeout(()=>syncNow(false), 500); } }
 }
