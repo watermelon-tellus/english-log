@@ -1040,7 +1040,7 @@ const idb = {
   get(k){ return new Promise(res=>{ if(!this.db) return res(JSON.parse(localStorage.getItem("elog."+k)||"null")); const t=this.db.transaction("kv").objectStore("kv").get(k); t.onsuccess=()=>res(t.result??null); t.onerror=()=>res(null); }); },
   set(k,v){ return new Promise((res,rej)=>{ if(!this.db){ try{localStorage.setItem("elog."+k, JSON.stringify(v)); res();}catch(e){rej(e)} return; } const tx=this.db.transaction("kv","readwrite"); tx.objectStore("kv").put(v,k); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); }); }
 };
-function blankDB(){ return { v:2, settings:{mode:"多益", goals:{"多益":{target:850,date:"2027-01-30"},"雅思":{target:7,date:""},"托福":{target:5,date:""},"混合":{target:"",date:""},"一般":{target:"",date:""}}, share:true, mod:{records:true,stats:true,words:true}, home:{words:true,pred:true,today:true,week:true}, dailyGoal:60, newPerDay:15, u:0}, opts:{cats:[], types:{}, tskill:{}, errors:[], u:0}, records:[], words:[], tomb:{}, log:{} }; }
+function blankDB(){ return { v:2, settings:{mode:"多益", goals:{"多益":{target:850,date:"2027-01-30"},"雅思":{target:7,date:""},"托福":{target:5,date:""},"混合":{target:"",date:""},"一般":{target:"",date:""}}, share:true, mod:{records:true,stats:true,words:true}, home:{words:true,pred:true,today:true,week:true}, dailyGoal:60, revCount:20, u:0}, opts:{cats:[], types:{}, tskill:{}, errors:[], u:0}, records:[], words:[], tomb:{}, log:{} }; }
 let db = blankDB();
 function normalize(d){
   const b=blankDB(); d = d && typeof d==="object" ? d : {}; const s = d.settings||{};
@@ -1190,8 +1190,10 @@ const ivlLabel = (w,g) => { const d = schedule(w,g).ivl; return d===0 ? "< 10 �
 const isDue = w => w.srs && w.srs.due && w.srs.due <= today() && (w.srs.reps || w.srs.ivl || w.srs.lapses);
 const isNewW = w => !w.srs || (!w.srs.reps && !w.srs.ivl && !w.srs.lapses);
 function logDay(d=today()){ return db.log[d] || (db.log[d] = {rev:0, nw:0}); }
-function newLeft(){ return Math.max(0, (db.settings.newPerDay ?? 15) - (db.log[today()]?.nw||0)); }
-function dueCount(){ const due = WV().filter(isDue).length; const nw = Math.min(newLeft(), WV().filter(isNewW).length); return due + nw; }
+const pending = w => isDue(w) || isNewW(w);
+function dueCount(){ return WV().filter(pending).length; }
+const REV_COUNTS = [10,20,30,50,0]; // 0 = all
+const revCount = () => { const n = db.settings.revCount; return Number.isInteger(n) && n >= 0 ? n : 20; };
 
 /* ================= shell / router ================= */
 const VIEWS = [
@@ -1532,17 +1534,18 @@ let rq = null;
 function buildQueue(group=""){
   const pool = group ? WV().filter(w=>groupsOf(w).includes(group)) : WV();
   const due = pool.filter(isDue).sort((a,b)=>a.srs.due.localeCompare(b.srs.due));
-  const nw = pool.filter(isNewW).sort((a,b)=>(a.c||0)-(b.c||0)).slice(0, newLeft());
-  rq = { ids:[...due, ...nw].map(w=>w.id), done:0, flipped:false, total: due.length+nw.length, group };
+  const nw = pool.filter(isNewW).sort((a,b)=>(a.c||0)-(b.c||0));
+  const ids = [...due, ...nw].map(w=>w.id).slice(0, revCount() || Infinity);
+  rq = { ids, done:0, flipped:false, total: ids.length, group, n: revCount() };
 }
 function vReview(){
   const grp = allGroups().includes(route.q.group) ? route.q.group : "";
-  if(!rq || !rq.ids.length || (rq.group||"") !== grp) buildQueue(grp);
-  const head = (sub) => `<header class="vhead"><div><h1>單字卡</h1><p>${grp?`群組「${esc(grp)}」・`:""}${sub}</p></div><div class="actions">${allGroups().length?`<select class="input" id="revGroup" style="width:auto" aria-label="練習的群組"><option value="">全部單字</option>${allGroups().map(g=>`<option ${g===grp?"selected":""}>${esc(g)}</option>`).join("")}</select>`:""}<a class="btn ghost" href="#words">單字一覽</a><button class="btn ghost" type="button" data-act="addWord">${icon("plus")}新增單字</button></div></header>`;
-  if(!WV().length) return head("像 Anki 一樣：越熟的字越晚再出現") + `<div class="empty"><b>還沒有單字</b><span>新增單字後，新卡每天最多出現 ${db.settings.newPerDay} 張，答對的會依熟悉度拉長複習間隔。</span><button class="btn sm" type="button" data-act="addWord">＋ 新增單字</button></div>`;
+  if(!rq || (rq.group||"") !== grp || (rq.n!==undefined && rq.n!==revCount())) buildQueue(grp);
+  const head = (sub) => `<header class="vhead"><div><h1>單字卡</h1><p>${grp?`群組「${esc(grp)}」・`:""}${sub}</p></div><div class="actions"><select class="input" id="revCount" style="width:auto" aria-label="每次複習幾張">${[...new Set([...REV_COUNTS.slice(0,-1), revCount()])].filter(Boolean).sort((a,b)=>a-b).concat(0).map(n=>`<option value="${n}" ${n===revCount()?"selected":""}>${n?`每次 ${n} 張`:"全部複習"}</option>`).join("")}<option value="custom">自訂…</option></select>${allGroups().length?`<select class="input" id="revGroup" style="width:auto" aria-label="練習的群組"><option value="">全部單字</option>${allGroups().map(g=>`<option ${g===grp?"selected":""}>${esc(g)}</option>`).join("")}</select>`:""}<a class="btn ghost" href="#words">單字一覽</a><button class="btn ghost" type="button" data-act="addWord">${icon("plus")}新增單字</button></div></header>`;
+  if(!WV().length) return head("像 Anki 一樣：越熟的字越晚再出現") + `<div class="empty"><b>還沒有單字</b><span>新增單字後就能開始複習，右上角可以選每次複習幾張；答對的會依熟悉度拉長複習間隔。</span><button class="btn sm" type="button" data-act="addWord">＋ 新增單字</button></div>`;
   const w = db.words.find(x=>x.id===rq.ids[0]);
-  if(!w){ const next = WV().filter(x=>x.srs?.due).map(x=>x.srs.due).sort()[0]; const remainNew = WV().filter(isNewW).length;
-    return head(`今日已複習 ${db.log[today()]?.rev||0} 張`) + `<div class="empty"><b>${grp?"這組今天的卡片都完成了":"今天的卡片都完成了"}</b>${grp?`<button class="btn sm" type="button" data-act="cramGroup">整組再練一次（${WV().filter(x=>groupsOf(x).includes(grp)).length} 張）</button>`:""}<span>${next?`下一批在 ${fmtShort(next>today()?next:addDays(today(),1))} 到期。`:""}${remainNew?`還有 ${remainNew} 張新卡，明天會繼續加入（每日上限 ${db.settings.newPerDay} 張，可在設定調整）。`:""}</span><div class="actions"><button class="btn sm" type="button" data-act="moreNew">${remainNew?"再加 10 張新卡":"＋ 新增單字"}</button><a class="btn ghost sm" href="#words">看單字一覽</a></div></div>`; }
+  if(!w){ const next = WV().filter(x=>x.srs?.due).map(x=>x.srs.due).sort()[0]; const remain = WV().filter(x=>pending(x) && (!grp || groupsOf(x).includes(grp))).length, n = revCount();
+    return head(`今日已複習 ${db.log[today()]?.rev||0} 張`) + `<div class="empty"><b>${remain?`這一輪 ${rq.done} 張完成了`:grp?"這組今天的卡片都完成了":"今天的卡片都完成了"}</b>${grp&&!remain?`<button class="btn sm" type="button" data-act="cramGroup">整組再練一次（${WV().filter(x=>groupsOf(x).includes(grp)).length} 張）</button>`:""}<span>${remain?`還有 ${remain} 張待複習。`:next?`下一批在 ${fmtShort(next>today()?next:addDays(today(),1))} 到期。`:""}</span><div class="actions">${remain?`<button class="btn sm" type="button" data-act="revMore">再來 ${n&&n<remain?n:remain} 張</button>`:`<button class="btn sm" type="button" data-act="addWord">＋ 新增單字</button>`}<a class="btn ghost sm" href="#words">看單字一覽</a></div></div>`; }
   const left = rq.ids.length; const doneP = rq.total ? Math.min(100,(rq.done)/(rq.done+left)*100) : 0;
   const nw = isNewW(w);
   return head(`剩 ${left} 張・今日已複習 ${db.log[today()]?.rev||0} 張`) + `<div class="stage">
@@ -1569,7 +1572,9 @@ async function grade(g){
   if(g===1) rq.ids.push(id); else rq.done++;
   rq.flipped=false; rerender(); await save(); // render first: a flip pressed during the save would otherwise land on the next card
 }
-after.review = () => { $("#revGroup")?.addEventListener("change", e => { location.hash = e.target.value ? "review?group="+encodeURIComponent(e.target.value) : "review"; }); $("#card")?.addEventListener("click", e => { if(e.target.closest("[data-say]")) return; flip(); }); $("#showBtn")?.addEventListener("click", flip); $$("[data-grade]").forEach(b=>b.addEventListener("click",()=>grade(+b.dataset.grade))); };
+after.review = () => { $("#revCount")?.addEventListener("change", async e => { let n = +e.target.value;
+    if(e.target.value==="custom"){ const v = prompt("每次複習幾張？（填 1 以上的整數）", revCount()||20); n = Math.round(+v); if(v===null || !(n>=1)){ if(v!==null) toast("請填 1 以上的整數"); e.target.value = String(revCount()); return; } }
+    db.settings.revCount = n; db.settings.u = Date.now(); rq = null; await save(); rerender(); }); $("#revGroup")?.addEventListener("change", e => { location.hash = e.target.value ? "review?group="+encodeURIComponent(e.target.value) : "review"; }); $("#card")?.addEventListener("click", e => { if(e.target.closest("[data-say]")) return; flip(); }); $("#showBtn")?.addEventListener("click", flip); $$("[data-grade]").forEach(b=>b.addEventListener("click",()=>grade(+b.dataset.grade))); };
 document.addEventListener("keydown", e => {
   if(route.name!=="review" || $("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
   if(e.code==="Space" || e.key==="Enter"){ if(document.activeElement?.closest?.(".grade,.btn,a")&&e.key==="Enter") return; e.preventDefault(); flip(); }
@@ -1588,7 +1593,7 @@ function vWords(){
   list.sort(sorts[wq.sort]); wordList = list.map(w=>w.id); if(pick) pick.visible = wordList;
   const posCount = {}; WV().forEach(w=>posCount[w.pos]=(posCount[w.pos]||0)+1);
   const t = today();
-  return `<header class="vhead"><div class="wtotal"><div><h1>單字一覽</h1><p>今天新增 ${WV().filter(w=>w.cd===t).length} 個・到期 ${due} 張・新卡 ${WV().filter(isNewW).length} 張（每天最多出 ${db.settings.newPerDay ?? 15} 張，今天還剩 ${newLeft()} 張）</p></div></div>
+  return `<header class="vhead"><div class="wtotal"><div><h1>單字一覽</h1><p>今天新增 ${WV().filter(w=>w.cd===t).length} 個・到期 ${due} 張・新卡 ${WV().filter(isNewW).length} 張</p></div></div>
     <div class="toolbar">${histBtns()}<span class="tb-sep" aria-hidden="true"></span>${pickBtn()}<button class="tog" type="button" data-act="readMode" aria-pressed="${wq.read}" title="開啟後點單字看完整內容，可以一張一張往下讀">${icon("eye")}閱讀模式</button><a class="tog" href="#review">${icon("cards")}複習</a><span class="seg" role="group" aria-label="CSV 檔案"><span class="seg-l">CSV</span><button type="button" data-act="importCsv">${icon("up")}匯入</button><button type="button" data-act="exportCsv">${icon("down")}下載</button><button type="button" data-act="exportTsv" title="Anki 匯入檔（Tab 分隔）">${icon("down")}Anki</button></span><button class="btn" type="button" data-act="addWord">${icon("plus")}新增單字</button></div></header>
   ${wq.read&&!pick?`<p class="readhint">${icon("eye")}閱讀模式：點任一個單字看完整內容，用 ← → 或「下一張」往下讀。${wordList.length?`<button class="link" type="button" data-act="readStart">從第一張開始</button>`:""}</p>`:""}${pickBar()}
   <div class="wtotal" style="margin-bottom:18px"><strong>${WV().length}</strong><span class="muted">個單字</span><span class="small muted">${POS.filter(([p])=>posCount[p]).map(([p,n])=>`${n} ${posCount[p]}`).join("・")}</span></div>
@@ -1634,7 +1639,7 @@ function vSettings(){
         ${goalExams.map(e=>{ const t=TGT[e], g=goalOf(e); return `<div class="grid2"><label class="field"><span>${goalExams.length>1?e:""}${t[0]}</span><input class="input" type="number" name="target:${e}" min="${t[1]}" max="${t[2]}" step="${t[3]}" placeholder="${t[4]}" value="${esc(g.target)}" inputmode="decimal"></label><label class="field"><span>${e}考試日期</span><input class="input" type="date" name="date:${e}" value="${esc(g.date||"")}"></label></div>
         <p class="small muted" style="margin-top:-6px">${g.date?(()=>{const d=diffDays(g.date,today());return d>0?`距離${e}還有 <b>${d}</b> 天（${fmtDate(g.date)}）`:d===0?"就是今天！":"考試日已過，可以改成下一次的日期。";})():"填入日期後，首頁會自動倒數。"}</p>`; }).join("")}
         ${goalExams.length?`<p class="small muted" style="margin-top:-6px">各檢定的目標分開記，切換模式不會互相覆蓋。</p>`:""}
-        <div class="grid2"><label class="field"><span>每日練習目標（分鐘）</span><input class="input" type="number" name="dailyGoal" value="${esc(s.dailyGoal)}" inputmode="numeric"></label><label class="field"><span>每天新單字卡上限</span><input class="input" type="number" name="newPerDay" min="0" value="${esc(s.newPerDay)}" inputmode="numeric"></label></div>
+        <div class="grid2"><label class="field"><span>每日練習目標（分鐘）</span><input class="input" type="number" name="dailyGoal" value="${esc(s.dailyGoal)}" inputmode="numeric"></label></div>
         <div><button class="btn" type="submit">儲存目標</button></div>
       </form></div>
     <div class="panel" id="layout"><h3>版面</h3><p>不需要的功能可以關掉，導覽列和首頁會跟著隱藏。資料不會被刪除，重新打開就回來。所有模式通用。</p>
@@ -1678,7 +1683,7 @@ function vSettings(){
 after.settings = () => {
   $("#setForm").addEventListener("submit", async e => { e.preventDefault(); const f = new FormData(e.target); const s=db.settings; 
     for(const ex of EXAMS){ const g = s.goals[ex]; if(f.has("target:"+ex)) g.target = f.get("target:"+ex)==="" ? "" : +f.get("target:"+ex); if(f.has("date:"+ex)) g.date = f.get("date:"+ex); }
-    s.dailyGoal=+f.get("dailyGoal")||60; s.newPerDay=Math.max(0,+f.get("newPerDay")||0); s.u=Date.now(); rq=null; await save(); toast("目標已儲存"); rerender(); });
+    s.dailyGoal=+f.get("dailyGoal")||60; s.u=Date.now(); rq=null; await save(); toast("目標已儲存"); rerender(); });
   $$('input[name="mode"]').forEach(r=>r.addEventListener("change", async ()=>{ db.settings.mode=r.value; db.settings.u=Date.now(); statCat=null; await save(); toast(`已切換到${MODES.find(x=>x[0]===r.value)[1]}`); rerender(); }));
   $("[data-share]")?.addEventListener("change", async e => { db.settings.share = e.target.checked; db.settings.u=Date.now(); statCat=null; rq=null; await save(); rerender(); });
   $$("[data-mod],[data-home]").forEach(c=>c.addEventListener("change", async ()=>{ const grp = c.dataset.mod ? "mod" : "home"; db.settings[grp][c.dataset[grp]] = c.checked; db.settings.u=Date.now(); await save(); rerender(); }));
@@ -1791,7 +1796,7 @@ function vHelp(){
     <li><b>群組</b>：一個單字可以放進好幾個群組（例如「Part 5, 商務」）。單字一覽上方會出現群組按鈕，點一下只看那組，再按「練習這組」；單字卡頁上方也可以直接選群組。這組今天的卡片做完後，可以按「整組再練一次」把整組全部刷一遍。</li>
     <li>複習方式和 Anki 一樣：看正面回想，翻面後按「重來／困難／良好／簡單」，越熟的字越晚再出現。按鈕下方會顯示下次出現的時間。</li>
     <li>鍵盤：空白鍵翻面，1–4 評分。按喇叭圖示可以聽發音。</li>
-    <li>新卡每天最多出現的數量可以在設定調整；今天刷完還想多學，可以按「再加 10 張新卡」。</li></ul></section>
+    <li>右上角可以選每次複習幾張（10、20、30、50、全部，或選「自訂…」填任意張數），先出到期的卡，再出新卡。一輪結束後想繼續，按「再來 N 張」。</li></ul></section>
   <section class="help-sec" id="h6"><h2 class="sec">匯出與備份</h2>
     <p class="actions" style="margin:0 0 12px;gap:8px;flex-wrap:wrap">${SAMPLE_LINKS}</p>
     <p class="small muted" style="margin:0 0 12px">下載後用 Excel 或 Google 試算表打開，照範例填好，存成 CSV 再匯入。範例列可以直接刪掉或保留試試看。</p><ul>
@@ -1831,7 +1836,7 @@ document.addEventListener("click", async e => {
   else if(a==="editRecord") openRecord(b.dataset.id);
   else if(a==="addWord") openWord(null);
   else if(a==="shuffle"){ db.settings.shuffle=(db.settings.shuffle||0)+1; rerender(); idb.set("db",db); }
-  else if(a==="moreNew"){ if(!WV().filter(isNewW).length) return openWord(null); logDay().nw = Math.max(0,(logDay().nw||0)-10); rq=null; await save(); rerender(); }
+  else if(a==="revMore"){ rq=null; rerender(); }
   else if(a==="loadSample"){ loadSample(); await save(); toast("已載入範例資料"); rerender(); }
   else if(a==="clearSample"){ const now=Date.now(); db.records.filter(r=>r.sample).forEach(r=>db.tomb[r.id]=now); db.words.filter(w=>w.sample).forEach(w=>db.tomb[w.id]=now); db.records=db.records.filter(r=>!r.sample); db.words=db.words.filter(w=>!w.sample); rq=null; await save(); toast("範例資料已清除"); rerender(); }
   else if(a==="pickStart"){ pick = {kind:route.name, ids:new Set(), visible:route.name==="words"?wordList:[]}; rerender(); }
