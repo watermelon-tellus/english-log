@@ -1267,7 +1267,7 @@ const DEFAULT_ERRORS = [
 const POS = [["n.","名詞"],["v.","動詞"],["adj.","形容詞"],["adv.","副詞"],["prep.","介系詞"],["conj.","連接詞"],["pron.","代名詞"],["phr.","片語"],["idiom","慣用語"],["other","其他"]];
 const POS_COLOR = {"n.":"var(--p1)","v.":"var(--p2)","adj.":"var(--p5)","adv.":"var(--p7)","prep.":"var(--p3)","conj.":"var(--p4)","pron.":"var(--p4)","phr.":"var(--p6)","idiom":"var(--p6)","other":"#6B7487"};
 const PART_COLOR = {1:"var(--p1)",2:"var(--p2)",3:"var(--p3)",4:"var(--p4)",5:"var(--p5)",6:"var(--p6)",7:"var(--p7)"};
-const CAT_COLOR = {"多益":"var(--toeic)","雅思":"var(--p6)","托福":"var(--p2)","自由練習":"var(--p5)","課程":"var(--p7)"};
+const CAT_COLOR = {"多益":"var(--toeic)","雅思":"var(--p6)","托福":"var(--p2)","自由練習":"var(--brown)","課程":"var(--p7)"};
 const PART_Q = {1:6,2:25,3:39,4:30,5:30,6:16,7:54};
 const PART_NAME = {1:"照片描述",2:"應答問題",3:"簡短對話",4:"簡短獨白",5:"句子填空",6:"段落填空",7:"單篇與多篇閱讀"};
 const L_CURVE=[[0,5],[10,40],[20,85],[30,135],[40,190],[50,245],[60,300],[70,355],[75,385],[80,415],[85,445],[90,470],[96,495],[100,495]];
@@ -1397,7 +1397,7 @@ const catColor = c => CAT_COLOR[c] || "#6B7487";
 const partOf = t => { const m = /^Part (\d)/.exec(t||""); return m ? +m[1] : 0; };
 const isMock = t => /模考/.test(t||"");
 const secOfPart = p => p>=1&&p<=4 ? "L" : p>=5&&p<=7 ? "R" : "";
-function typeColor(r){ const p = r.cat==="多益" ? partOf(r.type) : 0; return p ? PART_COLOR[p] : r.type==="單字" ? "var(--brown)" : catColor(r.cat); }
+function typeColor(r){ const p = r.cat==="多益" ? partOf(r.type) : 0; return p ? PART_COLOR[p] : catColor(r.cat); }
 function tabchip(r){ const c=typeColor(r); const label = r.cat==="多益" && partOf(r.type) ? `Part ${partOf(r.type)}` : r.type || r.cat; return `<span class="tabchip" style="--c:${c}">${esc(label)}</span>`; }
 const acc = r => r.total > 0 ? clamp((r.total - (r.wrong||0)) / r.total, 0, 1) : null;
 
