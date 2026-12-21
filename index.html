@@ -14,7 +14,7 @@
 :root{
   --page:#F6F7F4; --paper:#FFFFFF; --ink:#1B2540; --ink-2:#465068; --ink-3:#5F687C;
   --rule:#D9DDE3; --rule-soft:#E8EAEE; --spine:#1B2540; --spine-2:#28355A; --spine-ink:#C9D1E3;
-  --p1:#2F6FDB; --p2:#16968A; --p3:#0E7FA8; --p4:#4554B8; --p5:#E3A21A; --p6:#DD5A3E; --p7:#9A4FB8;
+  --brown:#8A5A33; --p1:#2F6FDB; --p2:#16968A; --p3:#0E7FA8; --p4:#4554B8; --p5:#E3A21A; --p6:#DD5A3E; --p7:#9A4FB8;
   --ok:#1E8A55; --warn:#A86A12; --bad:#C2362B;
   --r:10px; --r-sm:6px;
   --ease:cubic-bezier(.16,1,.3,1);
@@ -34,7 +34,7 @@
   color-scheme:dark;
   --page:#151412; --paper:#1D1C19; --ink:#EAE6DE; --ink-2:#BCB6AB; --ink-3:#8E887E; --rule:#34312C; --rule-soft:#272522;
   --spine:#0E0D0C; --spine-2:#2A2824; --spine-ink:#B3ADA3;
-  --p1:#6F9CF2; --p2:#3DBBA5; --p3:#47AFD6; --p4:#9A96F2; --p5:#EDB441; --p6:#F07F61; --p7:#C88BE8;
+  --brown:#C99B72; --p1:#6F9CF2; --p2:#3DBBA5; --p3:#47AFD6; --p4:#9A96F2; --p5:#EDB441; --p6:#F07F61; --p7:#C88BE8;
   --ok:#6DB68F; --warn:#D3A452; --bad:#E08A7C;
   --on-ink:#151412; --btn-hover:#FFFFFF; --tint:#262421; --hover:#ffffff0a; --sel:#2B2925; --cell-hover:#232120; --dash:#45413B;
   --err-bd:#5A3A33; --err-bg:#2A1F1C; --err-ink:#E9A898; --bad-bg:#33221F; --ok-bg:#1E2C24;
@@ -1397,7 +1397,7 @@ const catColor = c => CAT_COLOR[c] || "#6B7487";
 const partOf = t => { const m = /^Part (\d)/.exec(t||""); return m ? +m[1] : 0; };
 const isMock = t => /模考/.test(t||"");
 const secOfPart = p => p>=1&&p<=4 ? "L" : p>=5&&p<=7 ? "R" : "";
-function typeColor(r){ const p = r.cat==="多益" ? partOf(r.type) : 0; return p ? PART_COLOR[p] : catColor(r.cat); }
+function typeColor(r){ const p = r.cat==="多益" ? partOf(r.type) : 0; return p ? PART_COLOR[p] : r.type==="單字" ? "var(--brown)" : catColor(r.cat); }
 function tabchip(r){ const c=typeColor(r); const label = r.cat==="多益" && partOf(r.type) ? `Part ${partOf(r.type)}` : r.type || r.cat; return `<span class="tabchip" style="--c:${c}">${esc(label)}</span>`; }
 const acc = r => r.total > 0 ? clamp((r.total - (r.wrong||0)) / r.total, 0, 1) : null;
 
