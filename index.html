@@ -776,6 +776,142 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .toc-l a:hover span{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111;color:#fff}
 :root[data-theme="test"] .keys kbd{border:1.5px solid var(--ink);border-radius:0;background:#fff;box-shadow:none;font-family:"Noto Serif TC",serif}
 :root[data-theme="test"] .aside-dl .btn{border-radius:0;border:1.5px solid var(--ink)}
+/* ---------- 番茄鐘與待辦 ---------- */
+.focusgrid{display:grid;gap:44px;max-width:620px;margin:0 auto}
+.tm{--tmc:var(--toeic);display:grid;justify-items:center;gap:18px;padding:22px 22px 26px}
+.tm[data-mode="pomo"][data-phase="break"]{--tmc:var(--ok)}
+.tm[data-mode="down"]{--tmc:var(--p1)}
+.tm[data-mode="up"]{--tmc:var(--ink-2)}
+.tm-modes>button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);font-weight:700}
+.tm-modes>button{min-width:78px;justify-content:center}
+.tm-face{position:relative;width:min(300px,70vw);aspect-ratio:1;container-type:inline-size}
+:root .tm-face .tm-time[data-long="true"]{font-size:19cqi;letter-spacing:-.03em}
+:root[data-theme="journal"] .tm-face .tm-time[data-long="true"]{font-size:24cqi}
+:root[data-theme="note"] .tm-face .tm-time[data-long="true"]{font-size:21cqi}
+.tm-ring{display:block;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.tm-track{fill:none;stroke:var(--rule-soft);stroke-width:9}
+.tm-arc{fill:none;stroke:var(--tmc);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .5s linear,stroke .3s}
+.tm-mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center}
+.tm-phase{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink-3)}
+.tm[data-run="true"] .tm-phase{color:var(--tmc)}
+.tm-time{font-size:clamp(46px,13vw,66px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tm-sub{font-size:12px;color:var(--ink-3);min-height:1em}
+.tm-ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tm-go{min-width:136px;justify-content:center}
+.tm-go .i{width:17px;height:17px}
+.tm-set{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;font-size:14px;color:var(--ink-2)}
+.tm-set label{display:inline-flex;align-items:center;gap:6px}
+.tm-set .input{width:68px;min-height:34px;padding:0 6px;text-align:center}
+.tm-set .chip:disabled{opacity:.5;cursor:default}
+.tm-log .i{width:15px;height:15px}
+.tm-after{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.todo h2.sec{margin-bottom:10px}
+.todo-carry{margin-bottom:12px}
+.todo-l{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--rule);counter-reset:td}
+.todo-l li{display:flex;align-items:flex-start;gap:12px;padding:11px 4px;border-bottom:1px solid var(--rule-soft);counter-increment:td}
+.todo-l li.todo-empty{display:block;padding:18px 4px;font-size:14px;color:var(--ink-3)}
+.todo-c{position:relative;flex:none;width:22px;height:22px;margin-top:1px;cursor:pointer}
+.todo-c input{position:absolute;inset:-6px;width:34px;height:34px;margin:0;opacity:0;cursor:pointer}
+.todo-c .box{display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--ink-3);border-radius:6px;transition:background .15s,border-color .15s}
+.todo-c input:checked+.box{background:var(--ok);border-color:var(--ok)}
+.todo-c input:checked+.box::after{content:"";width:6px;height:11px;margin-top:-2px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.todo-c input:focus-visible+.box{outline:2px solid var(--p1);outline-offset:2px}
+.todo-t{flex:1;min-width:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere;border-radius:4px;outline:none;cursor:text}
+.todo-t:focus{background:var(--tint);box-shadow:0 0 0 4px var(--tint)}
+.todo-l li.done .todo-t{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1.5px}
+.todo-x{flex:none;display:grid;place-items:center;width:28px;height:28px;margin:-3px -4px -3px 0;padding:0;border:0;border-radius:8px;background:none;color:var(--ink-3);cursor:pointer;opacity:0;transition:opacity .15s}
+.todo-x .i{width:15px;height:15px}
+.todo-l li:hover .todo-x,.todo-x:focus-visible{opacity:1}
+.todo-x:hover{background:var(--tint);color:var(--bad)}
+@media (hover:none){.todo-x{opacity:.6}}
+.todo-add{display:flex;gap:8px}
+.todo-add .input{flex:1;min-width:0}
+.nav a .count.tmc,.mtabs .badge.tmc{font-variant-numeric:tabular-nums;background:var(--toeic);color:#fff}
+.nav a:has(.tmc){white-space:nowrap}.nav a .count.tmc{font-size:11px;padding:0 5px;letter-spacing:-.02em}
+.mtabs .badge.tmc{left:calc(50% - 4px);font-size:9px;padding:0 3px}
+@media (prefers-reduced-motion:reduce){.tm-arc{transition:none}}
+/* 米色: printed kitchen-timer feel — serif digits, tick-mark track */
+:root[data-theme="paper"] .tm-time{font-family:"Noto Serif TC",Georgia,serif;font-weight:700;letter-spacing:0}
+:root[data-theme="paper"] .tm-track{stroke:var(--dash);stroke-width:12;stroke-dasharray:1.5 7.92}
+:root[data-theme="paper"] .tm-arc{stroke-width:6}
+:root[data-theme="paper"] .todo-l li{border-bottom-style:dotted;border-bottom-color:var(--dash)}
+/* 深色: the arc glows a little */
+:root[data-theme="dark"] .tm-arc{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--tmc) 55%,transparent))}
+:root[data-theme="dark"] .tm-track{stroke:#2E2B27}
+/* 手帳風: crayon ring, tomato sticker, list on a sticky note */
+:root[data-theme="journal"] .tm{--tmc:#F08A6B}
+:root[data-theme="journal"] .tm[data-mode="pomo"][data-phase="break"]{--tmc:#5DB58C}
+:root[data-theme="journal"] .tm[data-mode="down"]{--tmc:#3F7BE0}
+:root[data-theme="journal"] .tm[data-mode="up"]{--tmc:#B8503D}
+:root[data-theme="journal"] .tm-track{stroke:var(--dash);stroke-width:5;stroke-dasharray:2 9}
+:root[data-theme="journal"] .tm-arc{stroke-width:15;opacity:.92}
+:root[data-theme="journal"] .tm-time{font-family:"Caveat","LXGW WenKai TC",cursive;font-size:clamp(66px,17vw,96px);letter-spacing:0;color:#D2654F;transform:rotate(-3deg)}
+:root[data-theme="journal"] .tm-phase{font-size:15px;letter-spacing:.02em;background:linear-gradient(transparent 55%,var(--hl) 55% 92%,transparent 92%);padding:0 4px}
+:root[data-theme="journal"] .tm-face::before{content:"";position:absolute;z-index:1;top:2%;right:0;width:62px;height:62px;transform:rotate(12deg);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 12c9 0 15 6 15 13s-7 11-15 11S5 32 5 25s6-13 15-13z' fill='%23F2675A' stroke='%234A3530' stroke-width='1.6'/%3E%3Cpath d='M20 13l-5-5 5 2 2-5 1 6 6-1-5 4z' fill='%2386C48E' stroke='%234A3530' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M11 22c1-3 3-4 5-5' stroke='%23fff' stroke-width='2' stroke-linecap='round' fill='none' opacity='.75'/%3E%3C/svg%3E") center/contain no-repeat}
+:root[data-theme="journal"] .tm-modes>button[aria-pressed="true"]{background:#E9806B;color:#fff}
+:root[data-theme="journal"] .todo-l{position:relative;border:0;padding:18px 18px 10px;background:repeating-linear-gradient(transparent 0 45px,#EAD47A 45px 46px) 0 18px/100% 100% no-repeat,#FFF1A8;border-radius:2px 2px 26px 2px;box-shadow:0 1px 0 #0000000d,4px 10px 16px -10px #8C4A3A90;transform:rotate(-.5deg)}
+:root[data-theme="journal"] .todo-l::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;transform:rotate(2deg);opacity:.85;background:var(--tape2);clip-path:polygon(3% 0,97% 6%,100% 30%,96% 52%,100% 76%,97% 100%,2% 94%,0 70%,4% 48%,0 24%)}
+:root[data-theme="journal"] .todo-l li{border:0;min-height:46px;padding:10px 2px}
+:root[data-theme="journal"] .todo-c .box{border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;background:#fff}
+:root[data-theme="journal"] .todo-c input:checked+.box{background:#F08A6B;border-color:var(--ink)}
+:root[data-theme="journal"] .todo-t{font-size:16px}
+:root[data-theme="journal"] .todo-l li.done .todo-t{color:var(--ink-3);text-decoration:line-through wavy #E2506B 1.5px}
+:root[data-theme="journal"] .todo-t:focus{background:#FFF8D2;box-shadow:0 0 0 4px #FFF8D2}
+/* 筆記風: fountain-pen clock, margin note, list on a ruled index card */
+:root[data-theme="note"] .tm{--tmc:#C8324B}
+:root[data-theme="note"] .tm[data-mode="pomo"][data-phase="break"]{--tmc:#2E8A5C}
+:root[data-theme="note"] .tm[data-mode="down"],:root[data-theme="note"] .tm[data-mode="up"]{--tmc:var(--pen)}
+:root[data-theme="note"] .tm-track{stroke:#DCE5F5;stroke-width:12}
+:root[data-theme="note"] .tm-arc{stroke-width:5;stroke-linecap:butt}
+:root[data-theme="note"] .tm-time{font-family:var(--hand);font-size:clamp(54px,14vw,76px);color:var(--pen);letter-spacing:0;transform:rotate(-2deg)}
+:root[data-theme="note"] .tm-phase{font:700 16px var(--hand);color:#C8324B}
+:root[data-theme="note"] .tm{position:relative;overflow:visible}
+:root[data-theme="note"] .tm::after{content:"手機放遠一點！";position:absolute;left:18px;top:86px;padding:2px 10px;border:2px solid #C8324B;border-radius:6px 14px 8px 12px;font-size:13px;font-weight:700;color:#C8324B;background:#fff;transform:rotate(-4deg);pointer-events:none}
+:root[data-theme="note"] .todo-l{position:relative;border:1px solid #D6DCE8;border-radius:6px;padding:8px 16px 8px 0;
+  background:linear-gradient(90deg,transparent 38px,#F3A6A6 38px 39.5px,transparent 39.5px),#fff;box-shadow:2px 3px 0 #E6E9F0,0 8px 14px -10px #1F243355}
+:root[data-theme="note"] .todo-l li{border-bottom:1px solid #DCE5F5;min-height:44px;padding-left:54px}
+:root[data-theme="note"] .todo-l li:last-child{border-bottom:0}
+:root[data-theme="note"] .todo-c .box{border:1.5px solid var(--pen);border-radius:2px;background:#fff}
+:root[data-theme="note"] .todo-c input:checked+.box{background:#fff;border-color:var(--pen)}
+:root[data-theme="note"] .todo-c input:checked+.box::after{content:"✓";width:auto;height:auto;margin:-12px 0 0 6px;border:0;transform:rotate(-6deg);font:700 28px var(--hand);color:#C8324B}
+:root[data-theme="note"] .todo-l li.done .todo-t{color:var(--ink-3);text-decoration:line-through 2px var(--pen)}
+:root[data-theme="note"] .todo-l li.todo-empty{padding-left:54px}
+/* 考試風: exam-room wall clock, mode bubbles, list as an answer sheet */
+:root[data-theme="test"] .tm{--tmc:var(--red);padding-top:16px}
+:root[data-theme="test"] .tm[data-mode="pomo"][data-phase="break"]{--tmc:#1E7A4C}
+:root[data-theme="test"] .tm[data-mode="down"],:root[data-theme="test"] .tm[data-mode="up"]{--tmc:var(--ink)}
+:root[data-theme="test"] .tm::before{content:"考　試　時　間";justify-self:stretch;text-align:center;font:900 14px "Noto Serif TC",serif;letter-spacing:.3em;padding-bottom:8px;border-bottom:3px double var(--ink)}
+:root[data-theme="test"] .tm-track{stroke:var(--ink);stroke-width:10;stroke-dasharray:1.2 8.22}
+:root[data-theme="test"] .tm-arc{stroke-width:4;stroke-linecap:butt}
+/* the time is marked like a score: big red pen digits, tilted like a teacher marking */
+:root[data-theme="test"] .tm-face .tm-time{font:700 36cqi/.9 "Caveat",cursive;letter-spacing:0;color:var(--red);transform:rotate(-5deg)}
+:root[data-theme="test"] .tm-face .tm-time[data-long="true"]{font-size:26cqi}
+:root[data-theme="test"] .tm-sub{color:#B3424A;font-weight:700}
+:root[data-theme="test"] .tm-track{stroke:#9A9A94}
+:root[data-theme="test"] .tm-phase{font:700 13px "Noto Serif TC",serif;letter-spacing:.2em}
+:root[data-theme="test"] .tm-modes{border-color:var(--ink);border-radius:0}
+:root[data-theme="test"] .tm-modes>button{gap:7px}
+:root[data-theme="test"] .tm-modes>button::before{content:"";flex:none;width:16px;height:10px;border:1.4px solid #D0202E;border-radius:50%}
+:root[data-theme="test"] .tm-modes>button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+:root[data-theme="test"] .tm-modes>button[aria-pressed="true"]::before{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
+:root[data-theme="test"] .todo-l{border-top:3px double var(--ink)}
+:root[data-theme="test"] .todo-l li:not(.todo-empty)::before{content:counter(td) ".";flex:none;width:22px;margin-top:1px;font:700 15px "Noto Serif TC",serif;text-align:right}
+:root[data-theme="test"] .todo-c{width:28px}
+:root[data-theme="test"] .todo-c .box{width:28px;height:17px;margin-top:3px;border:1.4px solid #D0202E;border-radius:50%}
+:root[data-theme="test"] .todo-c input:checked+.box{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
+:root[data-theme="test"] .todo-c input:checked+.box::after{display:none}
+:root[data-theme="test"] .todo-t{font-family:"Noto Serif TC",serif}
+:root[data-theme="test"] .todo-l li.done .todo-t{text-decoration:none;color:var(--ink-2)}
+:root[data-theme="test"] .todo-l li.done .todo-t::after{content:" ✓";font:700 24px/0 "Caveat",cursive;color:var(--red)}
+@media (max-width:760px){
+  .focusgrid{gap:34px}
+  .tm{padding:18px 14px 22px}
+  .tm-face{width:min(260px,72vw)}
+  .tm-ctl{gap:8px}.tm-ctl .btn{padding:0 14px}.tm-go{min-width:108px}
+  :root[data-theme="note"] .tm::after{display:none}
+  :root[data-theme="journal"] .tm-face::before{width:48px;height:48px}
+}
 /* palette */
 .themebtn{position:fixed;top:16px;right:18px;z-index:30;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);cursor:pointer;box-shadow:0 6px 16px -10px var(--shadow);transition:transform .2s var(--ease),color .15s,border-color .15s}
 .themebtn:hover{color:var(--ink);border-color:var(--ink-3);transform:rotate(-12deg)}
@@ -851,6 +987,9 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.5c3.5 0 5.5 10 9 10H20M4 17h3.5c1.4 0 2.5-1.5 3.4-3.4M13.1 10.4C14 8.5 15.1 7 16.5 7H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.8h4M12 2.8V6M18.2 6.6l1.4-1.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.8v.2"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 16.8v.2"/></symbol>
   <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></symbol>
@@ -1050,7 +1189,7 @@ const idb = {
   get(k){ return new Promise(res=>{ if(!this.db) return res(JSON.parse(localStorage.getItem("elog."+k)||"null")); const t=this.db.transaction("kv").objectStore("kv").get(k); t.onsuccess=()=>res(t.result??null); t.onerror=()=>res(null); }); },
   set(k,v){ return new Promise((res,rej)=>{ if(!this.db){ try{localStorage.setItem("elog."+k, JSON.stringify(v)); res();}catch(e){rej(e)} return; } const tx=this.db.transaction("kv","readwrite"); tx.objectStore("kv").put(v,k); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); }); }
 };
-function blankDB(){ return { v:2, settings:{mode:"多益", goals:{"多益":{target:850,date:"2027-01-30"},"雅思":{target:7,date:""},"托福":{target:5,date:""},"混合":{target:"",date:""},"一般":{target:"",date:""}}, share:true, mod:{records:true,stats:true,words:true}, home:{words:true,pred:true,today:true,week:true}, dailyGoal:60, revCount:20, u:0}, opts:{cats:[], types:{}, tskill:{}, errors:[], u:0}, records:[], words:[], tomb:{}, log:{} }; }
+function blankDB(){ return { v:2, settings:{mode:"多益", goals:{"多益":{target:850,date:"2027-01-30"},"雅思":{target:7,date:""},"托福":{target:5,date:""},"混合":{target:"",date:""},"一般":{target:"",date:""}}, share:true, mod:{records:true,stats:true,words:true,focus:true}, home:{words:true,pred:true,today:true,week:true}, dailyGoal:60, revCount:20, u:0}, opts:{cats:[], types:{}, tskill:{}, errors:[], u:0}, records:[], words:[], todos:[], tomb:{}, log:{} }; }
 let db = blankDB();
 function normalize(d){
   const b=blankDB(); d = d && typeof d==="object" ? d : {}; const s = d.settings||{};
@@ -1062,7 +1201,7 @@ function normalize(d){
   }
   delete settings.exam; delete settings.target; delete settings.examDate;
   if(!MODES.some(m=>m[0]===settings.mode)) settings.mode = "多益";
-  return { ...b, ...d, settings, opts:{...b.opts, ...(d.opts||{}), tskill:{...((d.opts||{}).tskill||{})}, errors:((d.opts||{}).errors||[]).filter(e=>!DEFAULT_ERRORS.some(g=>g[1].includes(e)))}, records:(Array.isArray(d.records)?d.records:[]).filter(r=>r&&r.id&&typeof r.date==="string"), words:(Array.isArray(d.words)?d.words:[]).filter(w=>w&&w.id&&typeof w.word==="string"), tomb:d.tomb||{}, log:d.log||{} };
+  return { ...b, ...d, settings, opts:{...b.opts, ...(d.opts||{}), tskill:{...((d.opts||{}).tskill||{})}, errors:((d.opts||{}).errors||[]).filter(e=>!DEFAULT_ERRORS.some(g=>g[1].includes(e)))}, records:(Array.isArray(d.records)?d.records:[]).filter(r=>r&&r.id&&typeof r.date==="string"), words:(Array.isArray(d.words)?d.words:[]).filter(w=>w&&w.id&&typeof w.word==="string"), todos:(Array.isArray(d.todos)?d.todos:[]).filter(t=>t&&t.id&&typeof t.text==="string"&&typeof t.date==="string"), tomb:d.tomb||{}, log:d.log||{} };
 }
 const mode = () => db.settings.mode;
 const modeExam = () => EXAMS.includes(mode()) ? mode() : null;
@@ -1207,19 +1346,19 @@ const revCount = () => { const n = db.settings.revCount; return Number.isInteger
 
 /* ================= shell / router ================= */
 const VIEWS = [
-  ["today","今天","today"],["records","練習紀錄","list"],["stats","統計與預測","stats"],["review","單字卡","cards"],["words","單字一覽","book"],["settings","設定與同步","gear"],["help","使用說明","help"]
+  ["today","今天","today"],["focus","番茄鐘與待辦","timer"],["records","練習紀錄","list"],["stats","統計與預測","stats"],["review","單字卡","cards"],["words","單字一覽","book"],["settings","設定與同步","gear"],["help","使用說明","help"]
 ];
-const VIEW_MOD = {records:"records", stats:"stats", review:"words", words:"words"};
+const VIEW_MOD = {records:"records", stats:"stats", review:"words", words:"words", focus:"focus"};
 const viewOn = k => !VIEW_MOD[k] || on(VIEW_MOD[k]);
 let route = {name:"today", q:{}};
 function parseHash(){ const h = location.hash.slice(1) || "today"; const [name, qs] = h.split("?"); const q = Object.fromEntries(new URLSearchParams(qs||"")); return {name: VIEWS.some(v=>v[0]===name) && viewOn(name) ? name : "today", q}; }
-const SHORT = {today:"今天",records:"紀錄",stats:"統計",review:"單字卡",words:"單字"};
+const SHORT = {today:"今天",focus:"專注",records:"紀錄",stats:"統計",review:"單字卡",words:"單字"};
 function renderNav(){
   const due = on("words") ? dueCount() : 0;
-  $("#nav").innerHTML = VIEWS.filter(v=>viewOn(v[0])).map(([k,l,ic]) => `<a href="#${k}" ${route.name===k?'aria-current="page"':""}>${icon(ic)}${l}${k==="review"&&due?`<span class="count">${due}</span>`:""}</a>`).join("");
+  $("#nav").innerHTML = VIEWS.filter(v=>viewOn(v[0])).map(([k,l,ic]) => `<a href="#${k}" ${route.name===k?'aria-current="page"':""}>${icon(ic)}${l}${k==="review"&&due?`<span class="count">${due}</span>`:""}${k==="focus"&&tm.run?`<span class="count tmc" data-tmclock>${tmClock()}</span>`:""}</a>`).join("");
   const tabs = VIEWS.filter(v=>SHORT[v[0]] && viewOn(v[0]));
   $("#mtabs").style.gridTemplateColumns = `repeat(${tabs.length},1fr)`;
-  $("#mtabs").innerHTML = tabs.map(([k,l,ic]) => `<a href="#${k}" ${route.name===k?'aria-current="page"':""}>${icon(ic)}${SHORT[k]}${k==="review"&&due?`<span class="badge">${due}</span>`:""}</a>`).join("");
+  $("#mtabs").innerHTML = tabs.map(([k,l,ic]) => `<a href="#${k}" ${route.name===k?'aria-current="page"':""}>${icon(ic)}${SHORT[k]}${k==="review"&&due?`<span class="badge">${due}</span>`:""}${k==="focus"&&tm.run?`<span class="badge tmc" data-tmclock>${tmClock()}</span>`:""}</a>`).join("");
   $("#mtabs").hidden = tabs.length < 2;
 }
 function render(keepScroll){
@@ -1229,7 +1368,7 @@ function render(keepScroll){
   if(route.name!=="settings") optSel = null;
   renderNav(); renderThumbs();
   const m = $("#main");
-  const fn = {today:vToday, records:vRecords, stats:vStats, review:vReview, words:vWords, settings:vSettings, help:vHelp}[route.name];
+  const fn = {today:vToday, focus:vFocus, records:vRecords, stats:vStats, review:vReview, words:vWords, settings:vSettings, help:vHelp}[route.name];
   m.innerHTML = `<div class="view${keepScroll?" still":""}">${route.name==="help"?"":sampleBanner()}${fn()}</div>`;
   after[route.name]?.();
   if(!keepScroll){ const sec = route.q.sec && document.getElementById(route.q.sec); if(sec) sec.scrollIntoView({block:"start"}); else window.scrollTo(0,0); }
@@ -1593,6 +1732,94 @@ document.addEventListener("keydown", e => {
   else if(["1","2","3","4"].includes(e.key)) grade(+e.key);
 });
 
+/* ---- focus: pomodoro / countdown / stopwatch, plus today's study list ----
+   timer state is per device (localStorage) and stored as timestamps, so it keeps running across pages and reloads */
+const TM_KEY = "elog.timer", BASE_TITLE = document.title, RING = 2*Math.PI*90;
+const tm = Object.assign({mode:"pomo", run:false, start:0, acc:0, phase:"focus", round:1, pf:25, pb:5, dm:25, done:0}, (()=>{ try{ return JSON.parse(localStorage.getItem(TM_KEY))||{}; }catch{ return {}; } })());
+const tmSave = () => { try{ localStorage.setItem(TM_KEY, JSON.stringify(tm)); }catch{} };
+const tmElapsed = () => tm.acc + (tm.run ? Date.now() - tm.start : 0);
+const tmDur = () => tm.mode==="up" ? 0 : (tm.mode==="down" ? tm.dm : tm.phase==="focus" ? tm.pf : tm.pb) * 60000;
+const tmShown = () => tm.mode==="up" ? tmElapsed() : Math.max(0, tmDur() - tmElapsed());
+function clockText(ms, up){ const t = up ? Math.floor(ms/1000) : Math.ceil(ms/1000), h = Math.floor(t/3600), m = Math.floor(t/60)%60, x = t%60; return (h ? h+":"+z2(m) : z2(m)) + ":" + z2(x); }
+const tmClock = () => clockText(tmShown(), tm.mode==="up");
+const tmLabel = () => tm.mode==="up" ? "碼表" : tm.mode==="down" ? "倒數" : tm.phase==="focus" ? `專注・第 ${tm.round} 個番茄` : "休息一下";
+const tmFrac = () => tm.mode==="up" ? (tmElapsed()%60000)/60000 : tmDur() ? tmShown()/tmDur() : 0;
+const tmRecMin = () => tm.done || (tm.mode==="up" && !tm.run && tmElapsed()>=60000 ? Math.round(tmElapsed()/60000) : 0);
+let tmAudio = null;
+function chime(){
+  try{ const a = tmAudio; if(a){ a.resume?.(); [0,.3,.6].forEach((t,i)=>{ const o=a.createOscillator(), g=a.createGain(), at=a.currentTime+t; o.frequency.value=[784,988,1319][i]; g.gain.setValueAtTime(.0001,at); g.gain.exponentialRampToValueAtTime(.22,at+.02); g.gain.exponentialRampToValueAtTime(.0001,at+.6); o.connect(g).connect(a.destination); o.start(at); o.stop(at+.65); }); } }catch{}
+  navigator.vibrate?.([220,120,220]);
+}
+function addFocus(min, pomo){ if(min<1) return; const L = logDay(); L.focus = (L.focus||0) + min; if(pomo) L.pomo = (L.pomo||0) + 1; save(); }
+function tmFinish(){
+  const min = Math.round(tmDur()/60000); tm.run = false; tm.acc = 0;
+  if(tm.mode==="pomo" && tm.phase==="focus"){ addFocus(min, true); tm.done = min; tm.phase = "break"; toast(`第 ${tm.round} 個番茄完成！休息 ${tm.pb} 分鐘吧`, 5000); }
+  else if(tm.mode==="pomo"){ tm.phase = "focus"; tm.round++; toast("休息結束，準備下一個番茄", 5000); }
+  else { addFocus(min); tm.done = min; toast(`倒數 ${min} 分鐘結束`, 5000); }
+  tmSave(); chime(); renderNav(); if(route.name==="focus" && !$("dialog[open]")) rerender();
+}
+function tmTick(){
+  if(tm.run && tm.mode!=="up" && tmElapsed() >= tmDur()) return tmFinish();
+  const txt = tmClock();
+  $$("[data-tmclock]").forEach(e=>{ e.textContent = txt; if(e.classList.contains("tm-time")) e.dataset.long = txt.length > 5; });
+  $("#tmArc")?.style.setProperty("stroke-dashoffset", (RING*(1-tmFrac())).toFixed(1));
+  const title = tm.run ? `${txt} ${tm.mode==="pomo"&&tm.phase==="break"?"休息":tm.mode==="up"?"碼表":"專注"}・${BASE_TITLE}` : BASE_TITLE;
+  if(document.title !== title) document.title = title;
+}
+setInterval(tmTick, 500);
+/* text to paste into a chat or study group: this session, today's total, finished items */
+const hm = m => m>=60 ? `${Math.floor(m/60)} 小時${m%60?` ${m%60} 分鐘`:""}` : `${m} 分鐘`;
+console.assert(hm(25)==="25 分鐘" && hm(90)==="1 小時 30 分鐘" && hm(120)==="2 小時", "hm");
+function studyNote(min){
+  const t = today(), d = parseD(t), L = db.log[t] || {}, how = tm.mode==="pomo" ? "番茄鐘" : tm.mode==="down" ? "倒數計時" : "碼表";
+  const total = (L.focus||0) + (tm.mode==="up" ? min : 0); // stopwatch time is added to the day only on reset
+  const done = db.todos.filter(x=>x.date===t && x.done).map(x=>x.text);
+  return `${d.getMonth()+1}/${d.getDate()} 念英文 ${hm(min)}（${how}）${total>min?`，今天累計 ${hm(total)}`:""}。${done.length?`完成：${done.join("、")}。`:""}`;
+}
+function tmResetNow(){ if(tm.mode==="up" && tmElapsed()>=60000) addFocus(Math.round(tmElapsed()/60000)); tm.run=false; tm.acc=0; tm.done=0; }
+/* self-check for the clock text */
+console.assert(clockText(0)==="00:00" && clockText(61000,true)==="01:01" && clockText(59001)==="01:00" && clockText(3600000,true)==="1:00:00", "clockText");
+function vFocus(){
+  const t = today(), L = db.log[t] || {};
+  const todos = db.todos.filter(x=>x.date===t).sort((a,b)=>(a.c||0)-(b.c||0)), nd = todos.filter(x=>x.done).length;
+  const old = db.todos.filter(x=>!x.done && x.date<t);
+  const el = tmElapsed(), rec = tmRecMin(), lock = tm.run ? "disabled" : "";
+  const num = (k, max) => `<input class="input" type="number" inputmode="numeric" min="1" max="${max}" data-tm="${k}" value="${tm[k]}" ${lock} aria-label="分鐘">`;
+  const set = tm.mode==="pomo" ? `<label>專注 ${num("pf",180)} 分</label><label>休息 ${num("pb",60)} 分</label>`
+    : tm.mode==="down" ? `${[5,10,15,25,45,60].map(m=>`<button class="chip" type="button" data-act="tmPreset" data-min="${m}" aria-pressed="${tm.dm===m}" ${lock}>${m} 分</button>`).join("")}<label>自訂 ${num("dm",600)} 分</label>`
+    : `<span class="muted">按開始計時，暫停後可以記成練習紀錄。</span>`;
+  return `<header class="vhead"><div><h1>番茄鐘與待辦</h1><p>今天專注 ${L.focus||0} 分鐘${L.pomo?`・完成 ${L.pomo} 個番茄`:""}・清單 ${nd} / ${todos.length}</p></div></header>
+  <div class="focusgrid">
+  <section class="tm panel" data-mode="${tm.mode}" data-phase="${tm.phase}" data-run="${tm.run}" aria-label="計時器">
+    <div class="seg tm-modes" role="group" aria-label="計時方式">${[["pomo","番茄鐘"],["down","倒數"],["up","碼表"]].map(([k,l])=>`<button type="button" data-act="tmMode" data-mode="${k}" aria-pressed="${tm.mode===k}">${l}</button>`).join("")}</div>
+    <div class="tm-face">
+      <svg class="tm-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tm-track" cx="100" cy="100" r="90"/><circle class="tm-arc" id="tmArc" cx="100" cy="100" r="90" style="stroke-dasharray:${RING.toFixed(1)};stroke-dashoffset:${(RING*(1-tmFrac())).toFixed(1)}"/></svg>
+      <div class="tm-mid"><span class="tm-phase">${tmLabel()}</span><span class="tm-time" role="timer" data-tmclock data-long="${tmClock().length>5}">${tmClock()}</span><span class="tm-sub">${tm.mode==="up"?"":tm.run?"計時中":el?"已暫停":`共 ${Math.round(tmDur()/60000)} 分鐘`}</span></div>
+    </div>
+    <div class="tm-ctl"><button class="btn tm-go" type="button" data-act="tmToggle">${icon(tm.run?"pause":"play")}${tm.run?"暫停":el?"繼續":"開始"}</button><button class="btn ghost" type="button" data-act="tmReset" ${el||tm.done?"":"disabled"}>重設</button>${tm.mode==="pomo"?`<button class="btn ghost" type="button" data-act="tmSkip">${tm.phase==="focus"?"跳到休息":"跳過休息"}</button>`:""}</div>
+    <div class="tm-set">${set}</div>
+    ${rec?`<div class="tm-after"><button class="btn sm ghost tm-log" type="button" data-act="tmLog" data-min="${rec}">${icon("plus")}記成練習紀錄（${rec} 分鐘）</button><button class="btn sm ghost tm-log" type="button" data-act="tmCopy" data-min="${rec}">${icon("clip")}複製紀錄</button></div>`:""}
+  </section>
+  <section class="todo" aria-label="今天的讀書清單"><h2 class="sec">今天的讀書清單<span class="aside muted">${nd} / ${todos.length} 完成</span></h2>
+    ${old.length?`<button class="btn ghost sm todo-carry" type="button" data-act="todoCarry">把之前沒完成的 ${old.length} 項帶到今天</button>`:""}
+    <ul class="todo-l">${todos.length ? todos.map(x=>`<li class="${x.done?"done":""}"><label class="todo-c"><input type="checkbox" data-todo="${x.id}" ${x.done?"checked":""} aria-label="完成「${esc(x.text)}」"><span class="box" aria-hidden="true"></span></label><span class="todo-t" contenteditable="true" spellcheck="false" data-todo-edit="${x.id}" role="textbox" aria-label="項目內容">${esc(x.text)}</span><button class="todo-x" type="button" data-act="todoDel" data-id="${x.id}" aria-label="刪除「${esc(x.text)}」">${icon("x")}</button></li>`).join("") : `<li class="todo-empty">還沒有項目。寫下今天想完成的事，做完就打勾。</li>`}</ul>
+    <form class="todo-add" id="todoForm"><input class="input" name="t" maxlength="140" autocomplete="off" placeholder="新增要做的事，例如：Part 5 練 30 題" aria-label="新增項目"><button class="btn" type="submit">${icon("plus")}新增</button></form>
+  </section>
+  </div>`;
+}
+after.focus = () => {
+  $$("[data-tm]").forEach(i=>i.addEventListener("change", () => { const v = Math.round(+i.value); if(!(v>=1)) { i.value = tm[i.dataset.tm]; return toast("請填 1 以上的整數"); } tm[i.dataset.tm] = Math.min(+i.max, v); tm.acc = 0; tm.done = 0; tmSave(); rerender(); }));
+  $$("[data-todo]").forEach(c=>c.addEventListener("change", async () => { const x = db.todos.find(y=>y.id===c.dataset.todo); if(!x) return; x.done = c.checked; x.u = Date.now(); await save(); rerender(); }));
+  $$("[data-todo-edit]").forEach(e=>{
+    e.addEventListener("keydown", ev => { if(ev.key==="Enter"){ ev.preventDefault(); e.blur(); } else if(ev.key==="Escape"){ const x = db.todos.find(y=>y.id===e.dataset.todoEdit); e.textContent = x?.text||""; e.blur(); } });
+    e.addEventListener("blur", async () => { const x = db.todos.find(y=>y.id===e.dataset.todoEdit); if(!x) return; const v = e.textContent.replace(/\s+/g," ").trim().slice(0,140);
+      if(!v){ db.tomb[x.id] = Date.now(); db.todos = db.todos.filter(y=>y!==x); } else if(v!==x.text){ x.text = v; x.u = Date.now(); } else return;
+      await save(); rerender(); });
+  });
+  $("#todoForm")?.addEventListener("submit", async ev => { ev.preventDefault(); const inp = ev.target.elements.t, v = inp.value.replace(/\s+/g," ").trim(); if(!v) return inp.focus();
+    db.todos.push({id:uid(), c:Date.now(), u:Date.now(), date:today(), text:v, done:false}); await save(); rerender(); $("#todoForm input")?.focus(); });
+};
+
 /* ---- words ---- */
 let wq = {s:"", pos:"", sort:"new", group:"", read:false}, wordList = [];
 const allGroups = () => [...new Set(WV().flatMap(groupsOf))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
@@ -1659,6 +1886,7 @@ function vSettings(){
         ${chk("mod","records","練習紀錄","記錄題目、錯題和筆記")}
         ${chk("mod","stats","統計與預測","正確率、錯題排行、預測分數")}
         ${chk("mod","words","單字","單字卡複習和單字一覽")}
+        ${chk("mod","focus","番茄鐘與待辦","計時器和今天的讀書清單")}
         <div class="tg-title">切換模式時</div>
         <label class="toggle"><input type="checkbox" data-share ${s.share!==false?"checked":""}><span><b>保留所有練習紀錄和單字</b><small>開啟：每個模式都看得到全部資料。關閉：只顯示該模式的紀錄（雅思模式只看雅思紀錄）和在該模式新增的單字。資料不會被刪除，混合模式永遠顯示全部。</small></span></label>
         <div class="tg-title">首頁區塊</div>
@@ -1766,7 +1994,7 @@ function removeOpt(k, v, group){
 
 /* ---- help ---- */
 const SAMPLE_LINKS = `<a class="btn ghost sm" data-act="tplRec" href="samples/練習紀錄範例.csv" download="練習紀錄範例.csv">${icon("down")}練習紀錄範例 CSV</a><a class="btn ghost sm" data-act="tplWords" href="samples/單字範例.csv" download="單字範例.csv">${icon("down")}單字範例 CSV</a>`;
-const HELP_SECS = ["快速開始","選擇模式","記錄練習","自訂選項","統計與預測分數","單字卡","匯出與備份","電腦手機同步"];
+const HELP_SECS = ["快速開始","選擇模式","記錄練習","自訂選項","統計與預測分數","單字卡","匯出與備份","電腦手機同步","番茄鐘與待辦"];
 function vHelp(){
   return `<header class="vhead"><div><h1>使用說明</h1><p>求你了，看看說明吧，我不會說是因為我把它搞得有點複雜了。</p></div><div class="actions"><a class="btn ghost" href="#settings">前往設定</a></div></header>
   <nav class="toc" aria-label="目錄">${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}">${t}</a>`).join("")}</nav>
@@ -1823,6 +2051,11 @@ function vHelp(){
     <li>電腦和手機都到「設定 → 同步」貼上同一組 token，按「儲存並同步」。</li>
     <li>之後打開網頁會自動下載，修改後幾秒自動上傳。兩台同時改也會合併，以最後修改的為準。左下角（手機在右上角）的小圓點是同步狀態：綠色完成、黃色同步中、紅色失敗。</li></ol>
     <p class="note">token 只存在該裝置的瀏覽器，不會被上傳。附件會一起同步，單檔最好在 1 MB 以下。</p></section>
+  <section class="help-sec" id="h8"><h2 class="sec">番茄鐘與待辦</h2><ul>
+    <li><b>番茄鐘</b>：專注 25 分鐘、休息 5 分鐘輪流，時間可以自己改。時間到會響鈴，網頁標籤上也會顯示剩下的時間。</li>
+    <li><b>倒數</b>：選 5～60 分鐘或自訂；<b>碼表</b>：從 0 開始往上算。切到別頁或重新整理，計時都會繼續。</li>
+    <li>專注結束或碼表暫停後，可以按「記成練習紀錄」，分鐘數會自動帶入。</li>
+    <li>下面的讀書清單只記今天的：寫下要做的事，做完打勾；點文字可以直接修改。之前沒做完的，可以一鍵帶到今天。清單會跟著同步。</li></ul></section>
   </div>
   <aside class="help-aside">
     <nav class="aside-card toc-v" aria-label="目錄"><h3 data-n="${HELP_SECS.length}">目錄</h3><div class="toc-l" style="--rows:${Math.ceil(HELP_SECS.length/2)}">${HELP_SECS.map((t,i)=>`<a href="#help?sec=h${i}"><span>${String(i+1).padStart(2,"0")}</span>${t}</a>`).join("")}</div></nav>
@@ -1847,6 +2080,17 @@ document.addEventListener("click", async e => {
   if(a==="addRecord") openRecord(null, b.dataset.cat ? {cat:b.dataset.cat} : route.name==="records" ? route.q : (route.name==="stats"?{cat:statCat}:{}));
   else if(a==="editRecord") openRecord(b.dataset.id);
   else if(a==="addWord") openWord(null);
+  else if(a==="tmToggle"){ if(!tmAudio){ try{ tmAudio = new (window.AudioContext||window.webkitAudioContext)(); }catch{} } tmAudio?.resume?.();
+    if(tm.run){ tm.acc = tmElapsed(); tm.run = false; } else { if(tm.mode!=="up" && tmElapsed()>=tmDur()) tm.acc = 0; tm.start = Date.now(); tm.run = true; tm.done = 0; } tmSave(); rerender(); }
+  else if(a==="tmReset"){ tmResetNow(); tmSave(); rerender(); }
+  else if(a==="tmMode"){ if(b.dataset.mode===tm.mode) return; if(tm.run && !confirm("計時中，切換會重設目前的計時。確定要切換嗎？")) return; tmResetNow(); tm.mode = b.dataset.mode; tm.phase = "focus"; tmSave(); rerender(); }
+  else if(a==="tmSkip"){ tm.run=false; tm.acc=0; tm.done=0; if(tm.phase==="focus") tm.phase="break"; else { tm.phase="focus"; tm.round++; } tmSave(); rerender(); }
+  else if(a==="tmPreset"){ tm.dm = +b.dataset.min; tm.acc=0; tm.done=0; tmSave(); rerender(); }
+  else if(a==="tmCopy"){ const text = studyNote(+b.dataset.min);
+    try{ await navigator.clipboard.writeText(text); toast("已複製：" + text, 4000); } catch { prompt("複製下面這段文字：", text); } }
+  else if(a==="tmLog"){ const min = +b.dataset.min; if(tm.mode==="up"){ tmResetNow(); tmSave(); } else tm.done = 0; tmSave(); openRecord(null, {min}); rerender(); }
+  else if(a==="todoDel"){ const id = b.dataset.id; db.tomb[id] = Date.now(); db.todos = db.todos.filter(x=>x.id!==id); await save(); rerender(); }
+  else if(a==="todoCarry"){ const t = today(), now = Date.now(); db.todos.filter(x=>!x.done && x.date<t).forEach(x=>{ x.date = t; x.u = now; }); await save(); rerender(); }
   else if(a==="shuffle"){ db.settings.shuffle=(db.settings.shuffle||0)+1; rerender(); idb.set("db",db); }
   else if(a==="revMore"){ rq=null; rerender(); }
   else if(a==="loadSample"){ loadSample(); await save(); toast("已載入範例資料"); rerender(); }
@@ -2025,6 +2269,7 @@ function openRecord(id, preset={}){
   fillType(cat, type);
   fR.elements.date.value = r.date || today();
   for(const k of ["min","total","wrong","score","lScore","rScore","wScore","sScore","note"]) fR.elements[k].value = r[k] ?? "";
+  if(!editing && preset.min) fR.elements.min.value = preset.min;
   fR.elements.source.value = r.source ?? (lastSame?.source || "");
   $("#sourceList").innerHTML = [...new Set(db.records.map(x=>x.source).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join("");
   draftErrs = (r.errs||[]).map(e=>({...e})); draftFiles = (r.files||[]).map(f=>({...f}));
@@ -2189,8 +2434,8 @@ function mergeColl(a, b, tomb){ const m=new Map(); for(const x of [...a,...b]){ 
 function merge(l, r){
   l = normalize(l); r = normalize(r);
   const tomb = {...l.tomb}; for(const [k,v] of Object.entries(r.tomb)) tomb[k] = Math.max(tomb[k]||0, v);
-  const log = {...l.log}; for(const [d,v] of Object.entries(r.log)){ const a=log[d]||{rev:0,nw:0}; log[d]={rev:Math.max(a.rev||0,v.rev||0), nw:Math.max(a.nw||0,v.nw||0)}; }
-  return { ...l, settings:(r.settings.u||0)>(l.settings.u||0)?r.settings:l.settings, opts:(r.opts.u||0)>(l.opts.u||0)?r.opts:l.opts, records:mergeColl(l.records,r.records,tomb), words:mergeColl(l.words,r.words,tomb), tomb, log };
+  const log = {...l.log}; for(const [d,v] of Object.entries(r.log)){ const a=log[d]||{rev:0,nw:0}; log[d]={...a, ...v}; for(const k of ["rev","nw","focus","pomo"]) log[d][k]=Math.max(a[k]||0,v[k]||0); }
+  return { ...l, settings:(r.settings.u||0)>(l.settings.u||0)?r.settings:l.settings, opts:(r.opts.u||0)>(l.opts.u||0)?r.opts:l.opts, records:mergeColl(l.records,r.records,tomb), words:mergeColl(l.words,r.words,tomb), todos:mergeColl(l.todos,r.todos,tomb), tomb, log };
 }
 let syncState = {cls:"off", text:"未設定同步"};
 function setSync(cls, text){ syncState={cls,text}; for(const d of [$("#syncDot"),$("#mSyncDot")]) d.className = "dot " + (cls==="off"?"":cls); $("#syncText").textContent = text; }
@@ -2218,8 +2463,8 @@ async function syncNow(loud){
       const f = g?.files?.[GIST_FILE];
       if(f){ const text = f.truncated ? await (await fetch(f.raw_url)).text() : f.content; try{ remote = JSON.parse(text); }catch{} }
     }
-    const before = JSON.stringify([db.records, db.words]); let changed = false;
-    if(remote){ db = merge(db, remote); changed = JSON.stringify([db.records, db.words]) !== before; /* compared now: edits made during the upload below are not remote changes */ repairErrs(); const s2 = snap(); if(s2 !== hist.cur){ hist.undo = []; hist.redo = []; hist.cur = s2; } } // changes from another device: old steps no longer apply
+    const before = JSON.stringify([db.records, db.words, db.todos]); let changed = false;
+    if(remote){ db = merge(db, remote); changed = JSON.stringify([db.records, db.words, db.todos]) !== before; /* compared now: edits made during the upload below are not remote changes */ repairErrs(); const s2 = snap(); if(s2 !== hist.cur){ hist.undo = []; hist.redo = []; hist.cur = s2; } } // changes from another device: old steps no longer apply
     const body = JSON.stringify({description:"english-log sync（英文學習紀錄）", files:{[GIST_FILE]:{content:JSON.stringify(db)}}});
     if(id) await gh("/gists/"+id, {method:"PATCH", body});
     else { const g = await gh("/gists", {method:"POST", body: JSON.stringify({...JSON.parse(body), public:false})}); localStorage.setItem(GIST_KEY, g.id); }
