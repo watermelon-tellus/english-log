@@ -912,6 +912,127 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   :root[data-theme="note"] .tm::after{display:none}
   :root[data-theme="journal"] .tm-face::before{width:48px;height:48px}
 }
+/* ---------- 模擬答案卷 ---------- */
+body.sheetmode .app{grid-template-columns:minmax(0,1fr)}
+body.sheetmode :is(.spine,.mtop,.mtabs){display:none!important}
+body.sheetmode main{margin:0 auto;max-width:1120px}
+.sheetpick{width:min(640px,calc(100vw - 32px))}
+.sheetpick label{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);cursor:pointer;transition:border-color .15s,background .15s}
+.sheetpick label:hover{border-color:var(--ink-3)}
+.sheetpick label:has(input:checked){border-color:var(--ink);background:var(--sel)}
+.sheetpick input{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:var(--ink)}
+.sheetpick small{display:block;font-size:12px;color:var(--ink-3)}
+.sp-all{margin-bottom:10px}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.sp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.print-only{display:none}
+.sheet-head{align-items:flex-end}
+.sheet-meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.sheet-meta b{color:var(--ink)}
+.sheet-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);box-shadow:0 10px 22px -18px var(--shadow)}
+.sb-time{display:inline-flex;align-items:center;gap:7px;font-size:19px}
+.sb-time .i{width:18px;height:18px;color:var(--ink-3)}
+.sb-time b{font-variant-numeric:tabular-nums}
+.sb-time small{font-size:12px;font-weight:700;color:var(--bad)}
+.sb-count{font-size:14px;color:var(--ink-2)}
+.sb-count b{color:var(--ink)}
+.sb-btns{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.sb-btns .i{width:16px;height:16px}
+.sheet-hint{margin:0 0 14px}
+.sheet-key{margin:0 0 14px;padding:12px 14px;border:1px dashed var(--ok);border-radius:10px;background:var(--sel);font-size:14px}
+.sheet-key p{margin:0}
+.sk-row{display:flex;gap:8px;margin-top:8px}
+.sk-row textarea{flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;resize:vertical}
+.sheet-res{margin:0 0 26px}
+.sr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.scard{display:grid;gap:1px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+.scard b{font-size:13px;color:var(--ink-2)}
+.scard strong{font-size:28px;line-height:1.15}
+.scard strong em{margin-left:4px;font-size:14px;font-style:normal;font-weight:500;color:var(--ink-3)}
+.scard span{font-size:13px;color:var(--ink-2)}
+.scard small{font-size:12px;line-height:1.45;color:var(--bad)}
+.sr-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.sheet{padding:18px 20px;border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+.sheet-sec+.sheet-sec{margin-top:26px}
+.sheet-sec h2{margin:0 0 14px;padding:6px 12px;border-radius:6px;background:var(--ink);color:var(--on-ink);font-size:13px;font-weight:900;letter-spacing:.12em}
+.sheet-part{margin-bottom:20px}
+.sheet-part:last-child{margin-bottom:0}
+.sheet-part h3{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink);font-size:14px}
+.sheet-part h3 b{letter-spacing:.06em}
+.sheet-part h3 small{margin-left:auto;font-weight:500;color:var(--ink-3)}
+.sq-grid{display:grid;grid-template-rows:repeat(10,auto);grid-auto-flow:column;grid-auto-columns:minmax(156px,1fr);gap:2px 16px;overflow-x:auto;padding-bottom:2px}
+.sq{display:flex;align-items:center;gap:5px;padding:2px 6px;border-radius:6px}
+.sq-n{width:30px;margin-right:4px;text-align:right;font-size:13px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bub{display:grid;place-items:center;width:25px;height:25px;padding:0;border:1.5px solid var(--ink-3);border-radius:50%;background:var(--paper);color:var(--ink-3);font:700 11px/1 var(--font);cursor:pointer;transition:background .1s,color .1s,border-color .1s}
+.bub:hover{border-color:var(--ink);color:var(--ink)}
+.bub.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sq.cur{background:var(--sel);box-shadow:inset 3px 0 0 var(--p1)}
+.bub.key{box-shadow:0 0 0 2.5px var(--paper),0 0 0 4.5px var(--ok)}
+.sq.ok .sq-n{color:var(--ok)}
+.sq:is(.bad,.blank) .sq-n{color:var(--bad)}
+.sq.ok .bub.on{background:var(--ok);border-color:var(--ok)}
+.sq.bad .bub.on{background:var(--bad);border-color:var(--bad)}
+.keymode .bub.on:not(.key){opacity:.45}
+.keymode .bub.key{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}
+@media screen and (max-width:760px){
+  .sheet{padding:12px 10px}
+  .sq-grid{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 8px}
+  .sq-n{width:26px;margin-right:2px}
+  .bub{width:27px;height:27px}
+  .sb-btns{margin-left:0}
+}
+/* 考試風: the real thing — red ellipse bubbles, filled in with pencil */
+:root[data-theme="test"] .sheet{border:1.5px solid var(--ink);border-radius:0}
+:root[data-theme="test"] .sheet-sec h2{border-radius:0;font-family:"Noto Serif TC",serif}
+:root[data-theme="test"] .sheet-part h3{font-family:"Noto Serif TC",serif;border-bottom:3px double var(--ink)}
+:root[data-theme="test"] .sq-n{font-family:"Noto Serif TC",serif}
+:root[data-theme="test"] .bub{width:30px;height:18px;border:1.3px solid #D0202E;color:#D0202E;background:#fff;font:700 10px/1 "Noto Serif TC",serif}
+:root[data-theme="test"] .bub.on{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111;color:transparent}
+:root[data-theme="test"] .sq.ok .bub.on,:root[data-theme="test"] .sq.bad .bub.on{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
+:root[data-theme="test"] .sq.bad .sq-n::after{content:"✗";margin-left:2px;font:700 15px "Caveat",cursive;color:var(--red)}
+:root[data-theme="test"] .sq.ok .sq-n::after{content:"✓";margin-left:2px;font:700 15px "Caveat",cursive;color:var(--red)}
+:root[data-theme="test"] .scard{border:1.5px solid var(--ink);border-radius:0}
+:root[data-theme="test"] .scard strong{font-family:"Caveat",cursive;color:var(--red);font-size:36px;transform:rotate(-4deg);transform-origin:left}
+:root[data-theme="test"] .sheet-bar{border-radius:0;border:1.5px solid var(--ink)}
+/* 手帳風: taped sheet, crayon bubbles */
+:root[data-theme="journal"] .sheet{position:relative;border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:4px 5px 0 var(--rule);padding:22px 22px}
+:root[data-theme="journal"] .sheet::before{content:"";position:absolute;top:-12px;left:40px;width:110px;height:24px;transform:rotate(-3deg);opacity:.85;background:var(--tape1);clip-path:polygon(3% 0,97% 6%,100% 30%,96% 52%,100% 76%,97% 100%,2% 94%,0 70%,4% 48%,0 24%)}
+:root[data-theme="journal"] .sheet-sec h2{background:#E9806B;border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+:root[data-theme="journal"] .sheet-part h3{border-bottom:2px dashed var(--ink)}
+:root[data-theme="journal"] .bub{border:2px solid var(--ink);border-radius:52% 48% 55% 45%/50% 56% 44% 50%;color:var(--ink-3)}
+:root[data-theme="journal"] .bub.on{background:repeating-linear-gradient(-55deg,#F08A6B 0 3px,#E2506B 3px 5px);border-color:var(--ink);color:#fff}
+:root[data-theme="journal"] .sheet-bar,:root[data-theme="journal"] .scard{border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+:root[data-theme="journal"] .scard strong{font-family:"Caveat",cursive;color:#D2654F;font-size:36px}
+/* 筆記風: pen-blue bubbles, headings written by hand */
+:root[data-theme="note"] .sheet{border-color:#D6DCE8;border-radius:6px;box-shadow:2px 3px 0 #E6E9F0}
+:root[data-theme="note"] .sheet-sec h2{background:var(--pen)}
+:root[data-theme="note"] .sheet-part h3{border-bottom:1.5px solid var(--pen)}
+:root[data-theme="note"] .sheet-part h3 b{font:700 18px var(--hand);color:var(--pen)}
+:root[data-theme="note"] .bub{border-color:#8FA2D9;color:var(--pen)}
+:root[data-theme="note"] .bub.on{background:var(--pen);border-color:var(--pen);color:#fff}
+:root[data-theme="note"] .scard strong{font-family:var(--hand);color:var(--pen);font-size:32px}
+/* print / save as PDF: a plain A4 answer sheet */
+@media print{
+  @page{size:A4;margin:10mm}
+  html,body,main,body.sheetmode main{background:#fff!important}
+  body.sheetmode main{padding:0!important;margin:0!important;max-width:none!important;box-shadow:none!important}
+  body.sheetmode :is(.themebtn,.sheet-bar,.sheet-key,.sheet-hint,.sr-act,#toast,.toast){display:none!important}
+  body.sheetmode .view::before,body.sheetmode .view::after,body.sheetmode .sheet::before{content:none!important;display:none!important}
+  .print-only{display:inline}
+  .sheet-head h1{font-size:20px}
+  .sheet-head p,.sheet-meta{color:#000}
+  .sheet{padding:8px 10px;border:1.5px solid #000!important;border-radius:0!important;box-shadow:none!important}
+  .sheet-sec h2{background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet-part{break-inside:avoid;margin-bottom:10px}
+  .sheet-part h3{border-bottom:1.5px solid #000!important}
+  .sq-grid{overflow:visible;grid-template-rows:repeat(10,auto)!important;grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:minmax(0,1fr);gap:0 8px}
+  .sq{padding:1px 2px}.sq.cur{background:none;box-shadow:none}
+  .sq-n{width:24px;font-size:10px;color:#000!important}.sq-n::after{content:none!important}
+  .bub{width:17px!important;height:17px!important;border:1px solid #000!important;border-radius:50%!important;background:#fff!important;color:#000!important;font:600 8px/1 sans-serif!important;opacity:1!important}
+  .bub.on{background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bub.key{box-shadow:0 0 0 1.5px #fff,0 0 0 2.8px #1E8A4C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .scard{border:1px solid #000!important;border-radius:0!important}
+}
 /* palette */
 .themebtn{position:fixed;top:16px;right:18px;z-index:30;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);cursor:pointer;box-shadow:0 6px 16px -10px var(--shadow);transition:transform .2s var(--ease),color .15s,border-color .15s}
 .themebtn:hover{color:var(--ink);border-color:var(--ink-3);transform:rotate(-12deg)}
@@ -987,6 +1108,7 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.5c3.5 0 5.5 10 9 10H20M4 17h3.5c1.4 0 2.5-1.5 3.4-3.4M13.1 10.4C14 8.5 15.1 7 16.5 7H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2"/><circle cx="9" cy="8" r="1.6"/><circle cx="14.5" cy="8" r="1.6" fill="currentColor"/><circle cx="9" cy="13" r="1.6" fill="currentColor"/><circle cx="14.5" cy="13" r="1.6"/><path d="M8 17.5h8"/></symbol>
   <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.8h4M12 2.8V6M18.2 6.6l1.4-1.4"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke-linejoin="round"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></symbol>
@@ -1240,8 +1362,17 @@ document.addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   if(k==="z" && !e.shiftKey){ e.preventDefault(); undo(); } else if(k==="y" || (k==="z" && e.shiftKey)){ e.preventDefault(); redo(); }
 });
+/* another tab of this site (the answer sheet) may have saved since this tab loaded */
+async function pullLocal(quiet){
+  let stored; try{ stored = await idb.get("db"); }catch{ return false; }
+  if(!stored || (stored.updatedAt||0) <= (db.updatedAt||0)) return false;
+  db = {...merge(db, stored), updatedAt: stored.updatedAt}; repairErrs();
+  if(!quiet && !$("dialog[open]")){ rq = null; hist.cur = snap(); rerender(); }
+  return true;
+}
 async function save(fromHistory){
   const now = snap(); if(!fromHistory && hist.cur!==null && hist.cur!==now){ hist.undo.push(hist.cur); if(hist.undo.length>30) hist.undo.shift(); hist.redo = []; } hist.cur = now;
+  await pullLocal(true);
   db.updatedAt = Date.now(); try{ await idb.set("db", db); } catch(e){ toast("儲存失敗：空間不足，請刪除較大的附件"); } scheduleSync(); }
 
 /* ================= derived helpers ================= */
@@ -1351,7 +1482,7 @@ const VIEWS = [
 const VIEW_MOD = {records:"records", stats:"stats", review:"words", words:"words", focus:"focus"};
 const viewOn = k => !VIEW_MOD[k] || on(VIEW_MOD[k]);
 let route = {name:"today", q:{}};
-function parseHash(){ const h = location.hash.slice(1) || "today"; const [name, qs] = h.split("?"); const q = Object.fromEntries(new URLSearchParams(qs||"")); return {name: VIEWS.some(v=>v[0]===name) && viewOn(name) ? name : "today", q}; }
+function parseHash(){ const h = location.hash.slice(1) || "today"; const [name, qs] = h.split("?"); const q = Object.fromEntries(new URLSearchParams(qs||"")); return {name: name==="sheet" || (VIEWS.some(v=>v[0]===name) && viewOn(name)) ? name : "today", q}; }
 const SHORT = {today:"今天",focus:"專注",records:"紀錄",stats:"統計",review:"單字卡",words:"單字"};
 function renderNav(){
   const due = on("words") ? dueCount() : 0;
@@ -1368,8 +1499,9 @@ function render(keepScroll){
   if(route.name!=="settings") optSel = null;
   renderNav(); renderThumbs();
   const m = $("#main");
-  const fn = {today:vToday, focus:vFocus, records:vRecords, stats:vStats, review:vReview, words:vWords, settings:vSettings, help:vHelp}[route.name];
-  m.innerHTML = `<div class="view${keepScroll?" still":""}">${route.name==="help"?"":sampleBanner()}${fn()}</div>`;
+  document.body.classList.toggle("sheetmode", route.name==="sheet");
+  const fn = {sheet:vSheet, today:vToday, focus:vFocus, records:vRecords, stats:vStats, review:vReview, words:vWords, settings:vSettings, help:vHelp}[route.name];
+  m.innerHTML = `<div class="view${keepScroll?" still":""}">${route.name==="help"||route.name==="sheet"?"":sampleBanner()}${fn()}</div>`;
   after[route.name]?.();
   if(!keepScroll){ const sec = route.q.sec && document.getElementById(route.q.sec); if(sec) sec.scrollIntoView({block:"start"}); else window.scrollTo(0,0); }
 }
@@ -1532,7 +1664,7 @@ function vToday(){
       : `<section><h2 class="sec">${esc(m)}預測分數<span class="aside">${on("stats")?`<a href="#stats">看完整統計</a>`:""}</span></h2>${predFor(m, true)}</section>`) : "";
   return `
   <header class="vhead"><div class="dayhero"><div class="dh-num" aria-hidden="true">${parseD(t).getDate()}</div><div class="dh-meta"><h1 class="dh-date"><span class="sr">${fmtDate(t)}</span><span aria-hidden="true">${parseD(t).getMonth()+1} 月・週${WK[parseD(t).getDay()]}</span></h1>${goalChip()}</div></div>
-    <div class="actions">${R?`<button class="btn" type="button" data-act="addRecord">${icon("plus")}新增練習紀錄</button>`:""}${W?`<button class="btn ${R?"ghost":""}" type="button" data-act="addWord">${icon("plus")}新增單字</button>`:""}</div></header>
+    <div class="actions">${R?`<button class="btn" type="button" data-act="addRecord">${icon("plus")}新增練習紀錄</button>`:""}${W?`<button class="btn ${R?"ghost":""}" type="button" data-act="addWord">${icon("plus")}新增單字</button>`:""}${R?`<button class="btn ghost" type="button" popovertarget="sheetPick">${icon("sheet")}模擬答案卷</button>`:""}</div></header>${R?sheetPicker():""}
   <div class="figs" style="--n:${figs.length}">${figs.join("")}</div>
   ${wordsSec||predSec ? `<div class="cols ${wordsSec&&predSec?"":"one"}">${wordsSec}${predSec}</div>` : ""}
   ${R && homeOn("today") ? `<section><h2 class="sec">今天的紀錄<span class="aside muted">${recs.length} 筆</span></h2>
@@ -1759,6 +1891,7 @@ function tmFinish(){
   tmSave(); chime(); renderNav(); if(route.name==="focus" && !$("dialog[open]")) rerender();
 }
 function tmTick(){
+  if(route.name==="sheet"){ const c = $("[data-sheetclock]"); if(c && sh) c.textContent = clockText((sh.end||Date.now()) - sh.start, true); return; }
   if(tm.run && tm.mode!=="up" && tmElapsed() >= tmDur()) return tmFinish();
   const txt = tmClock();
   $$("[data-tmclock]").forEach(e=>{ e.textContent = txt; if(e.classList.contains("tm-time")) e.dataset.long = txt.length > 5; });
@@ -1788,7 +1921,7 @@ function vFocus(){
   const set = tm.mode==="pomo" ? `<label>專注 ${num("pf",180)} 分</label><label>休息 ${num("pb",60)} 分</label>`
     : tm.mode==="down" ? `${[5,10,15,25,45,60].map(m=>`<button class="chip" type="button" data-act="tmPreset" data-min="${m}" aria-pressed="${tm.dm===m}" ${lock}>${m} 分</button>`).join("")}<label>自訂 ${num("dm",600)} 分</label>`
     : `<span class="muted">按開始計時，暫停後可以記成練習紀錄。</span>`;
-  return `<header class="vhead"><div><h1>番茄鐘與待辦</h1><p>今天專注 ${L.focus||0} 分鐘${L.pomo?`・完成 ${L.pomo} 個番茄`:""}・清單 ${nd} / ${todos.length}</p></div></header>
+  return `<header class="vhead"><div><h1>番茄鐘與待辦</h1><p>今天專注 ${L.focus||0} 分鐘${L.pomo?`・完成 ${L.pomo} 個番茄`:""}・清單 ${nd} / ${todos.length}</p></div><div class="actions"><button class="btn" type="button" popovertarget="sheetPick" title="開一張多益答案卷到新分頁，一邊看題目一邊畫卡">${icon("sheet")}模擬答案卷</button></div></header>${sheetPicker()}
   <div class="focusgrid">
   <section class="tm panel" data-mode="${tm.mode}" data-phase="${tm.phase}" data-run="${tm.run}" aria-label="計時器">
     <div class="seg tm-modes" role="group" aria-label="計時方式">${[["pomo","番茄鐘"],["down","倒數"],["up","碼表"]].map(([k,l])=>`<button type="button" data-act="tmMode" data-mode="${k}" aria-pressed="${tm.mode===k}">${l}</button>`).join("")}</div>
@@ -1819,6 +1952,89 @@ after.focus = () => {
   $("#todoForm")?.addEventListener("submit", async ev => { ev.preventDefault(); const inp = ev.target.elements.t, v = inp.value.replace(/\s+/g," ").trim(); if(!v) return inp.focus();
     db.todos.push({id:uid(), c:Date.now(), u:Date.now(), date:today(), text:v, done:false}); await save(); rerender(); $("#todoForm input")?.focus(); });
 };
+
+/* ---- mock TOEIC answer sheet (opens in its own tab) ----
+   shortcut: each sheet lives in this device's localStorage only (newest 20 kept); sync them if people want sheets on both devices */
+const SHEET_PARTS = {1:[1,6,4],2:[7,31,3],3:[32,70,4],4:[71,100,4],5:[101,130,4],6:[131,146,4],7:[147,200,4]}; // first, last, choices — the real test's numbering
+const SHEET_KEY = "elog.sheet.", LETTERS = "ABCD";
+const partName = p => (flatTypes("多益").find(t=>partOf(t)===p) || `Part ${p}`).replace(/^Part \d\s*/,"");
+const partQs = p => { const [a,b] = SHEET_PARTS[p]; return Array.from({length:b-a+1}, (_,i)=>a+i); };
+console.assert(Object.keys(SHEET_PARTS).reduce((n,p)=>n+partQs(+p).length,0)===200 && partQs(2).length===25 && partQs(7).length===54, "sheet numbering");
+function sheetPicker(){
+  return `<div class="infopop sheetpick" id="sheetPick" popover><h3>模擬答案卷</h3><p>選要畫卡的 Part，會在新分頁開一張多益答案卷，題號和題數跟正式考試一樣。</p>
+    <label class="sp-all"><input type="checkbox" data-sp-all><span><b>完整模擬答案卷</b><small>Part 1–7・200 題（聽力 100、閱讀 100）</small></span></label>
+    <div class="sp-grid">${[1,2,3,4,5,6,7].map(p=>{ const [a,b] = SHEET_PARTS[p]; return `<label><input type="checkbox" data-sp="${p}"><span><b>Part ${p}</b> ${esc(partName(p))}<small>${a}–${b}・${b-a+1} 題</small></span></label>`; }).join("")}</div>
+    <div class="sp-foot"><span class="small muted" id="spSum">還沒選</span><button class="btn" type="button" data-act="sheetOpen" disabled>${icon("sheet")}開始畫卡</button></div>
+    <button class="btn ghost sm x" type="button" popovertarget="sheetPick" popovertargetaction="hide" aria-label="關閉">${icon("x")}</button></div>`;
+}
+let sh = null;
+const sheetStore = () => { try{ localStorage.setItem(SHEET_KEY+sh.id, JSON.stringify(sh)); }catch{} };
+function sheetLoad(){
+  const id = String(route.q.id||"x").replace(/[^\w-]/g,"").slice(0,40);
+  if(sh && sh.id===id) return sh;
+  try{ sh = JSON.parse(localStorage.getItem(SHEET_KEY+id)); }catch{ sh = null; }
+  if(!sh){
+    const parts = [...new Set((route.q.p||"").split(",").map(Number))].filter(p=>SHEET_PARTS[p]).sort();
+    sh = {id, parts: parts.length ? parts : [1,2,3,4,5,6,7], start:Date.now(), end:0, ans:{}, key:{}, mode:"ans", cur:0, saved:false};
+    sheetStore();
+    const old = Object.keys(localStorage).filter(k=>k.startsWith(SHEET_KEY)).map(k=>{ try{ return [k, JSON.parse(localStorage.getItem(k)).start||0]; }catch{ return [k,0]; } }).sort((a,b)=>b[1]-a[1]);
+    old.slice(20).forEach(([k])=>localStorage.removeItem(k));
+  }
+  return sh;
+}
+const sheetQs = () => sh.parts.flatMap(p=>partQs(p).map(n=>({n, p, ch:SHEET_PARTS[p][2]})));
+function sheetResult(){
+  return sh.parts.map(p=>{ const keyed = partQs(p).filter(n=>sh.key[n]); const wrong = keyed.filter(n=>sh.ans[n]!==sh.key[n]); return {p, total:keyed.length, wrong:wrong.length, wrongNs:wrong, all:partQs(p).length}; });
+}
+function vSheet(){
+  sheetLoad(); document.title = "多益模擬答案卷・" + BASE_TITLE;
+  const qs = sheetQs(), N = qs.length, answered = qs.filter(q=>sh.ans[q.n]).length, keyed = qs.filter(q=>sh.key[q.n]).length;
+  const full = sh.parts.length===7, keyMode = sh.mode==="key", cur = qs[Math.min(sh.cur, N-1)]?.n;
+  const d = new Date(sh.start), res = sheetResult(), graded = res.filter(r=>r.total);
+  const okAll = graded.reduce((a,r)=>a+r.total-r.wrong,0), totAll = graded.reduce((a,r)=>a+r.total,0);
+  const row = q => { const k = sh.key[q.n], a = sh.ans[q.n], st = k ? (a===k ? "ok" : a ? "bad" : "blank") : "";
+    return `<div class="sq ${st} ${q.n===cur?"cur":""}" data-qrow="${q.n}"><span class="sq-n">${q.n}</span>${LETTERS.slice(0,q.ch).split("").map(c=>`<button type="button" class="bub ${a===c?"on":""} ${k===c?"key":""}" data-bub="${q.n}" data-c="${c}" aria-pressed="${keyMode?k===c:a===c}" aria-label="第 ${q.n} 題 ${c}">${c}</button>`).join("")}</div>`; };
+  const part = p => `<section class="sheet-part"><h3><b>PART ${p}</b>${esc(partName(p))}<small>${SHEET_PARTS[p][0]}–${SHEET_PARTS[p][1]}</small></h3><div class="sq-grid">${qs.filter(q=>q.p===p).map(row).join("")}</div></section>`;
+  const sec = (label, ps) => ps.length ? `<div class="sheet-sec"><h2>${label}</h2>${ps.map(part).join("")}</div>` : "";
+  return `<header class="vhead sheet-head"><div><h1>多益模擬答案卷</h1><p>${full?"完整模擬・200 題":sh.parts.map(p=>`Part ${p}`).join("、")+`・${N} 題`}</p></div>
+    <div class="sheet-meta"><span>日期 <b>${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</b></span><span class="print-only">姓名＿＿＿＿＿＿</span><span>得分 <b>${totAll?`${okAll} / ${totAll}`:"＿＿＿＿"}</b></span></div></header>
+  <div class="sheet-bar">
+    <span class="sb-time" title="作答時間">${icon("timer")}<b data-sheetclock>${clockText((sh.end||Date.now())-sh.start, true)}</b>${sh.end?`<small>已交卷</small>`:""}</span>
+    <span class="sb-count">已作答 <b>${answered}</b> / ${N}${keyed?`・答案 ${keyed} / ${N}`:""}</span>
+    <span class="sb-btns">
+      ${sh.end?`<button class="btn ghost sm" type="button" data-act="sheetResume">繼續作答</button>`:`<button class="btn sm" type="button" data-act="sheetSubmit">交卷</button>`}
+      <button class="tog" type="button" data-act="sheetKeyMode" aria-pressed="${keyMode}">${icon("check")}${keyMode?"輸入答案中":"對答案"}</button>
+      <button class="btn ghost sm" type="button" data-act="sheetPrint">${icon("down")}存成 PDF</button>
+      <button class="btn ghost sm" type="button" data-act="sheetClear">清除</button>
+    </span>
+  </div>
+  ${keyMode?`<div class="sheet-key"><p>現在點的是<b>正確答案</b>（綠色）。也可以把答案依題號順序貼在下面，例如 <code>BADCC…</code>，空白和題號會自動略過。</p><div class="sk-row"><textarea class="input" id="sheetPaste" rows="2" placeholder="貼上 ${N} 題的答案"></textarea><button class="btn sm" type="button" data-act="sheetPaste">套用</button></div></div>`
+    :`<p class="sheet-hint small muted">點圈圈畫卡，再點一次取消。鍵盤：<kbd>A</kbd>–<kbd>D</kbd> 或 <kbd>1</kbd>–<kbd>4</kbd> 畫目前這題並跳下一題，<kbd>←</kbd><kbd>→</kbd> 換題。</p>`}
+  ${graded.length?`<section class="sheet-res"><h2 class="sec">成績<span class="aside muted">已對 ${totAll} 題</span></h2><div class="sr-grid">${graded.map(r=>`<div class="scard"><b>Part ${r.p}</b><strong>${r.total-r.wrong}<em>/ ${r.total}</em></strong><span>${pct((r.total-r.wrong)/r.total)}</span>${r.wrongNs.length?`<small>錯 ${r.wrongNs.join("、")}</small>`:`<small>全對</small>`}</div>`).join("")}</div>
+    <div class="sr-act">${sh.saved?`<span class="small muted">已記成練習紀錄。</span>`:`<button class="btn" type="button" data-act="sheetRecord">${icon("plus")}記成練習紀錄（${graded.length} 筆）</button><span class="small muted">每個 Part 一筆，時間依題數分配，錯題號會寫進筆記。</span>`}</div></section>`:""}
+  <div class="sheet ${keyMode?"keymode":""}">${sec("LISTENING SECTION　聽力", sh.parts.filter(p=>p<=4))}${sec("READING SECTION　閱讀", sh.parts.filter(p=>p>=5))}</div>`;
+}
+function sheetSet(n, c){
+  const box = sh.mode==="key" ? sh.key : sh.ans;
+  if(c===undefined || box[n]===c) delete box[n]; else box[n] = c;
+  sh.saved = false; sheetStore();
+}
+function sheetMoveTo(i){ const qs = sheetQs(); sh.cur = Math.max(0, Math.min(qs.length-1, i)); sheetStore(); rerender(); document.querySelector(`[data-qrow="${qs[sh.cur].n}"]`)?.scrollIntoView({block:"nearest"}); }
+document.addEventListener("keydown", e => {
+  if(route.name!=="sheet" || !sh || e.ctrlKey || e.metaKey || e.altKey || $("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  const qs = sheetQs(), q = qs[sh.cur], k = e.key.toUpperCase(), c = /^[A-D]$/.test(k) ? k : /^[1-4]$/.test(k) ? LETTERS[+k-1] : null;
+  if(c && q){ e.preventDefault(); if(LETTERS.indexOf(c) >= q.ch) return toast(`Part ${q.p} 只有 A–${LETTERS[q.ch-1]}`); const box = sh.mode==="key" ? sh.key : sh.ans; box[q.n] = c; sh.saved = false; sheetMoveTo(sh.cur+1); }
+  else if(e.key==="ArrowRight" || e.key==="ArrowDown"){ e.preventDefault(); sheetMoveTo(sh.cur+1); }
+  else if(e.key==="ArrowLeft" || e.key==="ArrowUp"){ e.preventDefault(); sheetMoveTo(sh.cur-1); }
+  else if(e.key==="Backspace" || e.key==="Delete"){ e.preventDefault(); if(q){ sheetSet(q.n); rerender(); } }
+});
+async function sheetRecord(){
+  await pullLocal(true);
+  const res = sheetResult().filter(r=>r.total), all = res.reduce((a,r)=>a+r.total,0), mins = Math.max(1, Math.round(((sh.end||Date.now()) - sh.start)/60000)), now = Date.now();
+  res.forEach((r,i)=>db.records.push({id:uid(), c:now+i, u:now, date:today(), cat:"多益", type:flatTypes("多益").find(t=>partOf(t)===r.p) || `Part ${r.p}`, source:"模擬答案卷",
+    min:Math.max(1, Math.round(mins*r.total/all)), total:r.total, wrong:r.wrong, score:null, errs:[], note:r.wrongNs.length?`錯題：${r.wrongNs.join("、")}`:"全對", files:[]}));
+  sh.saved = true; sheetStore(); await save(); toast(`已新增 ${res.length} 筆練習紀錄，可以到練習紀錄補上錯因`, 4500); rerender();
+}
 
 /* ---- words ---- */
 let wq = {s:"", pos:"", sort:"new", group:"", read:false}, wordList = [];
@@ -2073,6 +2289,15 @@ function vHelp(){
 /* ================= global actions ================= */
 document.addEventListener("click", e => { const pop=$("#themePop"); if(pop && !pop.hidden && !e.target.closest("#themePop,[data-act=themeMenu]")) pop.hidden=true; }, true);
 document.addEventListener("keydown", e => { if(e.key==="Escape") $("#themePop").hidden=true; });
+document.addEventListener("click", e => { const b = e.target.closest("[data-bub]"); if(!b || route.name!=="sheet") return;
+  const qs = sheetQs(), i = qs.findIndex(q=>q.n===+b.dataset.bub); sheetSet(+b.dataset.bub, b.dataset.c); sh.cur = i; sheetStore(); rerender(); });
+document.addEventListener("change", e => {
+  const pick = e.target.closest("#sheetPick"); if(!pick) return;
+  if(e.target.matches("[data-sp-all]")) $$("[data-sp]", pick).forEach(x=>{ x.checked = e.target.checked; });
+  const on = $$("[data-sp]:checked", pick).map(x=>+x.dataset.sp); $("[data-sp-all]", pick).checked = on.length===7;
+  const n = on.reduce((a,p)=>a+partQs(p).length,0); $("#spSum").textContent = on.length ? `${on.length===7?"完整模擬":on.map(p=>"Part "+p).join("、")}・共 ${n} 題` : "還沒選";
+  $("[data-act=sheetOpen]", pick).disabled = !on.length;
+});
 document.addEventListener("click", async e => {
   const sayB = e.target.closest("[data-say]"); if(sayB){ e.preventDefault(); e.stopPropagation(); say(sayB.dataset.say); return; }
   const b = e.target.closest("[data-act]"); if(!b) return;
@@ -2086,6 +2311,18 @@ document.addEventListener("click", async e => {
   else if(a==="tmMode"){ if(b.dataset.mode===tm.mode) return; if(tm.run && !confirm("計時中，切換會重設目前的計時。確定要切換嗎？")) return; tmResetNow(); tm.mode = b.dataset.mode; tm.phase = "focus"; tmSave(); rerender(); }
   else if(a==="tmSkip"){ tm.run=false; tm.acc=0; tm.done=0; if(tm.phase==="focus") tm.phase="break"; else { tm.phase="focus"; tm.round++; } tmSave(); rerender(); }
   else if(a==="tmPreset"){ tm.dm = +b.dataset.min; tm.acc=0; tm.done=0; tmSave(); rerender(); }
+  else if(a==="sheetOpen"){ const parts = $$("[data-sp]:checked").map(x=>x.dataset.sp); if(!parts.length) return;
+    const url = location.pathname + location.search + `#sheet?p=${parts.join(",")}&id=${uid()}`; $("#sheetPick")?.hidePopover?.();
+    if(!window.open(url, "_blank")) location.href = url; }
+  else if(a==="sheetSubmit"){ sh.end = Date.now(); sheetStore(); rerender(); toast("已交卷，按「對答案」輸入正確答案"); }
+  else if(a==="sheetResume"){ sh.start += Date.now() - sh.end; sh.end = 0; sheetStore(); rerender(); }
+  else if(a==="sheetKeyMode"){ sh.mode = sh.mode==="key" ? "ans" : "key"; if(sh.mode==="key" && !sh.end) sh.end = Date.now(); sheetStore(); rerender(); }
+  else if(a==="sheetPrint"){ window.print(); }
+  else if(a==="sheetClear"){ const k = sh.mode==="key"; if(!confirm(k ? "清除所有輸入的正確答案？" : "清除所有畫卡和正確答案，重新計時？")) return; if(k) sh.key = {}; else { sh.ans = {}; sh.key = {}; sh.start = Date.now(); sh.end = 0; sh.cur = 0; } sh.saved = false; sheetStore(); rerender(); }
+  else if(a==="sheetPaste"){ const qs = sheetQs(); const letters = ($("#sheetPaste").value.toUpperCase().replace(/\d+[.)、:]?/g," ").match(/[A-D]/g) || []);
+    if(!letters.length) return toast("沒有找到 A–D 的答案"); letters.slice(0, qs.length).forEach((c,i)=>{ if(LETTERS.indexOf(c) < qs[i].ch) sh.key[qs[i].n] = c; }); sh.saved = false; sheetStore(); rerender();
+    toast(`已套用 ${Math.min(letters.length, qs.length)} 題答案${letters.length!==qs.length?`（這張有 ${qs.length} 題）`:""}`, 4000); }
+  else if(a==="sheetRecord"){ sheetRecord(); }
   else if(a==="tmCopy"){ const text = studyNote(+b.dataset.min);
     try{ await navigator.clipboard.writeText(text); toast("已複製：" + text, 4000); } catch { prompt("複製下面這段文字：", text); } }
   else if(a==="tmLog"){ const min = +b.dataset.min; if(tm.mode==="up"){ tmResetNow(); tmSave(); } else tm.done = 0; tmSave(); openRecord(null, {min}); rerender(); }
@@ -2478,7 +2715,7 @@ async function syncNow(loud){
 }
 let syncTimer;
 function scheduleSync(){ if(!localStorage.getItem(TOKEN_KEY) || localStorage.getItem(AUTO_KEY)==="0") return; setSync("busy","等待同步…"); clearTimeout(syncTimer); syncTimer = setTimeout(()=>syncNow(false), 3500); }
-document.addEventListener("visibilitychange", () => { if(document.visibilityState==="visible" && localStorage.getItem(TOKEN_KEY) && localStorage.getItem(AUTO_KEY)!=="0") syncNow(false); });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState==="visible") pullLocal(); if(document.visibilityState==="visible" && localStorage.getItem(TOKEN_KEY) && localStorage.getItem(AUTO_KEY)!=="0") syncNow(false); });
 
 /* ================= sample data (labelled, removable) ================= */
 function loadSample(){
