@@ -767,6 +767,31 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   :root[data-theme="test"] .sync-pill:hover{background:var(--tint)}
 }
 @media (min-width:761px) and (max-height:740px){:root[data-theme="test"] .nav a{padding:6px 4px}:root[data-theme="test"] .spine-foot::before{content:none}}
+/* horizontal bars share one set of axes: squared paper every 5%, pencil bars, red pen for the target and the worst error */
+:root[data-theme="test"] .bars{gap:0}
+:root[data-theme="test"] .bars>.small{margin-bottom:6px}
+:root[data-theme="test"] .bar{min-height:36px}
+:root[data-theme="test"] .bar .track{align-self:stretch;height:auto;border-left:1.7px solid #222;border-radius:0;background:linear-gradient(90deg,#DCE4EA 1px,transparent 1px) 0 0/5% 100%,linear-gradient(#DCE4EA 1px,transparent 1px) 0 0/100% 18px}
+:root[data-theme="test"] .bar .track i{top:8px;bottom:8px;border:1.6px solid #333;border-left:0;border-radius:0;background:repeating-linear-gradient(-48deg,#6B6B6B 0 1px,transparent 1px 6px),#fff;filter:url(#pencil)}
+:root[data-theme="test"] .bar .track i[style*="width:0%"]{display:none}
+:root[data-theme="test"] .bars.wide .bar:first-child .track i{border-color:var(--red);background:repeating-linear-gradient(-48deg,var(--red) 0 1.2px,transparent 1.2px 5px),#fff}
+:root[data-theme="test"] .bar .track .tgt{top:0;bottom:0;border-left:1.8px dashed var(--red);opacity:1}
+:root[data-theme="test"] .bar:is(:last-child,:has(+:not(.bar))) .track::after{content:"";position:absolute;left:-2px;right:-12px;bottom:-6px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M1 1.500l8 5-8 5' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") right/10px 13px no-repeat,linear-gradient(#222,#222) center/100% 1.6px no-repeat}
+:root[data-theme="test"] .scale{margin-top:9px;color:var(--ink);font-family:"Noto Serif TC",Georgia,serif}
+:root[data-theme="test"] .scale div span{display:flex;justify-content:center;width:0;white-space:nowrap}
+:root[data-theme="test"] .bar .v{font-family:"Caveat",cursive;font-size:22px;line-height:1}
+/* a score range is an interval on a number line */
+:root[data-theme="test"] .pred .cap{height:20px;border-radius:0;background:linear-gradient(#222,#222) 0 0/1.6px 100% no-repeat,linear-gradient(#222,#222) 100% 0/1.6px 100% no-repeat,linear-gradient(#222,#222) center/100% 1.6px no-repeat}
+:root[data-theme="test"] .pred .cap i,:root[data-theme="test"] .fig .meter i{border:1.6px solid #333;border-radius:0;background:repeating-linear-gradient(-48deg,#6B6B6B 0 1px,transparent 1px 5px),#fff;filter:url(#pencil)}
+:root[data-theme="test"] .pred .cap i{top:3px;bottom:3px}
+:root[data-theme="test"] .pred .cap b{top:-3px;bottom:-3px;background:var(--red);opacity:1}
+:root[data-theme="test"] .fig .meter{height:12px;border-radius:0;overflow:visible;background:linear-gradient(#222,#222) 0 100%/100% 1.4px no-repeat}
+:root[data-theme="test"] .fig .meter i[style*="width:0%"]{display:none}
+@media (max-width:760px){
+  :root[data-theme="test"] .bars.wide .bar{padding-top:8px}
+  :root[data-theme="test"] .bars.wide .bar .track{height:26px}
+  :root[data-theme="test"] .bars.wide .bar .track i{top:4px;bottom:4px}
+}
 /* the 14-day chart is a graph drawn in pencil on squared paper */
 :root[data-theme="test"] .week{position:relative;height:176px;gap:10px;padding:30px 22px 0 34px;border:0;background:linear-gradient(#DCE4EA 1px,transparent 1px) 0 100%/14px 14px,linear-gradient(90deg,#DCE4EA 1px,transparent 1px) 0 100%/14px 14px}
 :root[data-theme="test"] .week::before{content:"";position:absolute;left:16px;top:2px;bottom:-1px;width:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10'%3E%3Cpath d='M1.500 9L6.500 1l5 8' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") top/13px 10px no-repeat,linear-gradient(#222,#222) center/1.6px 100% no-repeat}
