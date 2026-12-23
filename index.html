@@ -279,6 +279,7 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .scale{display:grid;grid-template-columns:minmax(90px,calc(150px*var(--fs,1))) 1fr 58px max(64px,calc(70px*var(--fs,1) - 6px));gap:12px;font-size:calc(11px*var(--fs,1));color:var(--ink-3);margin-top:4px}
 .scale div{display:flex;justify-content:space-between}
 .chart{width:100%;height:auto;display:block;overflow:visible}
+.wkstrip{display:none}
 .chart .axes,.chart .rng,.chart .last,.lg-rng{display:none}
 .chart text{font-family:var(--font);font-size:calc(11px*var(--fs,1));fill:var(--ink-3)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:calc(13px*var(--fs,1));color:var(--ink-2);margin-top:8px}
@@ -636,6 +637,95 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="journal"] :is(.toggle input,#autoIn){appearance:none;flex:none;display:grid;place-items:center;width:20px;height:20px;margin:1px 0 0;border:1.5px solid var(--ink-2);border-radius:4px;background:var(--paper);cursor:pointer}
 :root[data-theme="journal"] :is(.toggle input,#autoIn)::before{content:"";width:22px;height:22px;margin:-6px 0 0 5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4524B' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13.5c2 1.500 3.500 3.500 5 6C12 13 15.500 8 21 4'/%3E%3C/svg%3E") center/contain no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .28s var(--ease)}
 :root[data-theme="journal"] :is(.toggle input,#autoIn):checked::before{clip-path:inset(0)}
+/* 手帳風 home: a planner page. Week row, five-minute boxes to colour in, a stamp, a two-column word list, a ticket, a timeline */
+:root[data-theme="journal"] body[data-route="today"] .wkstrip{display:grid;grid-template-columns:repeat(7,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 26px}
+:root[data-theme="journal"] body[data-route="today"] .wkstrip div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 8px;padding:8px 10px 8px 12px;min-height:74px;align-content:start}
+:root[data-theme="journal"] body[data-route="today"] .wkstrip div+div{border-left:1px dotted var(--dash)}
+:root[data-theme="journal"] body[data-route="today"] .wkstrip span{font-size:calc(13px*var(--fs,1));color:var(--ink-3)}
+:root[data-theme="journal"] body[data-route="today"] .wkstrip b{font:700 28px/1 "Caveat",cursive;color:var(--ink)}
+:root[data-theme="journal"] body[data-route="today"] .wkstrip small{grid-column:1/3;margin-top:6px;font-size:calc(13px*var(--fs,1));color:#A8433D}
+:root[data-theme="journal"] body[data-route="today"] .wkstrip small:not(:empty)::before{content:"✓ ";font-weight:700}
+:root[data-theme="journal"] body[data-route="today"] .wkstrip .now{background:#FFE9AE}
+:root[data-theme="journal"] body[data-route="today"] .wkstrip .now b{color:#C4524B;font-size:34px}
+:root[data-theme="journal"] body[data-route="today"] .wkstrip .next b{color:#A08B82}
+:root[data-theme="journal"] body[data-route="today"] .vhead{margin-bottom:20px}:root[data-theme="journal"] body[data-route="today"] .dayhero{gap:30px}
+:root[data-theme="journal"] body[data-route="today"] .dh-num{transform:none;font-size:112px;line-height:.8;border-right:0;padding-right:0}
+:root[data-theme="journal"] body[data-route="today"] .figs{display:flex;align-items:stretch;gap:0;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none}
+:root[data-theme="journal"] body[data-route="today"] .figs::before{content:none}
+:root[data-theme="journal"] body[data-route="today"] .fig{flex:1;padding:6px 20px 8px;border:0}
+:root[data-theme="journal"] body[data-route="today"] .fig+.fig{border-left:1px dotted var(--dash)}
+:root[data-theme="journal"] body[data-route="today"] .fig:first-child{flex:1.9;padding-left:2px}
+:root[data-theme="journal"] body[data-route="today"] .fig strong{font-size:52px}
+:root[data-theme="journal"] body[data-route="today"] .fig .meter{height:22px;margin-top:10px;background:#F0DDD2;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/12 - 4px),#0000 calc(100%/12 - 4px) calc(100%/12));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/12 - 4px),#0000 calc(100%/12 - 4px) calc(100%/12))}
+:root[data-theme="journal"] body[data-route="today"] .fig .meter i{background:#C4524B;border-radius:0}
+:root[data-theme="journal"] body[data-route="today"] .fig:last-child:not(:first-child){flex:0 0 176px;margin-left:10px;padding:18px 18px 16px;border:0;text-align:center;color:#fff;background:linear-gradient(#0000,#0000) padding-box,#47756B;transform:rotate(2.5deg);-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle,#0000 4px,#000 4.5px) -7px -7px/14px 14px round;mask:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle,#0000 4px,#000 4.5px) -7px -7px/14px 14px round}
+:root[data-theme="journal"] body[data-route="today"] .fig:last-child:not(:first-child)::after{content:"";position:absolute;inset:11px;border:1px solid #ffffff8c;pointer-events:none}
+:root[data-theme="journal"] body[data-route="today"] .fig:last-child:not(:first-child) :is(small,strong,em,.muted,a){color:#fff}
+:root[data-theme="journal"] body[data-route="today"] .fig:last-child:not(:first-child) strong{font-size:58px;line-height:.95}
+:root[data-theme="journal"] body[data-route="today"] h2.sec{border-bottom:1px solid var(--ink);align-items:center}
+:root[data-theme="journal"] body[data-route="today"] h2.sec::before{content:"";flex:none;width:34px;height:16px;transform:rotate(-4deg);background:var(--wt,var(--tape1));clip-path:polygon(0 0,100% 0,95% 25%,100% 50%,95% 75%,100% 100%,0 100%,5% 75%,0 50%,5% 25%)}
+:root[data-theme="journal"] body[data-route="today"] .cols>section+section{--wt:var(--tape2)}
+:root[data-theme="journal"] body[data-route="today"] .cols+section{--wt:var(--tape3)}
+:root[data-theme="journal"] body[data-route="today"] .wordrow,:root[data-theme="journal"] body[data-route="today"] .wordrow:nth-child(n):hover{position:relative;transform:none;margin:0;border-radius:0;box-shadow:none;background:linear-gradient(90deg,#E9A79A,#E9A79A) 40% 0/1.5px 100% no-repeat}
+:root[data-theme="journal"] body[data-route="today"] .wordrow{grid-template-columns:calc(40% - 16px) minmax(0,1fr) auto;gap:4px 28px;align-items:start;padding:16px 0;border-bottom:1px dotted var(--dash)!important}
+:root[data-theme="journal"] body[data-route="today"] .wordrow b{grid-area:1/1;justify-self:start;padding:0 6px 0 4px;font:700 31px/1.05 "Caveat",cursive;background:linear-gradient(transparent 56%,var(--mk) 56% 92%,transparent 92%)}
+:root[data-theme="journal"] body[data-route="today"] .wordrow:nth-child(3n+2){--mk:#FFD0CB}
+:root[data-theme="journal"] body[data-route="today"] .wordrow:nth-child(3n){--mk:#FFE391}
+:root[data-theme="journal"] body[data-route="today"] .wordrow:nth-child(3n+1){--mk:#C5E2CD}
+:root[data-theme="journal"] body[data-route="today"] .wordrow>span:nth-of-type(1){grid-area:2/1;padding-left:4px}
+:root[data-theme="journal"] body[data-route="today"] .wordrow .mean{grid-area:1/2;align-self:center;font-size:calc(17px*var(--fs,1))}
+:root[data-theme="journal"] body[data-route="today"] .wordrow .use{grid-area:2/2/3/4}
+:root[data-theme="journal"] body[data-route="today"] .wordrow .say{grid-area:1/3}
+:root[data-theme="journal"] body[data-route="today"] .pred{overflow:hidden;border-radius:10px;box-shadow:0 12px 20px -16px var(--shadow)}
+:root[data-theme="journal"] body[data-route="today"] .pred::before{content:none}
+:root[data-theme="journal"] body[data-route="today"] .pred .sum{position:relative;padding:20px 26px 22px;border-top:2px dashed var(--page);background:#B94A43;color:#fff}
+:root[data-theme="journal"] body[data-route="today"] .pred .sum:has(.legend){background:var(--tint);color:var(--ink);border-top-color:var(--dash)}
+:root[data-theme="journal"] body[data-route="today"] .pred .sum::before,:root[data-theme="journal"] body[data-route="today"] .pred .sum::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--page);box-shadow:inset 0 0 0 1px var(--rule)}
+:root[data-theme="journal"] body[data-route="today"] .pred .sum::before{left:-13px}
+:root[data-theme="journal"] body[data-route="today"] .pred .sum::after{right:-13px}
+:root[data-theme="journal"] body[data-route="today"] .pred .sum :is(small,strong){color:#fff}
+:root[data-theme="journal"] body[data-route="today"] .pred .sum strong{font-size:66px}
+:root[data-theme="journal"] body[data-route="today"] .pred .gap{background:none;border:1px solid #ffffffb3;color:#fff;border-radius:3px}
+:root[data-theme="journal"] body[data-route="today"] .rec{position:relative;margin-left:13px;padding-left:24px;border-left:2px solid var(--tape3);border-bottom:0}
+:root[data-theme="journal"] body[data-route="today"] .rec>summary{position:static;border-bottom:1px dotted var(--dash)}
+:root[data-theme="journal"] body[data-route="today"] .rec>summary::before{content:"✓";position:absolute;left:-13px;top:22px;width:24px;height:24px;border-radius:50%;background:#47756B;color:#fff;font:700 14px/24px var(--font);text-align:center}
+:root[data-theme="journal"] body[data-route="today"] .rec .acc{color:#C4524B;font-size:34px}
+/* 14 days as strips of washi tape torn off at the top */
+:root[data-theme="journal"] .week{height:180px;padding-top:30px;gap:10px;border-bottom:1.5px solid var(--ink)}
+:root[data-theme="journal"] .weeklab{gap:10px;font:700 18px "Caveat",cursive;color:var(--ink-2)}
+:root[data-theme="journal"] .week div:not(.zero){background:none}
+:root[data-theme="journal"] .week div:not(.zero)::before{content:"";position:absolute;inset:0;background:var(--w);clip-path:polygon(0 5px,12% 0,25% 5px,38% 1px,50% 6px,63% 1px,76% 5px,88% 0,100% 5px,100% 100%,0 100%)}
+:root[data-theme="journal"] .week div:nth-child(3n+1){--w:repeating-linear-gradient(-45deg,#EFB3A6 0 6px,#F6CFC6 6px 12px)}
+:root[data-theme="journal"] .week div:nth-child(3n+2){--w:repeating-linear-gradient(#F3D27A 0 7px,#F9E5AF 7px 14px)}
+:root[data-theme="journal"] .week div:nth-child(3n){--w:repeating-linear-gradient(90deg,#A9C6B1 0 5px,#CADCCF 5px 10px)}
+:root[data-theme="journal"] .week div.today{--w:#C4524B}
+:root[data-theme="journal"] .week div:not(.zero)::after{content:attr(data-m);position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);font:700 20px/1 "Caveat",cursive;color:var(--ink)}
+:root[data-theme="journal"] .week div.today::after{color:#C4524B}
+@media (max-width:760px){
+  :root[data-theme="journal"] body[data-route="today"] .wkstrip{margin-bottom:20px}
+  :root[data-theme="journal"] body[data-route="today"] .wkstrip div{display:block;text-align:center;padding:6px 0;min-height:70px}
+  :root[data-theme="journal"] body[data-route="today"] .wkstrip b{display:block;font-size:26px}
+  :root[data-theme="journal"] body[data-route="today"] .wkstrip .now b{font-size:28px}
+  :root[data-theme="journal"] body[data-route="today"] .wkstrip small{display:block;margin-top:3px;font-size:12px;white-space:nowrap}
+  :root[data-theme="journal"] body[data-route="today"] .wkstrip small:not(:empty)::before{content:none}
+  :root[data-theme="journal"] body[data-route="today"] .dh-num{font-size:84px}
+  :root[data-theme="journal"] body[data-route="today"] .figs{flex-wrap:wrap;row-gap:18px}
+  :root[data-theme="journal"] body[data-route="today"] .fig:first-child{flex:1 0 100%;padding-right:0}
+  :root[data-theme="journal"] body[data-route="today"] .fig{padding:4px 12px}
+  :root[data-theme="journal"] body[data-route="today"] .fig:nth-child(2){padding-left:2px;border-left:0}
+  :root[data-theme="journal"] body[data-route="today"] .fig strong{font-size:44px}
+  :root[data-theme="journal"] body[data-route="today"] .fig:nth-child(n+3){border-top:0}
+  :root[data-theme="journal"] body[data-route="today"] .fig:last-child:not(:first-child){flex:0 0 122px;margin-left:0;padding:14px 8px 12px}
+  :root[data-theme="journal"] body[data-route="today"] .fig:last-child:not(:first-child) strong{font-size:44px}
+  :root[data-theme="journal"] body[data-route="today"] .wordrow{gap:4px 22px}
+  :root[data-theme="journal"] body[data-route="today"] .wordrow b{font-size:26px}
+  :root[data-theme="journal"] body[data-route="today"] .pred .sum strong{font-size:52px}
+  :root[data-theme="journal"] body[data-route="today"] .pred .sum{padding:16px 20px 18px}
+  :root[data-theme="journal"] body[data-route="today"] .rec{margin-left:12px;padding-left:18px}
+  :root[data-theme="journal"] .week{height:140px;gap:4px}
+  :root[data-theme="journal"] .weeklab{gap:4px;font-size:14px}
+  :root[data-theme="journal"] .week div:not(.zero)::after{font-size:14px}
+}
 /* motion: things get drawn once, then stay still */
 @media (prefers-reduced-motion:no-preference){
   :root[data-theme="journal"] .view:not(.still) .pred::before{animation:jTape .35s .2s var(--ease) backwards}
@@ -2001,6 +2091,7 @@ function vToday(){
   return `
   <header class="vhead"><div class="dayhero"><div class="dh-num" aria-hidden="true">${parseD(t).getDate()}</div><div class="dh-meta"><h1 class="dh-date"><span class="sr">${fmtDate(t)}</span><span aria-hidden="true">${parseD(t).getMonth()+1} 月・週${WK[parseD(t).getDay()]}</span></h1>${goalChip()}</div></div>
     <div class="actions">${R?`<button class="btn" type="button" data-act="addRecord">${icon("plus")}新增練習紀錄</button>`:""}${W?`<button class="btn ${R?"ghost":""}" type="button" data-act="addWord">${icon("plus")}新增單字</button>`:""}${R?`<button class="btn ghost" type="button" popovertarget="sheetPick">${icon("sheet")}模擬答案卷</button>`:""}</div></header>${R?sheetPicker():""}
+  ${R?weekStrip():""}
   <div class="figs" style="--n:${figs.length}">${figs.join("")}</div>
   ${wordsSec||predSec ? `<div class="cols ${wordsSec&&predSec?"":"one"}">${wordsSec}${predSec}</div>` : ""}
   ${R && homeOn("today") ? `<section><h2 class="sec">今天的紀錄<span class="aside muted">${recs.length} 筆</span></h2>
@@ -2010,6 +2101,12 @@ function vToday(){
   ${!R && !W ? `<div class="empty" style="margin-top:32px"><b>所有功能都關閉了</b><span>到設定的「版面」打開練習紀錄或單字。</span><a class="btn sm" href="#settings?sec=layout">前往設定</a></div>` : ""}`;
 }
 function minutesByDay(n=14){ const t=today(); const arr=[]; for(let i=n-1;i>=0;i--){ const d=addDays(t,-i); arr.push([d, RV().filter(r=>r.date===d).reduce((a,r)=>a+(+r.min||0),0)]); } return arr; }
+/* this week, Monday to Sunday, as the header row of a planner page (手帳風 only; the 14-day chart says the same to screen readers) */
+function weekStrip(){
+  const t=today(), mon=addDays(t,-((parseD(t).getDay()+6)%7));
+  return `<div class="wkstrip" aria-hidden="true">${Array.from({length:7},(_,i)=>{ const d=addDays(mon,i), n=RV().filter(r=>r.date===d).reduce((a,r)=>a+(+r.min||0),0);
+    return `<div class="${d===t?"now":d>t?"next":""}"><span>${WK[parseD(d).getDay()]}</span><b>${parseD(d).getDate()}</b><small>${n?`${n} 分`:""}</small></div>`; }).join("")}</div>`;
+}
 function weekBars(){
   const arr = minutesByDay(14); const max = Math.max(30, ...arr.map(a=>a[1])); const t=today();
   return `<div class="week" role="img" aria-label="近 14 天每日練習分鐘">${arr.map(([d,m])=>`<div class="${d===t?"today":""} ${m?"":"zero"}" data-m="${m}" style="height:${m?Math.max(4,m/max*100):2}%" title="${fmtShort(d)}：${m} 分鐘"></div>`).join("")}</div><div class="weeklab">${arr.map(([d,m],i)=>`<span>${i%2===1||arr.length<10?`${parseD(d).getDate()}`:""}</span>`).join("")}</div>`;
