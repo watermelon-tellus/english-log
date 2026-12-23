@@ -1353,12 +1353,12 @@ function restoreSnap(str){
   }
   db.tomb = o.tomb; db.opts = {...o.opts, u:now}; rq = null; pick = null;
 }
-async function undo(){ if($("dialog[open]")) return; if(!hist.undo.length) return toast("沒有可以回到的上一步"); hist.redo.push(hist.cur); restoreSnap(hist.undo.pop()); await save(true); toast("已回到上一步"); rerender(); }
-async function redo(){ if($("dialog[open]")) return; if(!hist.redo.length) return toast("沒有下一步"); hist.undo.push(hist.cur); restoreSnap(hist.redo.pop()); await save(true); toast("已重做"); rerender(); }
-const histBtns = () => `<span class="seg" role="group" aria-label="復原"><button type="button" data-act="undo" ${hist.undo.length?"":"disabled"} title="上一步（Ctrl+Z）" aria-label="上一步">${icon("undo")}</button><button type="button" data-act="redo" ${hist.redo.length?"":"disabled"} title="下一步（Ctrl+Y）" aria-label="下一步">${icon("redo")}</button></span>`;
+async function undo(){ if($("dialog[open]")) return; if(route.name==="sheet") return sheetStep("undo","redo"); if(!hist.undo.length) return toast("沒有可以回到的上一步"); hist.redo.push(hist.cur); restoreSnap(hist.undo.pop()); await save(true); toast("已回到上一步"); rerender(); }
+async function redo(){ if($("dialog[open]")) return; if(route.name==="sheet") return sheetStep("redo","undo"); if(!hist.redo.length) return toast("沒有下一步"); hist.undo.push(hist.cur); restoreSnap(hist.redo.pop()); await save(true); toast("已重做"); rerender(); }
+const histBtns = (h=hist) => `<span class="seg" role="group" aria-label="復原"><button type="button" data-act="undo" ${h.undo.length?"":"disabled"} title="上一步（Ctrl+Z）" aria-label="上一步">${icon("undo")}</button><button type="button" data-act="redo" ${h.redo.length?"":"disabled"} title="下一步（Ctrl+Y）" aria-label="下一步">${icon("redo")}</button></span>`;
 const pickBtn = () => `<button class="tog" type="button" data-act="${pick?"pickEnd":"pickStart"}" aria-pressed="${!!pick}">${icon("check")}${pick?"選擇中":"選擇"}</button>`;
 document.addEventListener("keydown", e => {
-  if(!(e.ctrlKey||e.metaKey) || $("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || !["records","words"].includes(route.name)) return;
+  if(!(e.ctrlKey||e.metaKey) || $("dialog[open]") || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || !["records","words","sheet"].includes(route.name)) return;
   const k = e.key.toLowerCase();
   if(k==="z" && !e.shiftKey){ e.preventDefault(); undo(); } else if(k==="y" || (k==="z" && e.shiftKey)){ e.preventDefault(); redo(); }
 });
@@ -1968,7 +1968,20 @@ function sheetPicker(){
     <button class="btn ghost sm x" type="button" popovertarget="sheetPick" popovertargetaction="hide" aria-label="關閉">${icon("x")}</button></div>`;
 }
 let sh = null;
-const sheetStore = () => { try{ localStorage.setItem(SHEET_KEY+sh.id, JSON.stringify(sh)); }catch{} };
+/* undo steps for the open sheet: answers and key only, kept in memory until the tab closes */
+let shHist = null;
+const sheetSnap = () => JSON.stringify([sh.ans, sh.key]);
+function sheetStep(from, to){
+  const st = shHist[from].pop(); if(!st) return toast(from==="undo" ? "沒有可以回到的上一步" : "沒有下一步");
+  const was = [sh.ans, sh.key];
+  shHist[to].push({s:shHist.cur, clock:st.clock && [sh.start, sh.end]});
+  [sh.ans, sh.key] = JSON.parse(st.s); shHist.cur = st.s; if(st.clock) [sh.start, sh.end] = st.clock;
+  sh.saved = false; sheetStore();
+  sheetMoveTo(sheetQs().findIndex(q => was[0][q.n]!==sh.ans[q.n] || was[1][q.n]!==sh.key[q.n]));
+}
+const sheetStore = () => {
+  if(shHist?.id===sh.id){ const now = sheetSnap(); if(now!==shHist.cur){ shHist.undo.push({s:shHist.cur}); if(shHist.undo.length>500) shHist.undo.shift(); shHist.redo = []; shHist.cur = now; } }
+  try{ localStorage.setItem(SHEET_KEY+sh.id, JSON.stringify(sh)); }catch{} };
 function sheetLoad(){
   const id = String(route.q.id||"x").replace(/[^\w-]/g,"").slice(0,40);
   if(sh && sh.id===id) return sh;
@@ -1987,7 +2000,8 @@ function sheetResult(){
   return sh.parts.map(p=>{ const keyed = partQs(p).filter(n=>sh.key[n]); const wrong = keyed.filter(n=>sh.ans[n]!==sh.key[n]); return {p, total:keyed.length, wrong:wrong.length, wrongNs:wrong, all:partQs(p).length}; });
 }
 function vSheet(){
-  sheetLoad(); document.title = "多益模擬答案卷・" + BASE_TITLE;
+  sheetLoad(); if(shHist?.id!==sh.id) shHist = {id:sh.id, undo:[], redo:[], cur:sheetSnap()};
+  document.title = "多益模擬答案卷・" + BASE_TITLE;
   const qs = sheetQs(), N = qs.length, answered = qs.filter(q=>sh.ans[q.n]).length, keyed = qs.filter(q=>sh.key[q.n]).length;
   const full = sh.parts.length===7, keyMode = sh.mode==="key", cur = qs[Math.min(sh.cur, N-1)]?.n;
   const d = new Date(sh.start), res = sheetResult(), graded = res.filter(r=>r.total);
@@ -2002,6 +2016,7 @@ function vSheet(){
     <span class="sb-time" title="作答時間">${icon("timer")}<b data-sheetclock>${clockText((sh.end||Date.now())-sh.start, true)}</b>${sh.end?`<small>已交卷</small>`:""}</span>
     <span class="sb-count">已作答 <b>${answered}</b> / ${N}${keyed?`・答案 ${keyed} / ${N}`:""}</span>
     <span class="sb-btns">
+      ${histBtns(shHist)}
       ${sh.end?`<button class="btn ghost sm" type="button" data-act="sheetResume">繼續作答</button>`:`<button class="btn sm" type="button" data-act="sheetSubmit">交卷</button>`}
       <button class="tog" type="button" data-act="sheetKeyMode" aria-pressed="${keyMode}">${icon("check")}${keyMode?"輸入答案中":"對答案"}</button>
       <button class="btn ghost sm" type="button" data-act="sheetPrint">${icon("down")}存成 PDF</button>
@@ -2009,7 +2024,7 @@ function vSheet(){
     </span>
   </div>
   ${keyMode?`<div class="sheet-key"><p>現在點的是<b>正確答案</b>（綠色）。也可以把答案依題號順序貼在下面，例如 <code>BADCC…</code>，空白和題號會自動略過。</p><div class="sk-row"><textarea class="input" id="sheetPaste" rows="2" placeholder="貼上 ${N} 題的答案"></textarea><button class="btn sm" type="button" data-act="sheetPaste">套用</button></div></div>`
-    :`<p class="sheet-hint small muted">點圈圈畫卡，再點一次取消。鍵盤：<kbd>A</kbd>–<kbd>D</kbd> 或 <kbd>1</kbd>–<kbd>4</kbd> 畫目前這題並跳下一題，<kbd>←</kbd><kbd>→</kbd> 換題。</p>`}
+    :`<p class="sheet-hint small muted">點圈圈畫卡，再點一次取消。鍵盤：<kbd>A</kbd>–<kbd>D</kbd> 或 <kbd>1</kbd>–<kbd>4</kbd> 畫目前這題並跳下一題，<kbd>←</kbd><kbd>→</kbd> 換題，<kbd>Ctrl</kbd>+<kbd>Z</kbd> 上一步。</p>`}
   ${graded.length?`<section class="sheet-res"><h2 class="sec">成績<span class="aside muted">已對 ${totAll} 題</span></h2><div class="sr-grid">${graded.map(r=>`<div class="scard"><b>Part ${r.p}</b><strong>${r.total-r.wrong}<em>/ ${r.total}</em></strong><span>${pct((r.total-r.wrong)/r.total)}</span>${r.wrongNs.length?`<small>錯 ${r.wrongNs.join("、")}</small>`:`<small>全對</small>`}</div>`).join("")}</div>
     <div class="sr-act">${sh.saved?`<span class="small muted">已記成練習紀錄。</span>`:`<button class="btn" type="button" data-act="sheetRecord">${icon("plus")}記成練習紀錄（${graded.length} 筆）</button><span class="small muted">每個 Part 一筆，時間依題數分配，錯題號會寫進筆記。</span>`}</div></section>`:""}
   <div class="sheet ${keyMode?"keymode":""}">${sec("LISTENING SECTION　聽力", sh.parts.filter(p=>p<=4))}${sec("READING SECTION　閱讀", sh.parts.filter(p=>p>=5))}</div>`;
@@ -2318,7 +2333,7 @@ document.addEventListener("click", async e => {
   else if(a==="sheetResume"){ sh.start += Date.now() - sh.end; sh.end = 0; sheetStore(); rerender(); }
   else if(a==="sheetKeyMode"){ sh.mode = sh.mode==="key" ? "ans" : "key"; if(sh.mode==="key" && !sh.end) sh.end = Date.now(); sheetStore(); rerender(); }
   else if(a==="sheetPrint"){ window.print(); }
-  else if(a==="sheetClear"){ const k = sh.mode==="key"; if(!confirm(k ? "清除所有輸入的正確答案？" : "清除所有畫卡和正確答案，重新計時？")) return; if(k) sh.key = {}; else { sh.ans = {}; sh.key = {}; sh.start = Date.now(); sh.end = 0; sh.cur = 0; } sh.saved = false; sheetStore(); rerender(); }
+  else if(a==="sheetClear"){ const k = sh.mode==="key"; if(!confirm(k ? "清除所有輸入的正確答案？" : "清除所有畫卡和正確答案，重新計時？")) return; const clock = [sh.start, sh.end], had = sheetSnap(); if(k) sh.key = {}; else { sh.ans = {}; sh.key = {}; sh.start = Date.now(); sh.end = 0; sh.cur = 0; } sh.saved = false; sheetStore(); if(!k && had!==sheetSnap()) shHist.undo.at(-1).clock = clock; rerender(); }
   else if(a==="sheetPaste"){ const qs = sheetQs(); const letters = ($("#sheetPaste").value.toUpperCase().replace(/\d+[.)、:]?/g," ").match(/[A-D]/g) || []);
     if(!letters.length) return toast("沒有找到 A–D 的答案"); letters.slice(0, qs.length).forEach((c,i)=>{ if(LETTERS.indexOf(c) < qs[i].ch) sh.key[qs[i].n] = c; }); sh.saved = false; sheetStore(); rerender();
     toast(`已套用 ${Math.min(letters.length, qs.length)} 題答案${letters.length!==qs.length?`（這張有 ${qs.length} 題）`:""}`, 4000); }
