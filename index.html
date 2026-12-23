@@ -8,7 +8,7 @@
 <title>英文學習紀錄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@600;700&family=Huninn&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@600;700&family=Huninn&family=Arimo:wght@400;500;600;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B2540'/%3E%3Crect x='20' y='6' width='8' height='6' rx='2' fill='%2316968A'/%3E%3Crect x='20' y='14' width='8' height='6' rx='2' fill='%23E3A21A'/%3E%3Crect x='20' y='22' width='8' height='5' rx='2' fill='%23DD5A3E'/%3E%3Crect x='6' y='7' width='11' height='18' rx='2' fill='%23F6F7F4'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -279,7 +279,7 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .scale{display:grid;grid-template-columns:minmax(90px,calc(150px*var(--fs,1))) 1fr 58px max(64px,calc(70px*var(--fs,1) - 6px));gap:12px;font-size:calc(11px*var(--fs,1));color:var(--ink-3);margin-top:4px}
 .scale div{display:flex;justify-content:space-between}
 .chart{width:100%;height:auto;display:block;overflow:visible}
-.chart .axes{display:none}
+.chart .axes,.chart .rng,.lg-rng{display:none}
 .chart text{font-family:var(--font);font-size:calc(11px*var(--fs,1));fill:var(--ink-3)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:calc(13px*var(--fs,1));color:var(--ink-2);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
@@ -492,6 +492,7 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .tog:hover{background:var(--tint);color:var(--ink)}
 .tog[aria-pressed="true"]{background:var(--sel);color:var(--ink);border-color:var(--p1);box-shadow:inset 0 0 0 1px var(--p1)}
 .tog .i{width:17px;height:17px}
+.tset{display:contents}
 .readhint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:calc(14px*var(--fs,1));color:var(--ink-2);margin:-10px 0 16px;padding:8px 12px;border-left:3px solid var(--p1);background:var(--tint);border-radius:0 8px 8px 0}
 .readhint .i{width:16px;height:16px;color:var(--p1)}
 /* reader */
@@ -745,9 +746,9 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   --page:#DEDBD3; --paper:#FFFFFF; --ink:#141414; --ink-2:#333; --ink-3:#5A5A5A; --rule:#141414; --rule-soft:#D2D2CC;
   --spine:#1A1A1A; --spine-2:#3A3A3A; --spine-ink:#D9D9D3; --btn-hover:#333; --tint:#F1F1EC; --hover:#1414140a; --sel:#F4F4EF;
   --cell-hover:#FAFAF6; --dash:#9A9A94; --shadow:#14141480; --hl:#FCE1E4; --toeic:#C8102E; --bad:#D0202E; --err-ink:#A50D26; --red:#D0202E;
-  --r:2px; --r-sm:2px; --fs:1.14;
-  /* exam-paper faces: Times for English and figures, Kai for Chinese; phones without a Kai font get the web one */
-  --font:"Times New Roman",Times,"DFKai-SB","標楷體","BiauKaiTC","BiauKai","Kaiti TC","LXGW WenKai TC","Noto Serif TC",serif;
+  --r:2px; --r-sm:2px; --fs:1.06;
+  /* the printed TOEIC booklet: an Arial cut for English and figures, a plain gothic for Chinese */
+  --font:"Arimo","Noto Sans TC",sans-serif;
 }
 :root[data-theme="test"] main{background:repeating-linear-gradient(to bottom,#141414 0 5px,transparent 5px 24px) left 10px top 0/9px 100% no-repeat,var(--paper);box-shadow:0 0 0 1px #C9C6BD,6px 8px 0 #C9C6BD;margin:18px 0;max-width:1160px}
 /* sidebar = the answer card: red print, one bubble per page, the open one filled in pencil */
@@ -777,19 +778,11 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .bar .track{align-self:stretch;height:auto;border-left:1.7px solid #222;border-radius:0;background:linear-gradient(90deg,#DCE4EA 1px,transparent 1px) 0 0/5% 100%,linear-gradient(#DCE4EA 1px,transparent 1px) 0 0/100% 18px}
 :root[data-theme="test"] .bar .track i{top:8px;bottom:8px;border:1.6px solid var(--c);border-left:0;border-radius:0;background:repeating-linear-gradient(-48deg,var(--c) 0 1.2px,transparent 1.2px 6px),#fff;filter:url(#pencil)}
 :root[data-theme="test"] .bar .track i[style*="width:0%"]{display:none}
-/* error bars carry one inline colour, so the twelve rows are set here */
+/* only the top three errors get a colour; the rest are plain pencil */
+:root[data-theme="test"] .bars.wide .bar .track i{--c:#333!important}
 :root[data-theme="test"] .bars.wide .bar:nth-child(1) .track i{--c:#D0202E!important}
 :root[data-theme="test"] .bars.wide .bar:nth-child(2) .track i{--c:#2F6FDB!important}
 :root[data-theme="test"] .bars.wide .bar:nth-child(3) .track i{--c:#C98A0C!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(4) .track i{--c:#16968A!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(5) .track i{--c:#9A4FB8!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(6) .track i{--c:#DD5A3E!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(7) .track i{--c:#4554B8!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(8) .track i{--c:#5B8C2A!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(9) .track i{--c:#B8397A!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(10) .track i{--c:#0E7FA8!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(11) .track i{--c:#8A5A33!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(12) .track i{--c:#5E6672!important}
 :root[data-theme="test"] .bar .track .tgt{top:0;bottom:0;border-left:1.8px dashed var(--red);opacity:1}
 :root[data-theme="test"] .bar:is(:last-child,:has(+:not(.bar))) .track::after{content:"";position:absolute;left:-2px;right:-12px;bottom:-6px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M1 1.500l8 5-8 5' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") right/10px 13px no-repeat,linear-gradient(#222,#222) center/100% 1.6px no-repeat}
 :root[data-theme="test"] .scale{margin-top:9px;color:var(--ink);font-family:var(--font)}
@@ -803,9 +796,15 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .chart text{fill:var(--ink)}
 :root[data-theme="test"] .chart .tgt{stroke:var(--red)!important;opacity:1}
 :root[data-theme="test"] .chart .tgt-t{fill:var(--red)}
-:root[data-theme="test"] .chart .bandL{fill:url(#hatchL);opacity:.4}
-:root[data-theme="test"] .chart .bandR{fill:url(#hatchR);opacity:.4}
-:root[data-theme="test"] .chart polyline{stroke-width:1.8}
+:root[data-theme="test"] :is(.chart polygon,.lg-band){display:none}
+:root[data-theme="test"] .lg-rng{display:inline}
+:root[data-theme="test"] .chart .rng{display:inline;fill:none;stroke-width:1.6;stroke-linecap:round}
+:root[data-theme="test"] .chart .serL{transform:translateX(-5px)}
+:root[data-theme="test"] .chart .serR{transform:translateX(5px)}
+:root[data-theme="test"] .chart .serL .rng{stroke:#2F6FDB}
+:root[data-theme="test"] .chart .serR .rng{stroke:#DD5A3E}
+:root[data-theme="test"] .chart polyline{stroke-width:2.4}
+:root[data-theme="test"] .chart circle{r:4px}
 /* a score range is an interval on a number line */
 :root[data-theme="test"] .pred .cap{height:20px;border-radius:0;background:linear-gradient(#222,#222) 0 0/1.6px 100% no-repeat,linear-gradient(#222,#222) 100% 0/1.6px 100% no-repeat,linear-gradient(#222,#222) center/100% 1.6px no-repeat}
 :root[data-theme="test"] .pred .cap i,:root[data-theme="test"] .fig .meter i{border:1.6px solid var(--c,#2F6FDB);border-radius:0;background:repeating-linear-gradient(-48deg,var(--c,#2F6FDB) 0 1.2px,transparent 1.2px 5px),#fff;filter:url(#pencil)}
@@ -892,6 +891,15 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .rec .acc::after{content:"";display:block;height:3px;margin-top:-2px;background:var(--red);border-radius:2px;transform:rotate(-2deg)}
 /* answer-sheet bubbles: chips, toggles, mode cards and grade buttons are filled in like a 劃卡 */
 :root[data-theme="test"] .chip,:root[data-theme="test"] .tog{border-radius:2px;display:inline-flex;align-items:center;gap:7px}
+:root[data-theme="test"] .tset{display:inline-flex}
+:root[data-theme="test"] .toolbar .tog{min-height:40px;padding:0 14px;gap:9px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:none;white-space:nowrap}
+:root[data-theme="test"] .tset .tog+.tog{margin-left:-1px}
+:root[data-theme="test"] .toolbar button.tog .i{display:none}
+:root[data-theme="test"] .toolbar button.tog::before{content:"";flex:none;width:20px;height:12px;border:1.4px solid #D0202E;border-radius:50%;transition:background .15s}
+:root[data-theme="test"] .toolbar button.tog:hover::before{background:#1414142e}
+:root[data-theme="test"] .toolbar button.tog[aria-pressed="true"]{background:var(--sel)}
+:root[data-theme="test"] .toolbar button.tog[aria-pressed="true"]::before{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
+@media (max-width:760px){:root[data-theme="test"] .tset{width:100%}:root[data-theme="test"] .tset .tog{flex:1;justify-content:center;padding:0 8px}}
 :root[data-theme="test"] .chip::before,:root[data-theme="test"] .modecard span::before,:root[data-theme="test"] .grade::before{content:"";flex:none;width:16px;height:10px;border:1.4px solid #D0202E;border-radius:50%;background:transparent;transition:background .15s}
 :root[data-theme="test"] .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--ink);font-weight:700}
 :root[data-theme="test"] .chip[aria-pressed="true"]::before,:root[data-theme="test"] .modecard input:checked+span::before{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
@@ -1994,15 +2002,16 @@ function trendChart(){
   const y = v => pt + (H-pt-pb) * (1 - v/495);
   const line = (k,c) => { const seg = pts.filter(q=>q.p[k]).map(q=>`${x(q.d).toFixed(1)},${y(q.p[k].mid).toFixed(1)}`); if(!seg.length) return ""; return `<polyline pathLength="1" points="${seg.join(" ")}" fill="none" stroke="${c}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>` + pts.filter(q=>q.p[k]).map(q=>`<circle cx="${x(q.d)}" cy="${y(q.p[k].mid)}" r="3" fill="${c}"><title>${fmtShort(q.d)} ${k==="L"?"聽力":"閱讀"}估計 ${round5(q.p[k].mid)}</title></circle>`).join(""); };
   const band = (k,c) => { const ps = pts.filter(q=>q.p[k]); if(ps.length<2) return ""; return `<polygon points="${ps.map(q=>`${x(q.d)},${y(q.p[k].hi)}`).join(" ")} ${ps.slice().reverse().map(q=>`${x(q.d)},${y(q.p[k].lo)}`).join(" ")}" fill="${c}" opacity=".1" class="band${k}"/>`; };
+  const range = k => `<path class="rng" d="${pts.filter(q=>q.p[k]).map(q=>{ const X=x(q.d), a=y(q.p[k].hi).toFixed(1), b=y(q.p[k].lo).toFixed(1); return `M${(X-4).toFixed(1)} ${a}h8m-4 0V${b}m-4 0h8`; }).join("")}"/>`;
   const grid = [0,100,200,300,400,495].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" class="gl" style="stroke:var(--rule-soft)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("");
   const tgt = (+goalOf("多益").target||850)/2;
-  /* squared paper, arrowed axes and hatching: only the 考試風 theme shows these */
+  /* squared paper, arrowed axes and range bars: only the 考試風 theme shows these */
   const cw = (W-pl-pr)/36, y0 = y(0), grid2 = Array.from({length:37},(_,i)=>`M${(pl+i*cw).toFixed(1)} ${pt}V${y0}`).join("") + Array.from({length:10},(_,i)=>`M${pl} ${y(i*50).toFixed(1)}H${W-pr}`).join("");
-  const axes = `<g class="axes" aria-hidden="true"><defs>${[["L","#2F6FDB",45],["R","#DD5A3E",-45]].map(([k,c,a])=>`<pattern id="hatch${k}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M0 0V5" stroke="${c}" stroke-width="1"/></pattern>`).join("")}</defs><path class="sq" d="${grid2}"/><path class="ax" d="M${pl} ${y0}V2M${pl-4} 8L${pl} 2L${pl+4} 8M${pl} ${y0}H${W}M${W-6} ${y0-4}L${W} ${y0}L${W-6} ${y0+4}"/><text x="${pl+8}" y="9">（分）</text></g>`;
+  const axes = `<g class="axes" aria-hidden="true"><path class="sq" d="${grid2}"/><path class="ax" d="M${pl} ${y0}V2M${pl-4} 8L${pl} 2L${pl+4} 8M${pl} ${y0}H${W}M${W-6} ${y0-4}L${W} ${y0}L${W-6} ${y0+4}"/><text x="${pl+8}" y="9">（分）</text></g>`;
   const xl = weeks.filter((_,i)=>i%2===1).map(d=>`<text x="${x(d)}" y="${H-6}" text-anchor="middle">${fmtShort(d)}</text>`).join("");
   const md = mocks.flatMap(r=>[r.lScore?`<rect x="${x(r.date)-4}" y="${y(r.lScore)-4}" width="8" height="8" style="fill:var(--paper)" stroke="var(--p1)" stroke-width="2"><title>${fmtShort(r.date)} 模考聽力 ${r.lScore}</title></rect>`:"", r.rScore?`<rect x="${x(r.date)-4}" y="${y(r.rScore)-4}" width="8" height="8" style="fill:var(--paper)" stroke="var(--p6)" stroke-width="2"><title>${fmtShort(r.date)} 模考閱讀 ${r.rScore}</title></rect>`:""]).join("");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="聽力與閱讀每週估計分數走勢">${axes}${grid}<line class="tgt" x1="${pl}" x2="${W-pr}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--ink)" stroke-dasharray="5 5" opacity=".5"/><text class="tgt-t" x="${pl+8}" y="${y(tgt)-6}">目標每科 ${tgt}</text>${band("L","#2F6FDB")}${band("R","#DD5A3E")}${line("L","#2F6FDB")}${line("R","#DD5A3E")}${md}${xl}</svg>
-  <div class="legend"><span><i style="--c:var(--p1)"></i>聽力估計</span><span><i style="--c:var(--p6)"></i>閱讀估計</span><span><i style="--c:transparent;border:2px solid var(--ink-3);width:9px;height:9px;border-radius:1px"></i>模考實際分數</span><span>色帶為估計區間</span></div>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="聽力與閱讀每週估計分數走勢">${axes}${grid}<line class="tgt" x1="${pl}" x2="${W-pr}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--ink)" stroke-dasharray="5 5" opacity=".5"/><text class="tgt-t" x="${pl+8}" y="${y(tgt)-6}">目標每科 ${tgt}</text>${band("L","#2F6FDB")}${band("R","#DD5A3E")}<g class="serL">${range("L")}${line("L","#2F6FDB")}</g><g class="serR">${range("R")}${line("R","#DD5A3E")}</g>${md}${xl}</svg>
+  <div class="legend"><span><i style="--c:var(--p1)"></i>聽力估計</span><span><i style="--c:var(--p6)"></i>閱讀估計</span><span><i style="--c:transparent;border:2px solid var(--ink-3);width:9px;height:9px;border-radius:1px"></i>模考實際分數</span><span class="lg-band">色帶為估計區間</span><span class="lg-rng">上下短線之間為估計區間</span></div>`;
 }
 
 /* ---- review ---- */
@@ -2258,7 +2267,7 @@ function vWords(){
   const posCount = {}; WV().forEach(w=>posCount[w.pos]=(posCount[w.pos]||0)+1);
   const t = today();
   return `<header class="vhead"><div class="wtotal"><div><h1>單字一覽</h1><p>今天新增 ${WV().filter(w=>w.cd===t).length} 個・到期 ${due} 張・新卡 ${WV().filter(isNewW).length} 張</p></div></div>
-    <div class="toolbar">${histBtns()}<span class="tb-sep" aria-hidden="true"></span>${pickBtn()}<button class="tog" type="button" data-act="readMode" aria-pressed="${wq.read}" title="開啟後點單字看完整內容，可以一張一張往下讀">${icon("eye")}閱讀模式</button><a class="tog" href="#review">${icon("cards")}複習</a><span class="seg" role="group" aria-label="CSV 檔案"><span class="seg-l">CSV</span><button type="button" data-act="importCsv">${icon("up")}匯入</button><button type="button" data-act="exportCsv">${icon("down")}下載</button><button type="button" data-act="exportTsv" title="Anki 匯入檔（Tab 分隔）">${icon("down")}Anki</button></span><button class="btn" type="button" data-act="addWord">${icon("plus")}新增單字</button></div></header>
+    <div class="toolbar">${histBtns()}<span class="tb-sep" aria-hidden="true"></span><span class="tset">${pickBtn()}<button class="tog" type="button" data-act="readMode" aria-pressed="${wq.read}" title="開啟後點單字看完整內容，可以一張一張往下讀">${icon("eye")}閱讀模式</button><a class="tog" href="#review">${icon("cards")}複習</a></span><span class="seg" role="group" aria-label="CSV 檔案"><span class="seg-l">CSV</span><button type="button" data-act="importCsv">${icon("up")}匯入</button><button type="button" data-act="exportCsv">${icon("down")}下載</button><button type="button" data-act="exportTsv" title="Anki 匯入檔（Tab 分隔）">${icon("down")}Anki</button></span><button class="btn" type="button" data-act="addWord">${icon("plus")}新增單字</button></div></header>
   ${wq.read&&!pick?`<p class="readhint">${icon("eye")}閱讀模式：點任一個單字看完整內容，用 ← → 或「下一張」往下讀。${wordList.length?`<button class="link" type="button" data-act="readStart">從第一張開始</button>`:""}</p>`:""}${pickBar()}
   <div class="wtotal" style="margin-bottom:18px"><strong>${WV().length}</strong><span class="muted">個單字</span><span class="small muted">${POS.filter(([p])=>posCount[p]).map(([p,n])=>`${n} ${posCount[p]}`).join("・")}</span></div>
   ${allGroups().length ? `<div class="chips groups" role="group" aria-label="群組"><button class="chip" type="button" data-wgroup="" aria-pressed="${!wq.group}">全部 ${WV().length}</button>${allGroups().map(g=>`<button class="chip" type="button" data-wgroup="${esc(g)}" aria-pressed="${wq.group===g}">${esc(g)} ${WV().filter(w=>groupsOf(w).includes(g)).length}</button>`).join("")}${wq.group?`<a class="btn sm" href="#review?group=${encodeURIComponent(wq.group)}">${icon("cards")}練習這組</a>`:""}</div>` : ""}
