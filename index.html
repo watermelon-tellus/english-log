@@ -190,7 +190,6 @@ section+section,.block+.block,.cols+section{margin-top:44px}
 .rec .rowact{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .dayhead{font-size:13px;color:var(--ink-3);font-weight:700;padding:22px 4px 6px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;gap:12px}
 .dayhead .daymin{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}.dayhead .daymin b{color:var(--ink);font-size:15px;font-weight:700}
-.dayhead:first-child{padding-top:0}
 
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
 .filters select,.filters input{min-width:0}
@@ -530,39 +529,37 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 @media (max-width:760px){.toolbar{width:100%}.toolbar .btn{flex:1}.tb-sep{display:none}}
 /* ---------- 手帳風：粉橘點點紙、便條紙、紙膠帶、手繪線條 ---------- */
 :root[data-theme="journal"]{
-  --page:#FFF0E6; --paper:#FFFAF4; --ink:#4A3530; --ink-2:#6B5048; --ink-3:#8C7067; --rule:#F1CDBD; --rule-soft:#F8E2D6;
-  --spine:#E9806B; --spine-2:#D2654F; --spine-ink:#FFF3EC; --btn-hover:#5E443D; --tint:#FFE7DA; --hover:#E9806B14; --sel:#FFE3D4;
-  --cell-hover:#FFF4EC; --dash:#E7B7A3; --shadow:#8C4A3A55; --hl:#FFD0B8; --toeic:#E2506B; --p1:#3F7BE0;
-  --r:16px; --r-sm:12px;
+  --page:#FCF7F2; --paper:#FFFEFC; --ink:#40302B; --ink-2:#5F4942; --ink-3:#7B6259; --rule:#E5D5CB; --rule-soft:#F1E6DE;
+  --spine:#C4524B; --spine-2:#A8433D; --spine-ink:#FFF6F2; --btn-hover:#A8433D; --tint:#F8EAE2; --hover:#C4524B0D; --sel:#FAE8DF;
+  --cell-hover:#FBF1EA; --dash:#CDB3A6; --shadow:#6B3A3040; --hl:#FFE08F; --toeic:#E2506B; --p1:#3F7BE0;
+  --r:8px; --r-sm:6px;
   --font:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --tape1:repeating-linear-gradient(45deg,#FF9F8A 0 7px,#FFC2B3 7px 14px);
-  --tape2:repeating-linear-gradient(90deg,#FFD36E 0 6px,#FFE6A8 6px 12px);
-  --tape3:radial-gradient(#fff 2px,transparent 2.5px) 0 0/10px 10px,#9FD3C0;
+  --tape1:#EFB3A6;
+  --tape2:#F3D27A;
+  --tape3:#B5CDBB;
 }
-:root[data-theme="journal"] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4l4.5 10.5L36 16l-8.5 7.5L30 35l-10-6-10 6 2.5-11.5L4 16l11.5-1.5z' fill='%23FFC94D' stroke='%234A3530' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") right 34px bottom 46px/44px no-repeat fixed,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 34S5 25 5 14.5C5 9 9 6 13 6c3.5 0 5.8 2 7 4.5C21.2 8 23.5 6 27 6c4 0 8 3 8 8.5C35 25 20 34 20 34z' fill='%23FF8FA3' stroke='%234A3530' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") right 92px bottom 28px/30px no-repeat fixed,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%234A3530' stroke-width='1.5'%3E%3Ccircle cx='20' cy='10' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='30' cy='18' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='26' cy='30' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='14' cy='30' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='10' cy='18' r='6' fill='%23FFB38A'/%3E%3Ccircle cx='20' cy='21' r='5' fill='%23FFE08A'/%3E%3C/g%3E%3C/svg%3E") left 258px bottom 22px/38px no-repeat fixed,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 30c6-14 16-20 22-14s-4 14-8 8 6-16 16-14' fill='none' stroke='%23F08A6B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") right 60px top 70px/54px no-repeat fixed,radial-gradient(#F0C2AE 1.2px,transparent 1.5px) 0 0/22px 22px,var(--page)}
+:root[data-theme="journal"] body{background:var(--page)}
 :root[data-theme="journal"] .spine{background:radial-gradient(circle,var(--page) 5px,#B8503D 5.5px 6.5px,transparent 7px) right -4px top 14px/20px 36px repeat-y,var(--spine)}
-:root[data-theme="journal"] .nav a[aria-current="page"]{background:#FFF6EE;color:var(--ink);transform:rotate(-1.5deg);box-shadow:2px 3px 0 #B8503D55}
+:root[data-theme="journal"] .nav a[aria-current="page"]{background:var(--paper);color:var(--ink)}
 :root[data-theme="journal"] .brand-mark{transform:rotate(-6deg)}
-/* tape on everything that is a card */
-:root[data-theme="journal"] :is(.panel,.empty,.figs,.pred,.face,.aside-card){position:relative}
-:root[data-theme="journal"] :is(.panel,.empty,.figs,.pred,.face.front,.aside-card)::before{content:"";position:absolute;z-index:2;top:-12px;left:28px;width:96px;height:24px;transform:rotate(-4deg);opacity:.85;background:var(--tape1);clip-path:polygon(3% 0,97% 6%,100% 30%,96% 52%,100% 76%,97% 100%,2% 94%,0 70%,4% 48%,0 24%);pointer-events:none}
-:root[data-theme="journal"] :is(.panel,.pred,.aside-card):nth-of-type(3n+2)::before{background:var(--tape2);left:auto;right:34px;transform:rotate(3deg)}
-:root[data-theme="journal"] :is(.panel,.aside-card):nth-of-type(3n)::before{background:var(--tape3);width:70px}
-:root[data-theme="journal"] :is(.panel,.empty,.pred,.aside-card){border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:4px 5px 0 var(--rule)}
-:root[data-theme="journal"] .figs{border:0;background:var(--paper);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:0 0 0 2px var(--ink),4px 5px 0 2px var(--rule);padding:4px 8px;margin-top:8px}
-:root[data-theme="journal"] .vhead h1{background:linear-gradient(transparent 58%,var(--hl) 58% 92%,transparent 92%);display:inline;padding:0 6px}
-:root[data-theme="journal"] h2.sec{text-decoration:underline wavy #F08A6B 1.5px;text-underline-offset:6px}
+/* one strip of tape, only on the page's main card */
+:root[data-theme="journal"] :is(.figs,.pred,.face){position:relative}
+:root[data-theme="journal"] :is(.figs,.pred,.face.front)::before{content:"";position:absolute;z-index:2;top:-11px;left:28px;width:84px;height:22px;transform:rotate(-3deg);opacity:.8;background:var(--tape1);clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,2% 100%,0 80%,2% 60%,0 40%,2% 20%);pointer-events:none}
+:root[data-theme="journal"] :is(.panel,.pred,.aside-card){border:1px solid var(--rule);border-radius:6px;box-shadow:0 1px 0 var(--rule-soft),0 10px 20px -18px var(--shadow)}
+:root[data-theme="journal"] .figs{border:1px solid var(--rule);background:var(--paper);border-radius:6px;box-shadow:0 10px 20px -18px var(--shadow);padding:4px 8px;margin-top:8px}
+:root[data-theme="journal"] .vhead h1{background:linear-gradient(var(--hl),var(--hl)) 0 86%/100% 34% no-repeat;display:inline;padding:0 6px;margin-left:-6px}
+:root[data-theme="journal"] h2.sec{padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
 /* handwritten numbers */
 :root[data-theme="journal"] :is(.fig strong,.pred strong,.rec .acc,.dh-num,.goalchip b,.wtotal b){font-family:"Caveat","LXGW WenKai TC",cursive;font-weight:700;letter-spacing:0}
 :root[data-theme="journal"] .fig strong{font-size:46px;line-height:1}
-:root[data-theme="journal"] .dh-num{font-size:96px;transform:rotate(-4deg);color:#D2654F;border-right:3px dashed var(--ink)}
-/* hand-drawn bars: wobbly outline + crayon hatching */
-:root[data-theme="journal"] :is(.fig .meter,.bar .track,.pred .cap){height:14px;background:var(--paper);border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;overflow:hidden}
-:root[data-theme="journal"] :is(.fig .meter i,.bar .track i,.pred .cap i){background:repeating-linear-gradient(-55deg,var(--c,#F08A6B) 0 3px,transparent 3px 6px);border-radius:0}
-:root[data-theme="journal"] .fig .meter i{--c:#F08A6B}
-:root[data-theme="journal"] .week div{background:repeating-linear-gradient(-55deg,#F08A6B 0 3px,#FFE3D4 3px 6px);border:2px solid var(--ink);border-bottom:0;border-radius:10px 14px 0 0}
-:root[data-theme="journal"] .week div.today{background:repeating-linear-gradient(-55deg,#E2506B 0 3px,#FFD0B8 3px 6px)}
-:root[data-theme="journal"] .week div.zero{border:0;background:var(--ink)}
+:root[data-theme="journal"] .dh-num{font-size:96px;transform:rotate(-4deg);color:#C4524B;border-right:3px dashed var(--ink)}
+/* bars are strokes of a marker on a ruled line */
+:root[data-theme="journal"] :is(.fig .meter,.bar .track,.pred .cap){height:14px;background:linear-gradient(var(--rule),var(--rule)) 0 100%/100% 1px no-repeat;border-radius:0;overflow:visible}
+:root[data-theme="journal"] :is(.fig .meter i,.bar .track i,.pred .cap i){background:color-mix(in srgb,var(--c,#E08D79) 62%,var(--paper));border-radius:2px 5px 3px 6px}
+:root[data-theme="journal"] .fig .meter i{--c:#D9705F}
+:root[data-theme="journal"] .week div{background:#EBB1A3;border-radius:3px 5px 0 0}
+:root[data-theme="journal"] .week div.today{background:#C4524B}
+:root[data-theme="journal"] .week div.zero{background:var(--rule)}
 /* words = sticky notes */
 :root[data-theme="journal"] .vgrid{border:0;gap:18px;padding:12px 4px}
 :root[data-theme="journal"] .vcell,:root[data-theme="journal"] .wordrow{--note:#FFF1A8;background:var(--note);border:0!important;border-radius:2px 2px 18px 2px;box-shadow:0 1px 0 #0000000d,3px 6px 10px -6px #8C4A3A80;transform:rotate(-1deg);transition:transform .2s var(--ease),box-shadow .2s}
@@ -573,11 +570,94 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="journal"] .wordrow{padding:14px 16px;margin-bottom:12px}
 :root[data-theme="journal"] .face{background:#FFF1A8;border:0;border-radius:2px 2px 28px 2px;box-shadow:4px 10px 18px -8px #8C4A3A90}
 :root[data-theme="journal"] .face.back{background:#FFF8D2}
-:root[data-theme="journal"] .grade{border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
-:root[data-theme="journal"] :is(.chip,.tog,.goalchip,.btn,.seg,.input){border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
-:root[data-theme="journal"] .btn:not(.ghost):not(.danger){background:#E9806B;border-color:var(--ink);border-width:2px;color:#fff;box-shadow:3px 3px 0 var(--ink)}
+:root[data-theme="journal"] .grade{border:1.5px solid var(--ink)}
+:root[data-theme="journal"] :is(.chip,.tog,.goalchip,.btn,.seg,.input){border-radius:6px}
+:root[data-theme="journal"] .btn:not(.ghost):not(.danger){background:#C4524B;border-color:#C4524B;color:#fff}
+:root[data-theme="journal"] .btn:not(.ghost):not(.danger):hover:not(:disabled){background:#A8433D;border-color:#A8433D}
 :root[data-theme="journal"] .tabchip{border-radius:10px 10px 2px 2px}
-:root[data-theme="journal"] .rec,:root[data-theme="journal"] .goalchip{border-style:dashed}
+:root[data-theme="journal"] .goalchip{border-style:dashed}
+/* 練習紀錄: a daily log, the date written in the margin */
+:root[data-theme="journal"] .day{display:grid;grid-template-columns:112px minmax(0,1fr);border-top:1.5px solid var(--ink)}
+:root[data-theme="journal"] .day+.day{margin-top:16px}
+:root[data-theme="journal"] .day>.rec{grid-column:2}
+:root[data-theme="journal"] .day>.rec:last-child{border-bottom:0}
+:root[data-theme="journal"] .dayhead{grid-row:1/span 60;align-self:start;position:sticky;top:12px;flex-direction:column;align-items:flex-start;gap:0;padding:10px 0 12px 4px;border:0;font-weight:400;color:var(--ink-2)}
+:root[data-theme="journal"] .dayhead::before{content:attr(data-d);font:700 52px/1 "Caveat",cursive;color:#C4524B}
+:root[data-theme="journal"] .dayhead::after{content:attr(data-m);order:1;font-size:13px}
+:root[data-theme="journal"] .dayhead .daymin{order:2;margin:0;font-size:13px}
+:root[data-theme="journal"] .dh-full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root[data-theme="journal"] .rec>summary{grid-template-columns:84px minmax(0,1fr) auto auto;padding:12px 8px;border-radius:0}
+:root[data-theme="journal"] .rec .tabchip{display:block;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:5px 6px}
+:root[data-theme="journal"] .rec .body{padding-left:106px}
+:root[data-theme="journal"] .rec .t1{font-size:16px}
+:root[data-theme="journal"] .rec .acc{font-size:28px;line-height:1}
+:root[data-theme="journal"] .rec .acc small{font-family:var(--font);margin-top:4px}
+:root[data-theme="journal"] .tabchip{border:0;border-radius:2px;background:color-mix(in srgb,var(--c) 20%,var(--paper))}
+:root[data-theme="journal"] .notes{border-radius:2px;border-width:0 0 0 3px;border-color:var(--hl)}
+:root[data-theme="journal"] .errtag{border-radius:3px}
+/* 統計: figures in pen */
+:root[data-theme="journal"] .pred{overflow:visible}
+:root[data-theme="journal"] .pred strong{font-size:36px}
+:root[data-theme="journal"] .pred .sum strong{font-size:58px;line-height:1;color:#C4524B}
+:root[data-theme="journal"] .pred .gap{border-radius:3px}
+:root[data-theme="journal"] .kv{border-width:0 0 1px}
+:root[data-theme="journal"] .kv b{font:700 38px/1.1 "Caveat",cursive}
+:root[data-theme="journal"] .kv div:first-child{padding-left:4px}
+/* 設定: index dividers, the heading is the tab */
+:root[data-theme="journal"] body[data-route="settings"] .panel{--tab:#F2C3B7;position:relative;margin-top:36px;scroll-margin-top:56px;border-radius:0 6px 6px 6px}
+:root[data-theme="journal"] body[data-route="settings"] .panel+.panel{margin-top:60px}
+:root[data-theme="journal"] body[data-route="settings"] .panel h3{position:absolute;left:-1px;bottom:100%;margin:0;padding:6px 18px 5px 16px;background:var(--tab);border-radius:6px 12px 0 0;font-size:15px;line-height:1.5}
+:root[data-theme="journal"] body[data-route="settings"] .panel{border-top:3px solid var(--tab)}
+:root[data-theme="journal"] body[data-route="settings"] .panel-h{justify-content:flex-end}
+:root[data-theme="journal"] body[data-route="settings"] #layout{--tab:#F5DA94}
+:root[data-theme="journal"] body[data-route="settings"] #options{--tab:#C9D9BC}
+:root[data-theme="journal"] body[data-route="settings"] #sync{--tab:#BFD4E2}
+:root[data-theme="journal"] body[data-route="settings"] #sync+.panel{--tab:#DCCCE0}
+:root[data-theme="journal"] body[data-route="settings"] .danger-zone{--tab:#EBA79C}
+:root[data-theme="journal"] .modecard span{border-radius:6px}
+:root[data-theme="journal"] .modecard b{align-self:flex-start;background:linear-gradient(var(--hl),var(--hl)) 0 80%/0 45% no-repeat;transition:background-size .35s var(--ease)}
+:root[data-theme="journal"] .modecard input:checked+span{background:var(--paper);box-shadow:none}
+:root[data-theme="journal"] .modecard input:checked+span b{background-size:100% 45%}
+:root[data-theme="journal"] :is(.toggle input,#autoIn){appearance:none;flex:none;display:grid;place-items:center;width:20px;height:20px;margin:1px 0 0;border:1.5px solid var(--ink-2);border-radius:4px;background:var(--paper);cursor:pointer}
+:root[data-theme="journal"] :is(.toggle input,#autoIn)::before{content:"";width:22px;height:22px;margin:-6px 0 0 5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4524B' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13.5c2 1.500 3.500 3.500 5 6C12 13 15.500 8 21 4'/%3E%3C/svg%3E") center/contain no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .28s var(--ease)}
+:root[data-theme="journal"] :is(.toggle input,#autoIn):checked::before{clip-path:inset(0)}
+/* motion: things get drawn once, then stay still */
+@media (prefers-reduced-motion:no-preference){
+  :root[data-theme="journal"] .view:not(.still) .vhead h1{animation:jMark .55s .12s var(--ease) backwards}
+  :root[data-theme="journal"] .view:not(.still) .pred::before{animation:jTape .35s .2s var(--ease) backwards}
+  :root[data-theme="journal"] .view:not(.still)>section:not(.seen) :is(.track i,.cap i,.week div,.chart polyline,.chart :is(circle,rect,polygon)){opacity:0}
+  :root[data-theme="journal"] .seen :is(.track i,.cap i){animation:jStroke .6s var(--ease) backwards}
+  :root[data-theme="journal"] .seen .bar:nth-child(2n) .track i{animation-delay:.06s}
+  :root[data-theme="journal"] .seen .bar:nth-child(3n) .track i{animation-delay:.12s}
+  :root[data-theme="journal"] .seen .week div{transform-origin:bottom;animation:jGrow .45s var(--ease) backwards}
+  :root[data-theme="journal"] .seen .week div:nth-child(n+5){animation-delay:.06s}
+  :root[data-theme="journal"] .seen .week div:nth-child(n+10){animation-delay:.12s}
+  :root[data-theme="journal"] .seen .chart polyline{stroke-dasharray:1;animation:jDraw .9s var(--ease) backwards}
+  :root[data-theme="journal"] .seen .chart :is(circle,rect){animation:jFade .3s .5s backwards}
+  :root[data-theme="journal"] .seen .chart polygon{animation:jBand .5s .4s backwards}
+  :root[data-theme="journal"] .view:not(.still) .day{animation:jRise .32s var(--ease) backwards}
+  :root[data-theme="journal"] .view:not(.still) .day:nth-of-type(2n){animation-delay:.05s}
+  :root[data-theme="journal"] .rec .tabchip{transition:transform .18s var(--ease)}
+  :root[data-theme="journal"] .rec>summary:hover .tabchip{transform:translateX(3px)}
+}
+@keyframes jMark{from{background-size:0 34%}}
+@keyframes jTape{from{opacity:0;transform:translateY(-8px) rotate(4deg)}}
+@keyframes jStroke{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes jGrow{from{transform:scaleY(0)}}
+@keyframes jDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes jFade{from{opacity:0}}
+@keyframes jBand{from{opacity:0}}
+@keyframes jRise{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:760px){
+  :root[data-theme="journal"] .day{display:block}
+  :root[data-theme="journal"] .dayhead{position:static;flex-direction:row;align-items:baseline;gap:8px;padding:8px 4px 4px}
+  :root[data-theme="journal"] .dayhead::before{font-size:38px}
+  :root[data-theme="journal"] .dayhead .daymin{margin-left:auto}
+  :root[data-theme="journal"] .rec>summary{grid-template-columns:60px minmax(0,1fr) auto;gap:10px;padding:12px 4px}
+  :root[data-theme="journal"] .rec>summary .tabchip{grid-column:1;justify-self:stretch}
+  :root[data-theme="journal"] body[data-route="settings"] .panel{scroll-margin-top:108px}
+  :root[data-theme="journal"] .rec .body{padding-left:4px}
+}
 
 /* ---------- 筆記風：橫線筆記本、標籤貼紙側欄、鋼筆數字 ---------- */
 :root[data-theme="note"]{
@@ -743,7 +823,7 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="journal"] .aside-card{margin-top:10px}
 :root[data-theme="journal"] .aside-card h3{display:inline-block;font-size:17px;letter-spacing:.04em;color:var(--ink);background:linear-gradient(transparent 55%,var(--hl) 55% 92%,transparent 92%);padding:0 4px}
 :root[data-theme="journal"] .toc-l a{font-size:15px;border-radius:12px}
-:root[data-theme="journal"] .toc-l a span{flex:none;display:inline-grid;place-items:center;width:28px;height:26px;border:2px solid var(--ink);border-radius:52% 48% 55% 45%/50% 56% 44% 50%;font:700 16px "Caveat",cursive;color:#D2654F;background:#fff}
+:root[data-theme="journal"] .toc-l a span{flex:none;display:inline-grid;place-items:center;width:28px;height:26px;border:2px solid var(--ink);border-radius:52% 48% 55% 45%/50% 56% 44% 50%;font:700 16px "Caveat",cursive;color:#C4524B;background:#fff}
 :root[data-theme="journal"] .toc-l a:nth-child(4n+2) span{background:#FFF1A8}
 :root[data-theme="journal"] .toc-l a:nth-child(4n+3) span{background:#CDEFE0}
 :root[data-theme="journal"] .toc-l a:nth-child(4n) span{background:#FFD6E0}
@@ -845,15 +925,15 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="journal"] .tm[data-mode="up"]{--tmc:#B8503D}
 :root[data-theme="journal"] .tm-track{stroke:var(--dash);stroke-width:5;stroke-dasharray:2 9}
 :root[data-theme="journal"] .tm-arc{stroke-width:15;opacity:.92}
-:root[data-theme="journal"] .tm-time{font-family:"Caveat","LXGW WenKai TC",cursive;font-size:clamp(66px,17vw,96px);letter-spacing:0;color:#D2654F;transform:rotate(-3deg)}
+:root[data-theme="journal"] .tm-time{font-family:"Caveat","LXGW WenKai TC",cursive;font-size:clamp(66px,17vw,96px);letter-spacing:0;color:#C4524B;transform:rotate(-3deg)}
 :root[data-theme="journal"] .tm-phase{font-size:15px;letter-spacing:.02em;background:linear-gradient(transparent 55%,var(--hl) 55% 92%,transparent 92%);padding:0 4px}
 :root[data-theme="journal"] .tm-face::before{content:"";position:absolute;z-index:1;top:2%;right:0;width:62px;height:62px;transform:rotate(12deg);pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 12c9 0 15 6 15 13s-7 11-15 11S5 32 5 25s6-13 15-13z' fill='%23F2675A' stroke='%234A3530' stroke-width='1.6'/%3E%3Cpath d='M20 13l-5-5 5 2 2-5 1 6 6-1-5 4z' fill='%2386C48E' stroke='%234A3530' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M11 22c1-3 3-4 5-5' stroke='%23fff' stroke-width='2' stroke-linecap='round' fill='none' opacity='.75'/%3E%3C/svg%3E") center/contain no-repeat}
-:root[data-theme="journal"] .tm-modes>button[aria-pressed="true"]{background:#E9806B;color:#fff}
+:root[data-theme="journal"] .tm-modes>button[aria-pressed="true"]{background:#C4524B;color:#fff}
 :root[data-theme="journal"] .todo-l{position:relative;border:0;padding:18px 18px 10px;background:repeating-linear-gradient(transparent 0 45px,#EAD47A 45px 46px) 0 18px/100% 100% no-repeat,#FFF1A8;border-radius:2px 2px 26px 2px;box-shadow:0 1px 0 #0000000d,4px 10px 16px -10px #8C4A3A90;transform:rotate(-.5deg)}
 :root[data-theme="journal"] .todo-l::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;transform:rotate(2deg);opacity:.85;background:var(--tape2);clip-path:polygon(3% 0,97% 6%,100% 30%,96% 52%,100% 76%,97% 100%,2% 94%,0 70%,4% 48%,0 24%)}
 :root[data-theme="journal"] .todo-l li{border:0;min-height:46px;padding:10px 2px}
-:root[data-theme="journal"] .todo-c .box{border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;background:#fff}
+:root[data-theme="journal"] .todo-c .box{border:2px solid var(--ink);border-radius:8px;background:#fff}
 :root[data-theme="journal"] .todo-c input:checked+.box{background:#F08A6B;border-color:var(--ink)}
 :root[data-theme="journal"] .todo-t{font-size:16px}
 :root[data-theme="journal"] .todo-l li.done .todo-t{color:var(--ink-3);text-decoration:line-through wavy #E2506B 1.5px}
@@ -995,14 +1075,14 @@ body.sheetmode main{margin:0 auto;max-width:1120px}
 :root[data-theme="test"] .scard strong{font-family:"Caveat",cursive;color:var(--red);font-size:36px;transform:rotate(-4deg);transform-origin:left}
 :root[data-theme="test"] .sheet-bar{border-radius:0;border:1.5px solid var(--ink)}
 /* 手帳風: taped sheet, crayon bubbles */
-:root[data-theme="journal"] .sheet{position:relative;border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:4px 5px 0 var(--rule);padding:22px 22px}
+:root[data-theme="journal"] .sheet{position:relative;border:2px solid var(--ink);border-radius:8px;box-shadow:0 10px 20px -18px var(--shadow);padding:22px 22px}
 :root[data-theme="journal"] .sheet::before{content:"";position:absolute;top:-12px;left:40px;width:110px;height:24px;transform:rotate(-3deg);opacity:.85;background:var(--tape1);clip-path:polygon(3% 0,97% 6%,100% 30%,96% 52%,100% 76%,97% 100%,2% 94%,0 70%,4% 48%,0 24%)}
-:root[data-theme="journal"] .sheet-sec h2{background:#E9806B;border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+:root[data-theme="journal"] .sheet-sec h2{background:#C4524B;border-radius:8px}
 :root[data-theme="journal"] .sheet-part h3{border-bottom:2px dashed var(--ink)}
 :root[data-theme="journal"] .bub{border:2px solid var(--ink);border-radius:52% 48% 55% 45%/50% 56% 44% 50%;color:var(--ink-3)}
-:root[data-theme="journal"] .bub.on{background:repeating-linear-gradient(-55deg,#F08A6B 0 3px,#E2506B 3px 5px);border-color:var(--ink);color:#fff}
-:root[data-theme="journal"] .sheet-bar,:root[data-theme="journal"] .scard{border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
-:root[data-theme="journal"] .scard strong{font-family:"Caveat",cursive;color:#D2654F;font-size:36px}
+:root[data-theme="journal"] .bub.on{background:#C4524B;border-color:var(--ink);color:#fff}
+:root[data-theme="journal"] .sheet-bar,:root[data-theme="journal"] .scard{border:2px solid var(--ink);border-radius:8px}
+:root[data-theme="journal"] .scard strong{font-family:"Caveat",cursive;color:#C4524B;font-size:36px}
 /* 筆記風: pen-blue bubbles, headings written by hand */
 :root[data-theme="note"] .sheet{border-color:#D6DCE8;border-radius:6px;box-shadow:2px 3px 0 #E6E9F0}
 :root[data-theme="note"] .sheet-sec h2{background:var(--pen)}
@@ -1051,7 +1131,7 @@ body.sheetmode main{margin:0 auto;max-width:1120px}
 .sw i:nth-child(3){left:15px;right:12px;top:15px;height:3px;border-radius:2px}
 .sw-index{background:#F6F7F4}.sw-index i:nth-child(1){background:#1B2540}.sw-index i:nth-child(2){background:#2F6FDB}.sw-index i:nth-child(3){background:#C9CED8}
 .sw-paper{background:#F3EEE4}.sw-paper i:nth-child(1){background:#3A2F26}.sw-paper i:nth-child(2){background:#B5764A}.sw-paper i:nth-child(3){background:#D9CFBF}
-.sw-journal{background:#FFF0E6 radial-gradient(#F0C2AE 1px,transparent 1.2px) 0 0/6px 6px}.sw-journal i:nth-child(1){background:#E9806B}.sw-journal i:nth-child(2){background:#FFF1A8;height:12px;top:5px;right:8px;transform:rotate(-6deg);box-shadow:1px 2px 2px #0002}.sw-journal i:nth-child(3){background:repeating-linear-gradient(45deg,#FF9F8A 0 3px,#FFC2B3 3px 6px);height:5px;top:2px;left:20px;right:12px}
+.sw-journal{background:#FCF7F2}.sw-journal i:nth-child(1){background:#C4524B}.sw-journal i:nth-child(2){background:#FFF1A8;height:12px;top:5px;right:8px;transform:rotate(-6deg);box-shadow:1px 2px 2px #0002}.sw-journal i:nth-child(3){background:repeating-linear-gradient(45deg,#FF9F8A 0 3px,#FFC2B3 3px 6px);height:5px;top:2px;left:20px;right:12px}
 .sw-note{background:repeating-linear-gradient(transparent 0 6px,#DCE5F5 6px 7px) #fff}.sw-note i:nth-child(1){background:#E7E3DA;border-right:1px solid #D4CEC1}.sw-note i:nth-child(2){background:#FFE58A;left:2px;right:auto;width:8px;top:9px;height:5px;border-radius:1px}.sw-note i:nth-child(3){background:#1F3A93;height:2px;top:17px}
 .sw-test{background:#fff}.sw-test i:nth-child(1){background:#1A1A1A}.sw-test i:nth-child(2){left:16px;right:auto;width:16px;height:12px;top:5px;border:2px solid #D0202E;border-radius:50%;background:none}.sw-test i:nth-child(3){left:15px;right:auto;width:9px;height:5px;top:21px;border-radius:50%;background:#111}
 .sw-dark{background:#1D1C19}.sw-dark i:nth-child(1){background:#0E0D0C}.sw-dark i:nth-child(2){background:#EDB441}.sw-dark i:nth-child(3){background:#45413B}
@@ -1499,7 +1579,7 @@ function render(keepScroll){
   if(route.name!=="settings") optSel = null;
   renderNav(); renderThumbs();
   const m = $("#main");
-  document.body.classList.toggle("sheetmode", route.name==="sheet");
+  document.body.classList.toggle("sheetmode", route.name==="sheet"); document.body.dataset.route = route.name;
   const fn = {sheet:vSheet, today:vToday, focus:vFocus, records:vRecords, stats:vStats, review:vReview, words:vWords, settings:vSettings, help:vHelp}[route.name];
   m.innerHTML = `<div class="view${keepScroll?" still":""}">${route.name==="help"||route.name==="sheet"?"":sampleBanner()}${fn()}</div>`;
   after[route.name]?.();
@@ -1688,7 +1768,8 @@ function vRecords(){
   let html = "", last = "";
   const dayMin = {}; for(const r of list) dayMin[r.date] = (dayMin[r.date]||0) + (+r.min||0); // follows the filters, like the rows below it
   const hm = m => m<60 ? `<b>${m}</b> 分鐘` : `<b>${Math.floor(m/60)}</b> 小時${m%60?` <b>${m%60}</b> 分`:""}`;
-  for(const r of list){ if(r.date!==last){ html += `<div class="dayhead">${fmtDate(r.date)}${dayMin[r.date]?`<span class="daymin">共 ${hm(dayMin[r.date])}</span>`:""}</div>`; last=r.date; } html += recRow(r); }
+  for(const r of list){ if(r.date!==last){ html += `${last?"</div>":""}<div class="day"><div class="dayhead" data-d="${parseD(r.date).getDate()}" data-m="${parseD(r.date).getMonth()+1} 月・${fmtDate(r.date).split("・")[1]}"><span class="dh-full">${fmtDate(r.date)}</span>${dayMin[r.date]?`<span class="daymin">共 ${hm(dayMin[r.date])}</span>`:""}</div>`; last=r.date; } html += recRow(r); }
+  if(last) html += "</div>";
   /* only types that have records, grouped like the record form: a chosen category by skill; "all" groups the types already used by category */
   const used = [...new Set(RV().filter(r=>!fc||r.cat===fc).map(r=>r.type).filter(Boolean))];
   const typeGroupsF = fc ? typeGroups(fc).map(([g,a])=>[g, a.filter(t=>used.includes(t))]) : [...new Set(RV().map(r=>r.cat))].map(c => [c, [...new Set(RV().filter(r=>r.cat===c).map(r=>r.type).filter(Boolean))]]);
@@ -1742,7 +1823,8 @@ function vStats(){
   main += `<section><h2 class="sec">題型練習次數<span class="aside muted">${esc(statCat)}・全部紀錄</span></h2>${countTable(recs)}</section>`;
   return head + main;
 }
-after.stats = () => { $("#statCat")?.addEventListener("change", e => { statCat = e.target.value; statErrPart = 0; rerender(); }); $$("[data-errpart]").forEach(b=>b.addEventListener("click",()=>{ statErrPart=+b.dataset.errpart; rerender(); })); };
+const seenIO = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("seen"); seenIO.unobserve(e.target); } }), {threshold:.15}); /* charts draw themselves when scrolled to (journal theme) */
+after.stats = () => { $$(".view:not(.still)>section").forEach(x=>seenIO.observe(x)); $("#statCat")?.addEventListener("change", e => { statCat = e.target.value; statErrPart = 0; rerender(); }); $$("[data-errpart]").forEach(b=>b.addEventListener("click",()=>{ statErrPart=+b.dataset.errpart; rerender(); })); };
 function barRow(label, a, c, extra, href){
   const lab = href ? `<a class="lab" href="${href}" style="color:inherit;text-decoration:none">${label}</a>` : `<span class="lab">${label}</span>`;
   return `<div class="bar">${lab}<div class="track"><i style="--c:${c};width:${a==null?0:a*100}%"></i><span class="tgt" style="left:85%"></span></div><span class="v">${a==null?'<span class="muted">–</span>':pct(a)}</span><span class="w">${extra}</span></div>`;
@@ -1802,7 +1884,7 @@ function trendChart(){
   if(!pts.some(x=>x.p.L||x.p.R) && !mocks.length) return `<p class="muted">累積幾週紀錄後會畫出走勢。</p>`;
   const x = d => pl + (W-pl-pr) * (1 - diffDays(t,d)/63);
   const y = v => pt + (H-pt-pb) * (1 - v/495);
-  const line = (k,c) => { const seg = pts.filter(q=>q.p[k]).map(q=>`${x(q.d).toFixed(1)},${y(q.p[k].mid).toFixed(1)}`); if(!seg.length) return ""; return `<polyline points="${seg.join(" ")}" fill="none" stroke="${c}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>` + pts.filter(q=>q.p[k]).map(q=>`<circle cx="${x(q.d)}" cy="${y(q.p[k].mid)}" r="3" fill="${c}"><title>${fmtShort(q.d)} ${k==="L"?"聽力":"閱讀"}估計 ${round5(q.p[k].mid)}</title></circle>`).join(""); };
+  const line = (k,c) => { const seg = pts.filter(q=>q.p[k]).map(q=>`${x(q.d).toFixed(1)},${y(q.p[k].mid).toFixed(1)}`); if(!seg.length) return ""; return `<polyline pathLength="1" points="${seg.join(" ")}" fill="none" stroke="${c}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>` + pts.filter(q=>q.p[k]).map(q=>`<circle cx="${x(q.d)}" cy="${y(q.p[k].mid)}" r="3" fill="${c}"><title>${fmtShort(q.d)} ${k==="L"?"聽力":"閱讀"}估計 ${round5(q.p[k].mid)}</title></circle>`).join(""); };
   const band = (k,c) => { const ps = pts.filter(q=>q.p[k]); if(ps.length<2) return ""; return `<polygon points="${ps.map(q=>`${x(q.d)},${y(q.p[k].hi)}`).join(" ")} ${ps.slice().reverse().map(q=>`${x(q.d)},${y(q.p[k].lo)}`).join(" ")}" fill="${c}" opacity=".1"/>`; };
   const grid = [0,100,200,300,400,495].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--rule-soft)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("");
   const tgt = (+goalOf("多益").target||850)/2;
@@ -1891,7 +1973,7 @@ function tmFinish(){
   tmSave(); chime(); renderNav(); if(route.name==="focus" && !$("dialog[open]")) rerender();
 }
 function tmTick(){
-  if(route.name==="sheet"){ const c = $("[data-sheetclock]"); if(c && sh) c.textContent = clockText((sh.end||Date.now()) - sh.start, true); return; }
+  if(route.name==="sheet"){ const c = $("[data-sheetclock]"); if(c && sh) c.textContent = clockText(sheetMs(), true); return; }
   if(tm.run && tm.mode!=="up" && tmElapsed() >= tmDur()) return tmFinish();
   const txt = tmClock();
   $$("[data-tmclock]").forEach(e=>{ e.textContent = txt; if(e.classList.contains("tm-time")) e.dataset.long = txt.length > 5; });
@@ -1968,14 +2050,15 @@ function sheetPicker(){
     <button class="btn ghost sm x" type="button" popovertarget="sheetPick" popovertargetaction="hide" aria-label="關閉">${icon("x")}</button></div>`;
 }
 let sh = null;
+const sheetMs = () => (sh.end || sh.pause || Date.now()) - sh.start; /* pause: when the clock was paused, 0 while running */
 /* undo steps for the open sheet: answers and key only, kept in memory until the tab closes */
 let shHist = null;
 const sheetSnap = () => JSON.stringify([sh.ans, sh.key]);
 function sheetStep(from, to){
   const st = shHist[from].pop(); if(!st) return toast(from==="undo" ? "沒有可以回到的上一步" : "沒有下一步");
   const was = [sh.ans, sh.key];
-  shHist[to].push({s:shHist.cur, clock:st.clock && [sh.start, sh.end]});
-  [sh.ans, sh.key] = JSON.parse(st.s); shHist.cur = st.s; if(st.clock) [sh.start, sh.end] = st.clock;
+  shHist[to].push({s:shHist.cur, clock:st.clock && [sh.start, sh.end, sh.pause]});
+  [sh.ans, sh.key] = JSON.parse(st.s); shHist.cur = st.s; if(st.clock) [sh.start, sh.end, sh.pause] = st.clock;
   sh.saved = false; sheetStore();
   sheetMoveTo(sheetQs().findIndex(q => was[0][q.n]!==sh.ans[q.n] || was[1][q.n]!==sh.key[q.n]));
 }
@@ -2013,7 +2096,7 @@ function vSheet(){
   return `<header class="vhead sheet-head"><div><h1>多益模擬答案卷</h1><p>${full?"完整模擬・200 題":sh.parts.map(p=>`Part ${p}`).join("、")+`・${N} 題`}</p></div>
     <div class="sheet-meta"><span>日期 <b>${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</b></span><span class="print-only">姓名＿＿＿＿＿＿</span><span>得分 <b>${totAll?`${okAll} / ${totAll}`:"＿＿＿＿"}</b></span></div></header>
   <div class="sheet-bar">
-    <span class="sb-time" title="作答時間">${icon("timer")}<b data-sheetclock>${clockText((sh.end||Date.now())-sh.start, true)}</b>${sh.end?`<small>已交卷</small>`:""}</span>
+    <span class="sb-time" title="作答時間">${icon("timer")}<b data-sheetclock>${clockText(sheetMs(), true)}</b>${sh.end?`<small>已交卷</small>`:`<button class="btn ghost sm" type="button" data-act="sheetPause">${icon(sh.pause?"play":"pause")}${sh.pause?"繼續計時":"暫停"}</button>${sh.pause?`<small>已暫停</small>`:""}`}</span>
     <span class="sb-count">已作答 <b>${answered}</b> / ${N}${keyed?`・答案 ${keyed} / ${N}`:""}</span>
     <span class="sb-btns">
       ${histBtns(shHist)}
@@ -2045,7 +2128,7 @@ document.addEventListener("keydown", e => {
 });
 async function sheetRecord(){
   await pullLocal(true);
-  const res = sheetResult().filter(r=>r.total), all = res.reduce((a,r)=>a+r.total,0), mins = Math.max(1, Math.round(((sh.end||Date.now()) - sh.start)/60000)), now = Date.now();
+  const res = sheetResult().filter(r=>r.total), all = res.reduce((a,r)=>a+r.total,0), mins = Math.max(1, Math.round(sheetMs()/60000)), now = Date.now();
   res.forEach((r,i)=>db.records.push({id:uid(), c:now+i, u:now, date:today(), cat:"多益", type:flatTypes("多益").find(t=>partOf(t)===r.p) || `Part ${r.p}`, source:"模擬答案卷",
     min:Math.max(1, Math.round(mins*r.total/all)), total:r.total, wrong:r.wrong, score:null, errs:[], note:r.wrongNs.length?`錯題：${r.wrongNs.join("、")}`:"全對", files:[]}));
   sh.saved = true; sheetStore(); await save(); toast(`已新增 ${res.length} 筆練習紀錄，可以到練習紀錄補上錯因`, 4500); rerender();
@@ -2329,11 +2412,12 @@ document.addEventListener("click", async e => {
   else if(a==="sheetOpen"){ const parts = $$("[data-sp]:checked").map(x=>x.dataset.sp); if(!parts.length) return;
     const url = location.pathname + location.search + `#sheet?p=${parts.join(",")}&id=${uid()}`; $("#sheetPick")?.hidePopover?.();
     if(!window.open(url, "_blank")) location.href = url; }
-  else if(a==="sheetSubmit"){ sh.end = Date.now(); sheetStore(); rerender(); toast("已交卷，按「對答案」輸入正確答案"); }
+  else if(a==="sheetPause"){ if(sh.pause){ sh.start += Date.now() - sh.pause; sh.pause = 0; } else sh.pause = Date.now(); sheetStore(); rerender(); $("[data-act=sheetPause]")?.focus(); }
+  else if(a==="sheetSubmit"){ sh.end = sh.pause || Date.now(); sh.pause = 0; sheetStore(); rerender(); toast("已交卷，按「對答案」輸入正確答案"); }
   else if(a==="sheetResume"){ sh.start += Date.now() - sh.end; sh.end = 0; sheetStore(); rerender(); }
-  else if(a==="sheetKeyMode"){ sh.mode = sh.mode==="key" ? "ans" : "key"; if(sh.mode==="key" && !sh.end) sh.end = Date.now(); sheetStore(); rerender(); }
+  else if(a==="sheetKeyMode"){ sh.mode = sh.mode==="key" ? "ans" : "key"; if(sh.mode==="key" && !sh.end){ sh.end = sh.pause || Date.now(); sh.pause = 0; } sheetStore(); rerender(); }
   else if(a==="sheetPrint"){ window.print(); }
-  else if(a==="sheetClear"){ const k = sh.mode==="key"; if(!confirm(k ? "清除所有輸入的正確答案？" : "清除所有畫卡和正確答案，重新計時？")) return; const clock = [sh.start, sh.end], had = sheetSnap(); if(k) sh.key = {}; else { sh.ans = {}; sh.key = {}; sh.start = Date.now(); sh.end = 0; sh.cur = 0; } sh.saved = false; sheetStore(); if(!k && had!==sheetSnap()) shHist.undo.at(-1).clock = clock; rerender(); }
+  else if(a==="sheetClear"){ const k = sh.mode==="key"; if(!confirm(k ? "清除所有輸入的正確答案？" : "清除所有畫卡和正確答案，重新計時？")) return; const clock = [sh.start, sh.end, sh.pause], had = sheetSnap(); if(k) sh.key = {}; else { sh.ans = {}; sh.key = {}; sh.start = Date.now(); sh.end = 0; sh.pause = 0; sh.cur = 0; } sh.saved = false; sheetStore(); if(!k && had!==sheetSnap()) shHist.undo.at(-1).clock = clock; rerender(); }
   else if(a==="sheetPaste"){ const qs = sheetQs(); const letters = ($("#sheetPaste").value.toUpperCase().replace(/\d+[.)、:]?/g," ").match(/[A-D]/g) || []);
     if(!letters.length) return toast("沒有找到 A–D 的答案"); letters.slice(0, qs.length).forEach((c,i)=>{ if(LETTERS.indexOf(c) < qs[i].ch) sh.key[qs[i].n] = c; }); sh.saved = false; sheetStore(); rerender();
     toast(`已套用 ${Math.min(letters.length, qs.length)} 題答案${letters.length!==qs.length?`（這張有 ${qs.length} 題）`:""}`, 4000); }
