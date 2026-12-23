@@ -34,7 +34,7 @@
   color-scheme:dark;
   --page:#151412; --paper:#1D1C19; --ink:#EAE6DE; --ink-2:#BCB6AB; --ink-3:#8E887E; --rule:#34312C; --rule-soft:#272522;
   --spine:#0E0D0C; --spine-2:#2A2824; --spine-ink:#B3ADA3;
-  --brown:#C99B72; --p1:#6F9CF2; --p2:#3DBBA5; --p3:#47AFD6; --p4:#9A96F2; --p5:#EDB441; --p6:#F07F61; --p7:#C88BE8;
+  --brown:#C99B72; --rest:#77726A; --p1:#6F9CF2; --p2:#3DBBA5; --p3:#47AFD6; --p4:#9A96F2; --p5:#EDB441; --p6:#F07F61; --p7:#C88BE8;
   --ok:#6DB68F; --warn:#D3A452; --bad:#E08A7C;
   --on-ink:#151412; --btn-hover:#FFFFFF; --tint:#262421; --hover:#ffffff0a; --sel:#2B2925; --cell-hover:#232120; --dash:#45413B;
   --err-bd:#5A3A33; --err-bg:#2A1F1C; --err-ink:#E9A898; --bad-bg:#33221F; --ok-bg:#1E2C24;
@@ -279,7 +279,7 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .scale{display:grid;grid-template-columns:minmax(90px,calc(150px*var(--fs,1))) 1fr 58px max(64px,calc(70px*var(--fs,1) - 6px));gap:12px;font-size:calc(11px*var(--fs,1));color:var(--ink-3);margin-top:4px}
 .scale div{display:flex;justify-content:space-between}
 .chart{width:100%;height:auto;display:block;overflow:visible}
-.chart .axes,.chart .rng,.lg-rng{display:none}
+.chart .axes,.chart .rng,.chart .last,.lg-rng{display:none}
 .chart text{font-family:var(--font);font-size:calc(11px*var(--fs,1));fill:var(--ink-3)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:calc(13px*var(--fs,1));color:var(--ink-2);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
@@ -741,6 +741,100 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 
 @media (max-width:1100px){:root[data-theme="note"] .figs::after{display:none}}
 @media (max-width:760px){:root[data-theme="note"] .wtotal:has(>strong)::after{display:none}}
+/* 筆記風 score trend: a taped-in piece of graph paper, highlighter for the range, pen for the line */
+:root[data-theme="note"] .chartbox{position:relative;padding:22px 18px 12px;background:#fff;border:1px solid #D6DCE8;box-shadow:2px 3px 0 #E6E9F0,0 10px 16px -12px #1F243355;margin:14px 0 14px}
+:root[data-theme="note"] .chartbox::before,:root[data-theme="note"] .chartbox::after{content:"";position:absolute;top:-11px;width:92px;height:24px;background:repeating-linear-gradient(90deg,#FFE58A 0 8px,#FFDC66 8px 16px);opacity:.9}
+:root[data-theme="note"] .chartbox::before{left:26px;transform:rotate(-4deg)}
+:root[data-theme="note"] .chartbox::after{right:26px;transform:rotate(3deg);background:repeating-linear-gradient(90deg,#BFE3D4 0 8px,#A9D8C5 8px 16px)}
+:root[data-theme="note"] .chart .axes{display:inline}
+:root[data-theme="note"] .chart :is(.gl,polygon){display:none}
+:root[data-theme="note"] .chart .sq{fill:none;stroke:#DCE5F5;stroke-width:.7}
+:root[data-theme="note"] .chart .ax{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="note"] .chart .tgt{stroke:#C8324B!important;opacity:1;stroke-width:1.4}
+:root[data-theme="note"] .chart .tgt-t{fill:#C8324B;font:700 13px var(--hand)}
+:root[data-theme="note"] .chart .rng{display:inline;fill:none;stroke-width:13;opacity:.75}
+:root[data-theme="note"] .chart .serL{transform:translateX(-8px)}
+:root[data-theme="note"] .chart .serR{transform:translateX(8px)}
+:root[data-theme="note"] .chart .cap{display:none}
+:root[data-theme="note"] .chart .serL polyline{stroke:var(--p1)}
+:root[data-theme="note"] .chart .serL circle{fill:var(--p1)}
+:root[data-theme="note"] .chart .serL .rng{stroke:#BFD4FF}
+:root[data-theme="note"] .chart .serR .rng{stroke:#FFC9C2}
+:root[data-theme="note"] .chart polyline{stroke-width:2.4}
+:root[data-theme="note"] .chart circle{r:4px}
+:root[data-theme="note"] .chart .last{display:inline;font:700 16px var(--hand);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+/* 筆記風 settings: loose-leaf sheets, sticky-note modes, blanks to write on, ticked boxes */
+:root[data-theme="note"] body[data-route="settings"] .panel{position:relative;border:1px solid #D6DCE8;border-radius:4px 10px 10px 4px;padding:22px 24px 24px 64px;background:radial-gradient(circle at 20px 34px,var(--page) 6px,#C9D0DE 6.5px 7.5px,transparent 8px) 0 0/40px 68px repeat-y,linear-gradient(90deg,transparent 44px,#F3A6A6 44px 45.5px,transparent 45.5px),#fff;box-shadow:2px 3px 0 #E6E9F0,0 10px 16px -12px #1F243355}
+:root[data-theme="note"] body[data-route="settings"] .panel+.panel{margin-top:22px}
+:root[data-theme="note"] body[data-route="settings"] .panel h3{width:fit-content;font-size:calc(19px*var(--fs,1));padding:0 6px;margin:0 0 8px -6px;background:linear-gradient(transparent 58%,#FFE58A 58% 94%,transparent 94%)}
+:root[data-theme="note"] body[data-route="settings"] .panel-h h3{margin-bottom:0}
+:root[data-theme="note"] body[data-route="settings"] .panel-h{margin-bottom:8px}
+:root[data-theme="note"] .modes{gap:14px 16px;padding:6px 0 4px}
+:root[data-theme="note"] .modecard span{position:relative;border:0;border-radius:2px;padding:14px 16px 16px;background:var(--memo);box-shadow:0 8px 10px -8px #1F243366;clip-path:none}
+:root[data-theme="note"] .modecard:nth-child(1){--memo:#FFF0A6}
+:root[data-theme="note"] .modecard:nth-child(2){--memo:#D6E6FF}
+:root[data-theme="note"] .modecard:nth-child(3){--memo:#FFD9DC}
+:root[data-theme="note"] .modecard:nth-child(4){--memo:#D3EFDF}
+:root[data-theme="note"] .modecard:nth-child(5){--memo:#E8DDF8}
+:root[data-theme="note"] .modecard:nth-child(odd) span{transform:rotate(-.8deg)}
+:root[data-theme="note"] .modecard:nth-child(even) span{transform:rotate(.7deg)}
+:root[data-theme="note"] .modecard:hover span{transform:translateY(-2px)}
+:root[data-theme="note"] .modecard small{color:var(--ink-2)}
+:root[data-theme="note"] .modecard input:checked+span{background:var(--memo);box-shadow:inset 0 0 0 2px var(--pen),0 8px 10px -8px #1F243366}
+:root[data-theme="note"] .modecard input:checked+span::after{content:"✓";position:absolute;right:12px;top:50%;transform:translateY(-52%) rotate(-6deg);font:700 40px/1 var(--hand);color:#C8324B}
+:root[data-theme="note"] body[data-route="settings"] .panel .input{border:0;border-bottom:1.5px solid var(--pen);border-radius:0;background:none;padding-left:4px;font-size:calc(18px*var(--fs,1));color:var(--pen)}
+:root[data-theme="note"] body[data-route="settings"] .panel .input:focus{box-shadow:none;background:#FFF0A64d;border-bottom-width:2.5px}
+:root[data-theme="note"] .tg-title{width:fit-content;color:var(--pen);font-size:calc(14px*var(--fs,1));margin-top:16px;border-bottom:2px solid #F3A6A6}
+:root[data-theme="note"] .toggle{border-radius:0;border-bottom:1px solid #E3EAF6;padding:9px 4px}
+:root[data-theme="note"] .toggle:last-child{border-bottom:0}
+:root[data-theme="note"] body[data-route="settings"] input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:20px;height:20px;margin-top:1px;border:1.5px solid var(--pen);border-radius:2px;background:#fff;cursor:pointer}
+:root[data-theme="note"] body[data-route="settings"] input[type=checkbox]:checked::after{content:"✓";position:absolute;left:1px;bottom:-5px;font:700 28px/1 var(--hand);color:#C8324B;transform:rotate(-6deg)}
+:root[data-theme="note"] .steps li::marker{font:700 18px var(--hand);color:#C8324B}
+:root[data-theme="note"] body[data-route="settings"] .danger-zone h3{background:none;color:#C8324B;padding:0 10px;margin-left:0;border:2px solid #C8324B;border-radius:6px 14px 8px 12px;transform:rotate(-1.2deg)}
+:root[data-theme="note"] body:is([data-route="settings"],[data-route="review"]) .btn:not(.ghost):not(.danger){background:var(--pen);border-color:var(--pen)}
+/* 筆記風 flashcards: a stack of ruled index cards on two rings */
+:root[data-theme="note"] .stage{max-width:640px}
+:root[data-theme="note"] .progress{align-items:center;font-size:calc(14px*var(--fs,1))}
+:root[data-theme="note"] .progress span:not(.track){font:700 18px var(--hand);color:var(--pen)}
+:root[data-theme="note"] .progress .track{height:12px;margin:0 14px;background:#fff;border:1.5px solid var(--pen);border-radius:3px}
+:root[data-theme="note"] .progress .track i{background:repeating-linear-gradient(-45deg,#2E8A5C 0 4px,#92C5AB 4px 8px)}
+:root[data-theme="note"] .card3d{position:relative;margin-top:30px}
+:root[data-theme="note"] .card3d::before,:root[data-theme="note"] .card3d::after{content:"";position:absolute;z-index:3;top:-20px;width:20px;height:44px;border:3.5px solid #A8AFBD;border-radius:11px;box-shadow:inset 1px 0 0 #fff,1px 1px 0 #8B93A5;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%,50% 100%,50% 72%,0 72%)}
+:root[data-theme="note"] .card3d::before{left:64px}
+:root[data-theme="note"] .card3d::after{right:64px}
+:root[data-theme="note"] .face{border:1px solid #D6DCE8;border-radius:8px;padding:84px 34px 34px;background:radial-gradient(circle at 74px 22px,var(--page) 7px,#C9D0DE 7.5px 8.5px,transparent 9px),radial-gradient(circle at calc(100% - 74px) 22px,var(--page) 7px,#C9D0DE 7.5px 8.5px,transparent 9px),linear-gradient(transparent 82px,#F3A6A6 82px 84px,transparent 84px),repeating-linear-gradient(transparent 0 35px,#DCE5F5 35px 36px) 0 84px/100% 100% no-repeat,#fff;box-shadow:5px 6px 0 -1px #fff,5px 6px 0 0 #D6DCE8,10px 12px 0 -1px #fff,10px 12px 0 0 #D6DCE8,0 26px 26px -18px #1F243355}
+:root[data-theme="note"] .face.front::before{content:"No. " attr(data-q);position:absolute;left:34px;top:46px;font:700 22px/1 var(--hand);color:#C8324B}
+:root[data-theme="note"] .face .w{font-family:var(--hand);font-weight:700;color:var(--pen);letter-spacing:0}
+:root[data-theme="note"] .face.front .w{font-size:52px;padding:0 14px;background:linear-gradient(transparent 60%,#FFF0A6 60% 88%,transparent 88%)}
+:root[data-theme="note"] .face .hint{font-size:calc(13px*var(--fs,1));color:var(--ink-2)}
+:root[data-theme="note"] .face.back{padding-top:36px;gap:0;background-attachment:local}
+:root[data-theme="note"] .face.back .w{font-size:30px;line-height:44px}
+:root[data-theme="note"] .face.back hr{border:0;height:6px;margin:0;flex:none}
+:root[data-theme="note"] .face.back .m{width:fit-content;margin-top:4px;line-height:36px;color:#C8324B}
+:root[data-theme="note"] .face.back .u{line-height:36px;font-size:calc(17px*var(--fs,1))}
+:root[data-theme="note"] .face.back .small{line-height:36px;font-size:calc(14px*var(--fs,1))}
+:root[data-theme="note"] .showbtn{margin-top:32px}
+:root[data-theme="note"] .grades{margin-top:34px;gap:14px}
+:root[data-theme="note"] .grade{border:0;border-radius:2px;padding:12px 6px 10px;background:color-mix(in srgb,var(--c) 17%,white);box-shadow:0 8px 10px -8px #1F243366}
+:root[data-theme="note"] .grade:hover{background:color-mix(in srgb,var(--c) 26%,white);transform:translateY(-3px)}
+:root[data-theme="note"] .grade:nth-child(odd){rotate:-1.2deg}
+:root[data-theme="note"] .grade:nth-child(even){rotate:1deg}
+:root[data-theme="note"] .grade b{font-size:calc(17px*var(--fs,1));color:color-mix(in srgb,var(--c) 82%,black)}
+:root[data-theme="note"] .grade small{color:var(--ink-2)}
+:root[data-theme="note"] .grade kbd{border:1.5px solid color-mix(in srgb,var(--c) 60%,white);background:#fff;color:var(--ink-2)}
+@media (max-width:760px){
+  :root[data-theme="note"] .chartbox{padding:20px 8px 8px}
+  :root[data-theme="note"] .chart text{font-size:19px}
+  :root[data-theme="note"] .chart :is(.last,.tgt-t){font-size:21px}
+  :root[data-theme="note"] body[data-route="settings"] .panel{padding:18px 14px 20px 46px;background:radial-gradient(circle at 15px 34px,var(--page) 5px,#C9D0DE 5.5px 6.5px,transparent 7px) 0 0/30px 68px repeat-y,linear-gradient(90deg,transparent 32px,#F3A6A6 32px 33.5px,transparent 33.5px),#fff}
+  :root[data-theme="note"] .modes{gap:10px}
+  :root[data-theme="note"] .modecard span{padding:12px 10px 14px}
+  :root[data-theme="note"] .modecard input:checked+span::after{right:6px;top:18px;font-size:30px}
+  :root[data-theme="note"] .face{padding-left:22px;padding-right:22px}
+  :root[data-theme="note"] .face.front::before{left:22px}
+  :root[data-theme="note"] .face.front .w{font-size:40px}
+  :root[data-theme="note"] .grades{gap:8px}
+}
 /* ---------- 考試風：考卷、紅筆分數、劃卡 ---------- */
 :root[data-theme="test"]{
   --page:#DEDBD3; --paper:#FFFFFF; --ink:#141414; --ink-2:#333; --ink-3:#5A5A5A; --rule:#141414; --rule-soft:#D2D2CC;
@@ -778,11 +872,6 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .bar .track{align-self:stretch;height:auto;border-left:1.7px solid #222;border-radius:0;background:linear-gradient(90deg,#DCE4EA 1px,transparent 1px) 0 0/5% 100%,linear-gradient(#DCE4EA 1px,transparent 1px) 0 0/100% 18px}
 :root[data-theme="test"] .bar .track i{top:8px;bottom:8px;border:1.6px solid var(--c);border-left:0;border-radius:0;background:repeating-linear-gradient(-48deg,var(--c) 0 1.2px,transparent 1.2px 6px),#fff;filter:url(#pencil)}
 :root[data-theme="test"] .bar .track i[style*="width:0%"]{display:none}
-/* only the top three errors get a colour; the rest are plain pencil */
-:root[data-theme="test"] .bars.wide .bar .track i{--c:#333!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(1) .track i{--c:#D0202E!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(2) .track i{--c:#2F6FDB!important}
-:root[data-theme="test"] .bars.wide .bar:nth-child(3) .track i{--c:#C98A0C!important}
 :root[data-theme="test"] .bar .track .tgt{top:0;bottom:0;border-left:1.8px dashed var(--red);opacity:1}
 :root[data-theme="test"] .bar:is(:last-child,:has(+:not(.bar))) .track::after{content:"";position:absolute;left:-2px;right:-12px;bottom:-6px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M1 1.500l8 5-8 5' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") right/10px 13px no-repeat,linear-gradient(#222,#222) center/100% 1.6px no-repeat}
 :root[data-theme="test"] .scale{margin-top:9px;color:var(--ink);font-family:var(--font)}
@@ -1978,7 +2067,7 @@ function errBlock(recs){
   const chips = isT ? `<div class="chips" role="group" aria-label="依 Part 篩選">${[[0,"全部"],[8,"聽力"],[9,"閱讀"],...[1,2,3,4,5,6,7].map(p=>[p,`Part ${p}`])].map(([v,l])=>`<button class="chip" type="button" data-errpart="${v}" aria-pressed="${statErrPart===v}">${l}</button>`).join("")}</div>` : "";
   const custom = db.opts.errors.filter(e=>!DEFAULT_ERRORS.some(g=>g[1].includes(e)));
   const info = `<div class="infopop" id="errInfo" popover><h3>目前收錄的錯題類型</h3><p>新增紀錄時從這些選，也可以在紀錄表單選「＋ 自訂…」加新的；自訂的可以在設定改名或合併。</p>${[...DEFAULT_ERRORS, ...(custom.length?[["自訂", custom]]:[])].map(([g,a])=>`<h4>${esc(g)}<span class="muted" style="font-weight:400">・${a.length}</span></h4><ul>${a.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`).join("")}<button class="btn ghost sm x" type="button" popovertarget="errInfo" popovertargetaction="hide" aria-label="關閉">${icon("x")}</button></div>`;
-  return `<h2 class="sec">錯題類型排行<button class="infobtn" type="button" popovertarget="errInfo" aria-label="目前收錄的錯題類型" title="目前收錄的錯題類型">${icon("info")}</button><span class="aside muted">共 ${total} 次</span></h2>${info}${chips}${arr.length ? `<div class="bars wide">${arr.slice(0,12).map(([k,v],i)=>`<div class="bar"><a class="lab" href="#records?err=${encodeURIComponent(k)}" style="color:inherit;text-decoration:none" title="${esc(k)}">${esc(k)}</a><div class="track"><i style="--c:${i===0?"var(--bad)":"#D98B80"};width:${v/max*100}%"></i></div><span class="v">${v}</span><span class="w">${Math.round(v/total*100)}%</span></div>`).join("")}</div>${arr[0]?`<p class="note">最常犯的是「${esc(arr[0][0])}」，佔 ${Math.round(arr[0][1]/total*100)}%。點錯因可以看相關紀錄與筆記。</p>`:""}` : `<p class="muted">這個範圍還沒有標記錯題類型。新增紀錄時選擇錯因，就會出現在這裡。</p>`}`;
+  return `<h2 class="sec">錯題類型排行<button class="infobtn" type="button" popovertarget="errInfo" aria-label="目前收錄的錯題類型" title="目前收錄的錯題類型">${icon("info")}</button><span class="aside muted">共 ${total} 次</span></h2>${info}${chips}${arr.length ? `<div class="bars wide">${arr.slice(0,12).map(([k,v],i)=>`<div class="bar"><a class="lab" href="#records?err=${encodeURIComponent(k)}" style="color:inherit;text-decoration:none" title="${esc(k)}">${esc(k)}</a><div class="track"><i style="--c:${["var(--bad)","var(--p1)","var(--p5)"][i]||"var(--rest,var(--ink-2))"};width:${v/max*100}%"></i></div><span class="v">${v}</span><span class="w">${Math.round(v/total*100)}%</span></div>`).join("")}</div>${arr[0]?`<p class="note">最常犯的是「${esc(arr[0][0])}」，佔 ${Math.round(arr[0][1]/total*100)}%。點錯因可以看相關紀錄與筆記。</p>`:""}` : `<p class="muted">這個範圍還沒有標記錯題類型。新增紀錄時選擇錯因，就會出現在這裡。</p>`}`;
 }
 function streak(){ let n=0; let d=today(); const has = d => RV().some(r=>r.date===d) || (db.log[d]?.rev>0); if(!has(d)) d=addDays(d,-1); while(has(d)){ n++; d=addDays(d,-1); } return n; }
 function timeBlock(){
@@ -2002,7 +2091,7 @@ function trendChart(){
   const y = v => pt + (H-pt-pb) * (1 - v/495);
   const line = (k,c) => { const seg = pts.filter(q=>q.p[k]).map(q=>`${x(q.d).toFixed(1)},${y(q.p[k].mid).toFixed(1)}`); if(!seg.length) return ""; return `<polyline pathLength="1" points="${seg.join(" ")}" fill="none" stroke="${c}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>` + pts.filter(q=>q.p[k]).map(q=>`<circle cx="${x(q.d)}" cy="${y(q.p[k].mid)}" r="3" fill="${c}"><title>${fmtShort(q.d)} ${k==="L"?"聽力":"閱讀"}估計 ${round5(q.p[k].mid)}</title></circle>`).join(""); };
   const band = (k,c) => { const ps = pts.filter(q=>q.p[k]); if(ps.length<2) return ""; return `<polygon points="${ps.map(q=>`${x(q.d)},${y(q.p[k].hi)}`).join(" ")} ${ps.slice().reverse().map(q=>`${x(q.d)},${y(q.p[k].lo)}`).join(" ")}" fill="${c}" opacity=".1" class="band${k}"/>`; };
-  const range = k => `<path class="rng" d="${pts.filter(q=>q.p[k]).map(q=>{ const X=x(q.d), a=y(q.p[k].hi).toFixed(1), b=y(q.p[k].lo).toFixed(1); return `M${(X-4).toFixed(1)} ${a}h8m-4 0V${b}m-4 0h8`; }).join("")}"/>`;
+  const range = k => `<path class="rng" d="${pts.filter(q=>q.p[k]).map(q=>{ const X=x(q.d), a=y(q.p[k].hi).toFixed(1), b=y(q.p[k].lo).toFixed(1); return `M${X.toFixed(1)} ${a}V${b}`; }).join("")}"/><path class="rng cap" d="${pts.filter(q=>q.p[k]).map(q=>[q.p[k].hi,q.p[k].lo].map(v=>`M${(x(q.d)-4).toFixed(1)} ${y(v).toFixed(1)}h8`).join("")).join("")}"/>`;
   const grid = [0,100,200,300,400,495].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" class="gl" style="stroke:var(--rule-soft)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("");
   const tgt = (+goalOf("多益").target||850)/2;
   /* squared paper, arrowed axes and range bars: only the 考試風 theme shows these */
@@ -2010,7 +2099,9 @@ function trendChart(){
   const axes = `<g class="axes" aria-hidden="true"><path class="sq" d="${grid2}"/><path class="ax" d="M${pl} ${y0}V2M${pl-4} 8L${pl} 2L${pl+4} 8M${pl} ${y0}H${W}M${W-6} ${y0-4}L${W} ${y0}L${W-6} ${y0+4}"/><text x="${pl+8}" y="9">（分）</text></g>`;
   const xl = weeks.filter((_,i)=>i%2===1).map(d=>`<text x="${x(d)}" y="${H-6}" text-anchor="middle">${fmtShort(d)}</text>`).join("");
   const md = mocks.flatMap(r=>[r.lScore?`<rect x="${x(r.date)-4}" y="${y(r.lScore)-4}" width="8" height="8" style="fill:var(--paper)" stroke="var(--p1)" stroke-width="2"><title>${fmtShort(r.date)} 模考聽力 ${r.lScore}</title></rect>`:"", r.rScore?`<rect x="${x(r.date)-4}" y="${y(r.rScore)-4}" width="8" height="8" style="fill:var(--paper)" stroke="var(--p6)" stroke-width="2"><title>${fmtShort(r.date)} 模考閱讀 ${r.rScore}</title></rect>`:""]).join("");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="聽力與閱讀每週估計分數走勢">${axes}${grid}<line class="tgt" x1="${pl}" x2="${W-pr}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--ink)" stroke-dasharray="5 5" opacity=".5"/><text class="tgt-t" x="${pl+8}" y="${y(tgt)-6}">目標每科 ${tgt}</text>${band("L","#2F6FDB")}${band("R","#DD5A3E")}<g class="serL">${range("L")}${line("L","#2F6FDB")}</g><g class="serR">${range("R")}${line("R","#DD5A3E")}</g>${md}${xl}</svg>
+  /* handwritten latest scores, 筆記風 only: the higher one sits above its point, the lower one below */
+  const li = pts.at(-1).p, last = (k,n,c) => { if(!li[k]) return ""; const o = li[k==="L"?"R":"L"], up = !o || li[k].mid>o.mid || (li[k].mid===o.mid && k==="L"); return `<text class="last" x="${W-pr+8}" y="${(y(li[k].mid)+(up?-13:25)).toFixed(1)}" text-anchor="end" style="fill:${c}">${n} ${round5(li[k].mid)}</text>`; };
+  return `<div class="chartbox"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="聽力與閱讀每週估計分數走勢">${axes}${grid}<line class="tgt" x1="${pl}" x2="${W-pr}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--ink)" stroke-dasharray="5 5" opacity=".5"/><text class="tgt-t" x="${pl+8}" y="${y(tgt)-6}">目標每科 ${tgt}</text>${band("L","#2F6FDB")}${band("R","#DD5A3E")}<g class="serL">${range("L")}${line("L","#2F6FDB")}</g><g class="serR">${range("R")}${line("R","#DD5A3E")}</g>${md}${xl}${last("L","聽力","#2747A8")}${last("R","閱讀","#C8324B")}</svg></div>
   <div class="legend"><span><i style="--c:var(--p1)"></i>聽力估計</span><span><i style="--c:var(--p6)"></i>閱讀估計</span><span><i style="--c:transparent;border:2px solid var(--ink-3);width:9px;height:9px;border-radius:1px"></i>模考實際分數</span><span class="lg-band">色帶為估計區間</span><span class="lg-rng">上下短線之間為估計區間</span></div>`;
 }
 
