@@ -279,6 +279,7 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .scale{display:grid;grid-template-columns:minmax(90px,calc(150px*var(--fs,1))) 1fr 58px max(64px,calc(70px*var(--fs,1) - 6px));gap:12px;font-size:calc(11px*var(--fs,1));color:var(--ink-3);margin-top:4px}
 .scale div{display:flex;justify-content:space-between}
 .chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .axes{display:none}
 .chart text{font-family:var(--font);font-size:calc(11px*var(--fs,1));fill:var(--ink-3)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:calc(13px*var(--fs,1));color:var(--ink-2);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
@@ -744,7 +745,9 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   --page:#DEDBD3; --paper:#FFFFFF; --ink:#141414; --ink-2:#333; --ink-3:#5A5A5A; --rule:#141414; --rule-soft:#D2D2CC;
   --spine:#1A1A1A; --spine-2:#3A3A3A; --spine-ink:#D9D9D3; --btn-hover:#333; --tint:#F1F1EC; --hover:#1414140a; --sel:#F4F4EF;
   --cell-hover:#FAFAF6; --dash:#9A9A94; --shadow:#14141480; --hl:#FCE1E4; --toeic:#C8102E; --bad:#D0202E; --err-ink:#A50D26; --red:#D0202E;
-  --r:2px; --r-sm:2px;
+  --r:2px; --r-sm:2px; --fs:1.14;
+  /* exam-paper faces: Times for English and figures, Kai for Chinese; phones without a Kai font get the web one */
+  --font:"Times New Roman",Times,"DFKai-SB","標楷體","BiauKaiTC","BiauKai","Kaiti TC","LXGW WenKai TC","Noto Serif TC",serif;
 }
 :root[data-theme="test"] main{background:repeating-linear-gradient(to bottom,#141414 0 5px,transparent 5px 24px) left 10px top 0/9px 100% no-repeat,var(--paper);box-shadow:0 0 0 1px #C9C6BD,6px 8px 0 #C9C6BD;margin:18px 0;max-width:1160px}
 /* sidebar = the answer card: red print, one bubble per page, the open one filled in pencil */
@@ -754,7 +757,7 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   :root[data-theme="test"] .spine .brand::before{content:"答　案　卡";flex:0 0 100%;margin-bottom:8px;padding:3px 0;background:var(--red);color:#fff;font-size:13px;line-height:1.6;text-align:center}
   :root[data-theme="test"] .spine .brand-mark{display:none}
   :root[data-theme="test"] .nav{gap:0}
-  :root[data-theme="test"] .nav a{counter-increment:nav;gap:12px;padding:11px 4px;border-radius:0;border-bottom:1px solid #EFB9BE;color:var(--ink);font-family:"Noto Serif TC",Georgia,serif;font-weight:600}
+  :root[data-theme="test"] .nav a{counter-increment:nav;gap:12px;padding:11px 4px;border-radius:0;border-bottom:1px solid #EFB9BE;color:var(--ink);font-family:var(--font);font-weight:600}
   :root[data-theme="test"] .nav a .i{display:none}
   :root[data-theme="test"] .nav a::before{content:counter(nav);flex:none;display:grid;place-items:center;width:32px;height:19px;border:1.4px solid var(--red);border-radius:50%;color:var(--red);font-size:11px;line-height:1;transition:background .18s,color .18s,border-color .18s}
   :root[data-theme="test"] .nav a:hover{background:none;color:var(--ink)}
@@ -762,7 +765,7 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   :root[data-theme="test"] .nav a[aria-current="page"]{background:none;color:var(--ink);font-weight:900}
   :root[data-theme="test"] .nav a[aria-current="page"]::before{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111;color:transparent}
   :root[data-theme="test"] .nav a .count{background:none;padding:0 2px;color:var(--red);font:700 21px/1 "Caveat",cursive}
-  :root[data-theme="test"] .spine-foot::before{content:"限用 2B 鉛筆作答，修正時請擦拭乾淨。";padding:8px 2px 0;border-top:1px solid var(--red);color:var(--red);font:500 12px/1.6 "Noto Serif TC",serif}
+  :root[data-theme="test"] .spine-foot::before{content:"限用 2B 鉛筆作答，修正時請擦拭乾淨。";padding:8px 2px 0;border-top:1px solid var(--red);color:var(--red);font:500 12px/1.6 var(--font)}
   :root[data-theme="test"] .sync-pill{border:1px solid var(--dash);border-radius:0;background:#fff;color:var(--ink-2)}
   :root[data-theme="test"] .sync-pill:hover{background:var(--tint)}
 }
@@ -772,22 +775,48 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .bars>.small{margin-bottom:6px}
 :root[data-theme="test"] .bar{min-height:36px}
 :root[data-theme="test"] .bar .track{align-self:stretch;height:auto;border-left:1.7px solid #222;border-radius:0;background:linear-gradient(90deg,#DCE4EA 1px,transparent 1px) 0 0/5% 100%,linear-gradient(#DCE4EA 1px,transparent 1px) 0 0/100% 18px}
-:root[data-theme="test"] .bar .track i{top:8px;bottom:8px;border:1.6px solid #333;border-left:0;border-radius:0;background:repeating-linear-gradient(-48deg,#6B6B6B 0 1px,transparent 1px 6px),#fff;filter:url(#pencil)}
+:root[data-theme="test"] .bar .track i{top:8px;bottom:8px;border:1.6px solid var(--c);border-left:0;border-radius:0;background:repeating-linear-gradient(-48deg,var(--c) 0 1.2px,transparent 1.2px 6px),#fff;filter:url(#pencil)}
 :root[data-theme="test"] .bar .track i[style*="width:0%"]{display:none}
-:root[data-theme="test"] .bars.wide .bar:first-child .track i{border-color:var(--red);background:repeating-linear-gradient(-48deg,var(--red) 0 1.2px,transparent 1.2px 5px),#fff}
+/* error bars carry one inline colour, so the twelve rows are set here */
+:root[data-theme="test"] .bars.wide .bar:nth-child(1) .track i{--c:#D0202E!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(2) .track i{--c:#2F6FDB!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(3) .track i{--c:#C98A0C!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(4) .track i{--c:#16968A!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(5) .track i{--c:#9A4FB8!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(6) .track i{--c:#DD5A3E!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(7) .track i{--c:#4554B8!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(8) .track i{--c:#5B8C2A!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(9) .track i{--c:#B8397A!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(10) .track i{--c:#0E7FA8!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(11) .track i{--c:#8A5A33!important}
+:root[data-theme="test"] .bars.wide .bar:nth-child(12) .track i{--c:#5E6672!important}
 :root[data-theme="test"] .bar .track .tgt{top:0;bottom:0;border-left:1.8px dashed var(--red);opacity:1}
 :root[data-theme="test"] .bar:is(:last-child,:has(+:not(.bar))) .track::after{content:"";position:absolute;left:-2px;right:-12px;bottom:-6px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M1 1.500l8 5-8 5' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") right/10px 13px no-repeat,linear-gradient(#222,#222) center/100% 1.6px no-repeat}
-:root[data-theme="test"] .scale{margin-top:9px;color:var(--ink);font-family:"Noto Serif TC",Georgia,serif}
+:root[data-theme="test"] .scale{margin-top:9px;color:var(--ink);font-family:var(--font)}
 :root[data-theme="test"] .scale div span{display:flex;justify-content:center;width:0;white-space:nowrap}
 :root[data-theme="test"] .bar .v{font-family:"Caveat",cursive;font-size:22px;line-height:1}
+/* score trend: plotted on the same squared paper */
+:root[data-theme="test"] .chart .axes{display:inline}
+:root[data-theme="test"] .chart .gl{display:none}
+:root[data-theme="test"] .chart .sq{fill:none;stroke:#DCE4EA;stroke-width:.7}
+:root[data-theme="test"] .chart .ax{fill:none;stroke:#222;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="test"] .chart text{fill:var(--ink)}
+:root[data-theme="test"] .chart .tgt{stroke:var(--red)!important;opacity:1}
+:root[data-theme="test"] .chart .tgt-t{fill:var(--red)}
+:root[data-theme="test"] .chart .bandL{fill:url(#hatchL);opacity:.4}
+:root[data-theme="test"] .chart .bandR{fill:url(#hatchR);opacity:.4}
+:root[data-theme="test"] .chart polyline{stroke-width:1.8}
 /* a score range is an interval on a number line */
 :root[data-theme="test"] .pred .cap{height:20px;border-radius:0;background:linear-gradient(#222,#222) 0 0/1.6px 100% no-repeat,linear-gradient(#222,#222) 100% 0/1.6px 100% no-repeat,linear-gradient(#222,#222) center/100% 1.6px no-repeat}
-:root[data-theme="test"] .pred .cap i,:root[data-theme="test"] .fig .meter i{border:1.6px solid #333;border-radius:0;background:repeating-linear-gradient(-48deg,#6B6B6B 0 1px,transparent 1px 5px),#fff;filter:url(#pencil)}
+:root[data-theme="test"] .pred .cap i,:root[data-theme="test"] .fig .meter i{border:1.6px solid var(--c,#2F6FDB);border-radius:0;background:repeating-linear-gradient(-48deg,var(--c,#2F6FDB) 0 1.2px,transparent 1.2px 5px),#fff;filter:url(#pencil)}
 :root[data-theme="test"] .pred .cap i{top:3px;bottom:3px}
 :root[data-theme="test"] .pred .cap b{top:-3px;bottom:-3px;background:var(--red);opacity:1}
 :root[data-theme="test"] .fig .meter{height:12px;border-radius:0;overflow:visible;background:linear-gradient(#222,#222) 0 100%/100% 1.4px no-repeat}
 :root[data-theme="test"] .fig .meter i[style*="width:0%"]{display:none}
 @media (max-width:760px){
+  :root[data-theme="test"] h2.sec{white-space:nowrap}
+  :root[data-theme="test"] h2.sec .aside{white-space:normal;text-align:right}
+  :root[data-theme="test"] .chart text{font-size:19px}
   :root[data-theme="test"] .bars.wide .bar{padding-top:8px}
   :root[data-theme="test"] .bars.wide .bar .track{height:26px}
   :root[data-theme="test"] .bars.wide .bar .track i{top:4px;bottom:4px}
@@ -801,7 +830,7 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .week div.zero{border:0;background:none}
 :root[data-theme="test"] .week div:not(.zero)::after{content:attr(data-m);position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);color:#333;font:700 18px/1 "Caveat",cursive}
 :root[data-theme="test"] .week div.today::after{color:var(--red)}
-:root[data-theme="test"] .weeklab{position:relative;gap:10px;padding:0 22px 0 34px;margin-top:8px;font-family:"Noto Serif TC",Georgia,serif;font-size:12px;color:var(--ink)}
+:root[data-theme="test"] .weeklab{position:relative;gap:10px;padding:0 22px 0 34px;margin-top:8px;font-family:var(--font);font-size:12px;color:var(--ink)}
 :root[data-theme="test"] .weeklab::before{content:"（分）";position:absolute;left:30px;bottom:calc(100% + 162px)}
 :root[data-theme="test"] .weeklab::after{content:"O";position:absolute;left:8px;top:-4px;font-style:italic}
 :root[data-theme="test"] .weeklab span:last-child::after{content:"（日）";position:absolute;right:-14px;top:0}
@@ -813,10 +842,10 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   :root[data-theme="test"] .weeklab::before{left:22px}:root[data-theme="test"] .weeklab::after{left:3px}
   :root[data-theme="test"] .weeklab span:last-child::after{top:16px;right:-6px}
 }
-:root[data-theme="test"] .view::before{content:"英文學習紀錄　階段測驗卷";display:flex;justify-content:space-between;font:700 13px "Noto Serif TC",serif;letter-spacing:.2em;border-bottom:3px double var(--ink);padding-bottom:8px;margin-bottom:22px}
-:root[data-theme="test"] .view::after{content:"班級＿＿＿　座號＿＿＿　姓名＿＿＿＿＿＿";position:absolute;right:0;top:0;font:500 13px "Noto Serif TC",serif;letter-spacing:.08em;color:var(--ink-2)}
+:root[data-theme="test"] .view::before{content:"英文學習紀錄　階段測驗卷";display:flex;justify-content:space-between;font:700 13px var(--font);letter-spacing:.2em;border-bottom:3px double var(--ink);padding-bottom:8px;margin-bottom:22px}
+:root[data-theme="test"] .view::after{content:"班級＿＿＿　座號＿＿＿　姓名＿＿＿＿＿＿";position:absolute;right:0;top:0;font:500 13px var(--font);letter-spacing:.08em;color:var(--ink-2)}
 :root[data-theme="test"] .view{position:relative;counter-reset:q}
-:root[data-theme="test"] :is(.vhead h1,h2.sec,.panel h3,.brand,.dh-date){font-family:"Noto Serif TC",Georgia,serif}
+:root[data-theme="test"] :is(.vhead h1,h2.sec,.panel h3,.brand,.dh-date){font-family:var(--font)}
 :root[data-theme="test"] h2.sec{counter-increment:q}
 :root[data-theme="test"] h2.sec::before{content:counter(q,cjk-ideographic) "、";font-weight:900}
 :root[data-theme="test"] :is(.panel,.empty,.pred){border:1.5px solid var(--ink);border-radius:2px;box-shadow:none}
@@ -829,11 +858,11 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   background:linear-gradient(90deg,transparent 12px,#B9B6AE 12px 13px,transparent 13px),#fff;
   box-shadow:4px 4px 0 -1px #fff,4px 4px 0 0 #B9B6AE,8px 8px 0 -1px #fff,8px 8px 0 0 #CFCCC4;transition:transform .15s,box-shadow .15s}
 :root[data-theme="test"] .vcell:hover{background-color:#fff;transform:translate(-2px,-2px);box-shadow:6px 6px 0 -1px #fff,6px 6px 0 0 #B9B6AE,10px 10px 0 -1px #fff,10px 10px 0 0 #CFCCC4}
-:root[data-theme="test"] .vcell::before{content:"第 " counter(wq) " 題";position:absolute;top:10px;left:24px;right:12px;padding-bottom:5px;border-bottom:3px double var(--ink);font:700 12px "Noto Serif TC",serif;letter-spacing:.08em;color:var(--ink-2)}
-:root[data-theme="test"] .vcell b{font-family:"Noto Serif TC",Georgia,serif;font-weight:900}
+:root[data-theme="test"] .vcell::before{content:"第 " counter(wq) " 題";position:absolute;top:10px;left:24px;right:12px;padding-bottom:5px;border-bottom:3px double var(--ink);font:700 12px var(--font);letter-spacing:.08em;color:var(--ink-2)}
+:root[data-theme="test"] .vcell b{font-family:var(--font);font-weight:900}
 :root[data-theme="test"] .vcell .m{color:var(--red);border-bottom:1px solid var(--ink);padding-bottom:2px}
-:root[data-theme="test"] .vcell .m::before{content:"答：";color:var(--ink);font-family:"Noto Serif TC",serif}
-:root[data-theme="test"] .vcell .due{font-family:"Noto Serif TC",serif}
+:root[data-theme="test"] .vcell .m::before{content:"答：";color:var(--ink);font-family:var(--font)}
+:root[data-theme="test"] .vcell .due{font-family:var(--font)}
 :root[data-theme="test"] .vcell .due.now{color:var(--red)}
 @media (max-width:760px){
   :root[data-theme="test"] .vgrid,:root[data-theme="note"] .vgrid{gap:16px 12px;padding-right:6px}
@@ -880,12 +909,12 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .face{border:1px solid #9A9A94;border-radius:0;padding:72px 34px 34px 48px;
   background:linear-gradient(90deg,transparent 22px,#9A9A94 22px 23px,transparent 23px) 0 0/100% 100% no-repeat,#fff;
   box-shadow:5px 5px 0 -1px #fff,5px 5px 0 0 #B9B6AE,10px 10px 0 -1px #fff,10px 10px 0 0 #B9B6AE,14px 18px 20px -10px #0000004d}
-:root[data-theme="test"] .face::before{content:"第 " attr(data-q) " 題　請寫出下列單字的中文意思。";position:absolute;top:20px;left:48px;right:30px;padding-bottom:8px;border-bottom:3px double var(--ink);font:700 14px "Noto Serif TC",serif;letter-spacing:.06em;text-align:left;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-theme="test"] .face::before{content:"第 " attr(data-q) " 題　請寫出下列單字的中文意思。";position:absolute;top:20px;left:48px;right:30px;padding-bottom:8px;border-bottom:3px double var(--ink);font:700 14px var(--font);letter-spacing:.06em;text-align:left;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){:root[data-theme="test"] .face{padding-left:40px}:root[data-theme="test"] .face::before{left:38px;right:20px;font-size:calc(12px*var(--fs,1));letter-spacing:.02em}:root[data-theme="test"] .face.front::after{left:38px;right:20px}}
 :root[data-theme="test"] .face.back::before{content:"第 " attr(data-q) " 題　解答";color:var(--red)}
-:root[data-theme="test"] .face.front::after{content:"答：";position:absolute;left:48px;right:30px;bottom:52px;padding-bottom:4px;border-bottom:1.5px solid var(--ink);font:500 15px "Noto Serif TC",serif;text-align:left}
+:root[data-theme="test"] .face.front::after{content:"答：";position:absolute;left:48px;right:30px;bottom:52px;padding-bottom:4px;border-bottom:1.5px solid var(--ink);font:500 15px var(--font);text-align:left}
 :root[data-theme="test"] .face.back::after{content:"✓";position:absolute;top:6px;right:26px;font:700 58px "Caveat",cursive;color:var(--red);transform:rotate(8deg);pointer-events:none}
-:root[data-theme="test"] .face .w{font-family:"Noto Serif TC",Georgia,serif;font-weight:900}
+:root[data-theme="test"] .face .w{font-family:var(--font);font-weight:900}
 :root[data-theme="test"] .face.front .w{margin-top:-40px}
 :root[data-theme="test"] .face.back .m{color:var(--red);font-size:22px}
 :root[data-theme="test"] .face.back hr{border-top:1px dashed #9A9A94}
@@ -925,13 +954,13 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 
 /* 考試風: contents is the question list, numbers are answer-sheet bubbles */
 :root[data-theme="test"] .aside-card{border:1.5px solid var(--ink);border-radius:0;background:#fff;box-shadow:4px 4px 0 -1px #fff,4px 4px 0 0 #B9B6AE}
-:root[data-theme="test"] .aside-card h3{font:900 15px "Noto Serif TC",serif;letter-spacing:.12em;color:var(--ink);border-bottom:3px double var(--ink);padding-bottom:6px}
+:root[data-theme="test"] .aside-card h3{font:900 15px var(--font);letter-spacing:.12em;color:var(--ink);border-bottom:3px double var(--ink);padding-bottom:6px}
 :root[data-theme="test"] .toc-v h3::after{content:"（共 " attr(data-n) " 大題）";font-weight:500;font-size:calc(12px*var(--fs,1));letter-spacing:0;color:var(--ink-3)}
-:root[data-theme="test"] .toc-l a{border-radius:0;font-family:"Noto Serif TC",serif;align-items:center}
-:root[data-theme="test"] .toc-l a span{flex:none;display:inline-grid;place-items:center;width:30px;height:18px;border:1.4px solid #D0202E;border-radius:50%;font:700 11px "Noto Serif TC",serif;color:#D0202E;transition:background .15s,color .15s}
+:root[data-theme="test"] .toc-l a{border-radius:0;font-family:var(--font);align-items:center}
+:root[data-theme="test"] .toc-l a span{flex:none;display:inline-grid;place-items:center;width:30px;height:18px;border:1.4px solid #D0202E;border-radius:50%;font:700 11px var(--font);color:#D0202E;transition:background .15s,color .15s}
 :root[data-theme="test"] .toc-l a:hover{background:none}
 :root[data-theme="test"] .toc-l a:hover span{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111;color:#fff}
-:root[data-theme="test"] .keys kbd{border:1.5px solid var(--ink);border-radius:0;background:#fff;box-shadow:none;font-family:"Noto Serif TC",serif}
+:root[data-theme="test"] .keys kbd{border:1.5px solid var(--ink);border-radius:0;background:#fff;box-shadow:none;font-family:var(--font)}
 :root[data-theme="test"] .aside-dl .btn{border-radius:0;border:1.5px solid var(--ink)}
 /* ---------- 番茄鐘與待辦 ---------- */
 .focusgrid{display:grid;gap:44px;max-width:620px;margin:0 auto}
@@ -1038,7 +1067,7 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .tm{--tmc:var(--red);padding-top:16px}
 :root[data-theme="test"] .tm[data-mode="pomo"][data-phase="break"]{--tmc:#1E7A4C}
 :root[data-theme="test"] .tm[data-mode="down"],:root[data-theme="test"] .tm[data-mode="up"]{--tmc:var(--ink)}
-:root[data-theme="test"] .tm::before{content:"考　試　時　間";justify-self:stretch;text-align:center;font:900 14px "Noto Serif TC",serif;letter-spacing:.3em;padding-bottom:8px;border-bottom:3px double var(--ink)}
+:root[data-theme="test"] .tm::before{content:"考　試　時　間";justify-self:stretch;text-align:center;font:900 14px var(--font);letter-spacing:.3em;padding-bottom:8px;border-bottom:3px double var(--ink)}
 :root[data-theme="test"] .tm-track{stroke:var(--ink);stroke-width:10;stroke-dasharray:1.2 8.22}
 :root[data-theme="test"] .tm-arc{stroke-width:4;stroke-linecap:butt}
 /* the time is marked like a score: big red pen digits, tilted like a teacher marking */
@@ -1046,19 +1075,19 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .tm-face .tm-time[data-long="true"]{font-size:26cqi}
 :root[data-theme="test"] .tm-sub{color:#B3424A;font-weight:700}
 :root[data-theme="test"] .tm-track{stroke:#9A9A94}
-:root[data-theme="test"] .tm-phase{font:700 13px "Noto Serif TC",serif;letter-spacing:.2em}
+:root[data-theme="test"] .tm-phase{font:700 13px var(--font);letter-spacing:.2em}
 :root[data-theme="test"] .tm-modes{border-color:var(--ink);border-radius:0}
 :root[data-theme="test"] .tm-modes>button{gap:7px}
 :root[data-theme="test"] .tm-modes>button::before{content:"";flex:none;width:16px;height:10px;border:1.4px solid #D0202E;border-radius:50%}
 :root[data-theme="test"] .tm-modes>button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
 :root[data-theme="test"] .tm-modes>button[aria-pressed="true"]::before{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
 :root[data-theme="test"] .todo-l{border-top:3px double var(--ink)}
-:root[data-theme="test"] .todo-l li:not(.todo-empty)::before{content:counter(td) ".";flex:none;width:22px;margin-top:1px;font:700 15px "Noto Serif TC",serif;text-align:right}
+:root[data-theme="test"] .todo-l li:not(.todo-empty)::before{content:counter(td) ".";flex:none;width:22px;margin-top:1px;font:700 15px var(--font);text-align:right}
 :root[data-theme="test"] .todo-c{width:28px}
 :root[data-theme="test"] .todo-c .box{width:28px;height:17px;margin-top:3px;border:1.4px solid #D0202E;border-radius:50%}
 :root[data-theme="test"] .todo-c input:checked+.box{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
 :root[data-theme="test"] .todo-c input:checked+.box::after{display:none}
-:root[data-theme="test"] .todo-t{font-family:"Noto Serif TC",serif}
+:root[data-theme="test"] .todo-t{font-family:var(--font)}
 :root[data-theme="test"] .todo-l li.done .todo-t{text-decoration:none;color:var(--ink-2)}
 :root[data-theme="test"] .todo-l li.done .todo-t::after{content:" ✓";font:700 24px/0 "Caveat",cursive;color:var(--red)}
 @media (max-width:760px){
@@ -1140,10 +1169,10 @@ body.sheetmode main{margin:0 auto;max-width:1120px}
 }
 /* 考試風: the real thing — red ellipse bubbles, filled in with pencil */
 :root[data-theme="test"] .sheet{border:1.5px solid var(--ink);border-radius:0}
-:root[data-theme="test"] .sheet-sec h2{border-radius:0;font-family:"Noto Serif TC",serif}
-:root[data-theme="test"] .sheet-part h3{font-family:"Noto Serif TC",serif;border-bottom:3px double var(--ink)}
-:root[data-theme="test"] .sq-n{font-family:"Noto Serif TC",serif}
-:root[data-theme="test"] .bub{width:30px;height:18px;border:1.3px solid #D0202E;color:#D0202E;background:#fff;font:700 10px/1 "Noto Serif TC",serif}
+:root[data-theme="test"] .sheet-sec h2{border-radius:0;font-family:var(--font)}
+:root[data-theme="test"] .sheet-part h3{font-family:var(--font);border-bottom:3px double var(--ink)}
+:root[data-theme="test"] .sq-n{font-family:var(--font)}
+:root[data-theme="test"] .bub{width:30px;height:18px;border:1.3px solid #D0202E;color:#D0202E;background:#fff;font:700 10px/1 var(--font)}
 :root[data-theme="test"] .bub.on{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111;color:transparent}
 :root[data-theme="test"] .sq.ok .bub.on,:root[data-theme="test"] .sq.bad .bub.on{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111}
 :root[data-theme="test"] .sq.bad .sq-n::after{content:"✗";margin-left:2px;font:700 15px "Caveat",cursive;color:var(--red)}
@@ -1964,13 +1993,16 @@ function trendChart(){
   const x = d => pl + (W-pl-pr) * (1 - diffDays(t,d)/63);
   const y = v => pt + (H-pt-pb) * (1 - v/495);
   const line = (k,c) => { const seg = pts.filter(q=>q.p[k]).map(q=>`${x(q.d).toFixed(1)},${y(q.p[k].mid).toFixed(1)}`); if(!seg.length) return ""; return `<polyline pathLength="1" points="${seg.join(" ")}" fill="none" stroke="${c}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>` + pts.filter(q=>q.p[k]).map(q=>`<circle cx="${x(q.d)}" cy="${y(q.p[k].mid)}" r="3" fill="${c}"><title>${fmtShort(q.d)} ${k==="L"?"聽力":"閱讀"}估計 ${round5(q.p[k].mid)}</title></circle>`).join(""); };
-  const band = (k,c) => { const ps = pts.filter(q=>q.p[k]); if(ps.length<2) return ""; return `<polygon points="${ps.map(q=>`${x(q.d)},${y(q.p[k].hi)}`).join(" ")} ${ps.slice().reverse().map(q=>`${x(q.d)},${y(q.p[k].lo)}`).join(" ")}" fill="${c}" opacity=".1"/>`; };
-  const grid = [0,100,200,300,400,495].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--rule-soft)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("");
+  const band = (k,c) => { const ps = pts.filter(q=>q.p[k]); if(ps.length<2) return ""; return `<polygon points="${ps.map(q=>`${x(q.d)},${y(q.p[k].hi)}`).join(" ")} ${ps.slice().reverse().map(q=>`${x(q.d)},${y(q.p[k].lo)}`).join(" ")}" fill="${c}" opacity=".1" class="band${k}"/>`; };
+  const grid = [0,100,200,300,400,495].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" class="gl" style="stroke:var(--rule-soft)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("");
   const tgt = (+goalOf("多益").target||850)/2;
+  /* squared paper, arrowed axes and hatching: only the 考試風 theme shows these */
+  const cw = (W-pl-pr)/36, y0 = y(0), grid2 = Array.from({length:37},(_,i)=>`M${(pl+i*cw).toFixed(1)} ${pt}V${y0}`).join("") + Array.from({length:10},(_,i)=>`M${pl} ${y(i*50).toFixed(1)}H${W-pr}`).join("");
+  const axes = `<g class="axes" aria-hidden="true"><defs>${[["L","#2F6FDB",45],["R","#DD5A3E",-45]].map(([k,c,a])=>`<pattern id="hatch${k}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M0 0V5" stroke="${c}" stroke-width="1"/></pattern>`).join("")}</defs><path class="sq" d="${grid2}"/><path class="ax" d="M${pl} ${y0}V2M${pl-4} 8L${pl} 2L${pl+4} 8M${pl} ${y0}H${W}M${W-6} ${y0-4}L${W} ${y0}L${W-6} ${y0+4}"/><text x="${pl+8}" y="9">（分）</text></g>`;
   const xl = weeks.filter((_,i)=>i%2===1).map(d=>`<text x="${x(d)}" y="${H-6}" text-anchor="middle">${fmtShort(d)}</text>`).join("");
   const md = mocks.flatMap(r=>[r.lScore?`<rect x="${x(r.date)-4}" y="${y(r.lScore)-4}" width="8" height="8" style="fill:var(--paper)" stroke="var(--p1)" stroke-width="2"><title>${fmtShort(r.date)} 模考聽力 ${r.lScore}</title></rect>`:"", r.rScore?`<rect x="${x(r.date)-4}" y="${y(r.rScore)-4}" width="8" height="8" style="fill:var(--paper)" stroke="var(--p6)" stroke-width="2"><title>${fmtShort(r.date)} 模考閱讀 ${r.rScore}</title></rect>`:""]).join("");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="聽力與閱讀每週估計分數走勢">${grid}<line x1="${pl}" x2="${W-pr}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--ink)" stroke-dasharray="5 5" opacity=".5"/><text x="${W-pr}" y="${y(tgt)-6}" text-anchor="end">目標每科 ${tgt}</text>${band("L","#2F6FDB")}${band("R","#DD5A3E")}${line("L","#2F6FDB")}${line("R","#DD5A3E")}${md}${xl}</svg>
-  <div class="legend"><span><i style="--c:var(--p1)"></i>聽力估計</span><span><i style="--c:var(--p6)"></i>閱讀估計</span><span><i style="--c:transparent;border:2px solid var(--ink-3);width:9px;height:9px;border-radius:1px"></i>模考實際分數</span><span>淡色帶為估計區間</span></div>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="聽力與閱讀每週估計分數走勢">${axes}${grid}<line class="tgt" x1="${pl}" x2="${W-pr}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--ink)" stroke-dasharray="5 5" opacity=".5"/><text class="tgt-t" x="${pl+8}" y="${y(tgt)-6}">目標每科 ${tgt}</text>${band("L","#2F6FDB")}${band("R","#DD5A3E")}${line("L","#2F6FDB")}${line("R","#DD5A3E")}${md}${xl}</svg>
+  <div class="legend"><span><i style="--c:var(--p1)"></i>聽力估計</span><span><i style="--c:var(--p6)"></i>閱讀估計</span><span><i style="--c:transparent;border:2px solid var(--ink-3);width:9px;height:9px;border-radius:1px"></i>模考實際分數</span><span>色帶為估計區間</span></div>`;
 }
 
 /* ---- review ---- */
