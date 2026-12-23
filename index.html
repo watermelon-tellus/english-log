@@ -540,7 +540,20 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 }
 :root[data-theme="journal"] body{background:var(--page)}
 :root[data-theme="journal"] .spine{background:radial-gradient(circle,var(--page) 5px,#B8503D 5.5px 6.5px,transparent 7px) right -4px top 14px/20px 36px repeat-y,var(--spine)}
-:root[data-theme="journal"] .nav a[aria-current="page"]{background:var(--paper);color:var(--ink)}
+:root[data-theme="journal"] .spine::before{content:"";position:absolute;inset:9px 20px 9px 8px;border:1.5px dashed #FFFFFF59;border-radius:8px;pointer-events:none}
+:root[data-theme="journal"] .spine>*{position:relative}
+:root[data-theme="journal"] .spine{padding:24px 20px 22px 18px}
+:root[data-theme="journal"] .spine .brand{gap:12px;margin:0 8px 22px 2px;padding:14px 10px;background:var(--paper);color:var(--ink);border-radius:3px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--dash),0 2px 5px -2px #00000059;font-size:18px;letter-spacing:0;white-space:nowrap}
+:root[data-theme="journal"] .spine .brand-mark{width:22px;height:26px;border:1px solid var(--dash)}
+:root[data-theme="journal"] .nav a{border-radius:5px 0 0 5px;transition:background .18s var(--ease),transform .18s var(--ease)}
+:root[data-theme="journal"] .nav a:hover{background:#FFFFFF1F}
+:root[data-theme="journal"] .nav a:not([aria-current]):hover{transform:translateX(3px)}
+:root[data-theme="journal"] .nav a[aria-current="page"]{margin-right:-20px;background:linear-gradient(90deg,var(--hl) 6px,var(--page) 6px);color:var(--ink);padding-left:16px}
+:root[data-theme="journal"] .nav a[aria-current="page"] .i{color:#C4524B}
+:root[data-theme="journal"] .nav a[aria-current="page"] .count{margin-right:20px}
+:root[data-theme="journal"] .nav a .count{background:var(--hl);color:var(--ink)}
+:root[data-theme="journal"] .sync-pill{width:calc(100% - 8px);background:var(--paper);color:var(--ink-2);border-radius:3px}
+:root[data-theme="journal"] .sync-pill:hover{background:var(--tint)}
 :root[data-theme="journal"] .brand-mark{transform:rotate(-6deg)}
 /* one strip of tape, only on the page's main card */
 :root[data-theme="journal"] :is(.figs,.pred){position:relative}
@@ -577,14 +590,14 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="journal"] .tabchip{border-radius:10px 10px 2px 2px}
 :root[data-theme="journal"] .goalchip{border-style:dashed}
 /* 練習紀錄: a daily log, the date written in the margin */
-:root[data-theme="journal"] .day{display:grid;grid-template-columns:112px minmax(0,1fr);border-top:1.5px solid var(--ink)}
+:root[data-theme="journal"] .day{display:grid;grid-template-columns:136px minmax(0,1fr);border-top:1.5px solid var(--ink)}
 :root[data-theme="journal"] .day+.day{margin-top:16px}
 :root[data-theme="journal"] .day>.rec{grid-column:2}
 :root[data-theme="journal"] .day>.rec:last-child{border-bottom:0}
 :root[data-theme="journal"] .dayhead{grid-row:1/span 60;align-self:start;position:sticky;top:12px;flex-direction:column;align-items:flex-start;gap:0;padding:10px 0 12px 4px;border:0;font-weight:400;color:var(--ink-2)}
 :root[data-theme="journal"] .dayhead::before{content:attr(data-d);font:700 52px/1 "Caveat",cursive;color:#C4524B}
 :root[data-theme="journal"] .dayhead::after{content:attr(data-m);order:1;font-size:calc(13px*var(--fs,1))}
-:root[data-theme="journal"] .dayhead .daymin{order:2;margin:0;font-size:calc(13px*var(--fs,1))}
+:root[data-theme="journal"] .dayhead .daymin{order:2;margin:2px 0 0;padding-bottom:1px;border-bottom:2px solid #C4524B;white-space:nowrap;font-size:calc(13px*var(--fs,1))}
 :root[data-theme="journal"] .dh-full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :root[data-theme="journal"] .rec>summary{grid-template-columns:84px minmax(0,1fr) auto auto;padding:12px 8px;border-radius:0}
 :root[data-theme="journal"] .rec .tabchip{display:block;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:5px 6px}
@@ -734,6 +747,47 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
   --r:2px; --r-sm:2px;
 }
 :root[data-theme="test"] main{background:repeating-linear-gradient(to bottom,#141414 0 5px,transparent 5px 24px) left 10px top 0/9px 100% no-repeat,var(--paper);box-shadow:0 0 0 1px #C9C6BD,6px 8px 0 #C9C6BD;margin:18px 0;max-width:1160px}
+/* sidebar = the answer card: red print, one bubble per page, the open one filled in pencil */
+@media (min-width:761px){
+  :root[data-theme="test"] .spine{counter-reset:nav;margin:18px 0 18px 16px;top:18px;height:calc(100dvh - 36px);padding:16px 14px 14px;background:#fff;color:var(--ink);border:1.5px solid var(--red);box-shadow:4px 5px 0 #C9C6BD}
+  :root[data-theme="test"] .spine .brand{flex-wrap:wrap;gap:4px 10px;padding:0 0 12px;margin-bottom:6px;color:var(--ink);border-bottom:4px double var(--red);white-space:nowrap;font-size:17px}
+  :root[data-theme="test"] .spine .brand::before{content:"答　案　卡";flex:0 0 100%;margin-bottom:8px;padding:3px 0;background:var(--red);color:#fff;font-size:13px;line-height:1.6;text-align:center}
+  :root[data-theme="test"] .spine .brand-mark{display:none}
+  :root[data-theme="test"] .nav{gap:0}
+  :root[data-theme="test"] .nav a{counter-increment:nav;gap:12px;padding:11px 4px;border-radius:0;border-bottom:1px solid #EFB9BE;color:var(--ink);font-family:"Noto Serif TC",Georgia,serif;font-weight:600}
+  :root[data-theme="test"] .nav a .i{display:none}
+  :root[data-theme="test"] .nav a::before{content:counter(nav);flex:none;display:grid;place-items:center;width:32px;height:19px;border:1.4px solid var(--red);border-radius:50%;color:var(--red);font-size:11px;line-height:1;transition:background .18s,color .18s,border-color .18s}
+  :root[data-theme="test"] .nav a:hover{background:none;color:var(--ink)}
+  :root[data-theme="test"] .nav a:hover::before{background:#D5D5D2;border-color:#8A8A86;color:#555}
+  :root[data-theme="test"] .nav a[aria-current="page"]{background:none;color:var(--ink);font-weight:900}
+  :root[data-theme="test"] .nav a[aria-current="page"]::before{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111;color:transparent}
+  :root[data-theme="test"] .nav a .count{background:none;padding:0 2px;color:var(--red);font:700 21px/1 "Caveat",cursive}
+  :root[data-theme="test"] .spine-foot::before{content:"限用 2B 鉛筆作答，修正時請擦拭乾淨。";padding:8px 2px 0;border-top:1px solid var(--red);color:var(--red);font:500 12px/1.6 "Noto Serif TC",serif}
+  :root[data-theme="test"] .sync-pill{border:1px solid var(--dash);border-radius:0;background:#fff;color:var(--ink-2)}
+  :root[data-theme="test"] .sync-pill:hover{background:var(--tint)}
+}
+@media (min-width:761px) and (max-height:740px){:root[data-theme="test"] .nav a{padding:6px 4px}:root[data-theme="test"] .spine-foot::before{content:none}}
+/* the 14-day chart is a graph drawn in pencil on squared paper */
+:root[data-theme="test"] .week{position:relative;height:176px;gap:10px;padding:30px 22px 0 34px;border:0;background:linear-gradient(#DCE4EA 1px,transparent 1px) 0 100%/14px 14px,linear-gradient(90deg,#DCE4EA 1px,transparent 1px) 0 100%/14px 14px}
+:root[data-theme="test"] .week::before{content:"";position:absolute;left:16px;top:2px;bottom:-1px;width:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10'%3E%3Cpath d='M1.500 9L6.500 1l5 8' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") top/13px 10px no-repeat,linear-gradient(#222,#222) center/1.6px 100% no-repeat}
+:root[data-theme="test"] .week::after{content:"";position:absolute;left:22px;right:0;bottom:-7px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M1 1.500l8 5-8 5' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") right/10px 13px no-repeat,linear-gradient(#222,#222) center/100% 1.6px no-repeat}
+:root[data-theme="test"] .week div{border:1.7px solid #333;border-bottom:0;border-radius:0;background:repeating-linear-gradient(-48deg,#6B6B6B 0 1px,transparent 1px 6px),#fff;filter:url(#pencil)}
+:root[data-theme="test"] .week div.today{border-color:var(--red);background:repeating-linear-gradient(-48deg,var(--red) 0 1.2px,transparent 1.2px 5px),#fff}
+:root[data-theme="test"] .week div.zero{border:0;background:none}
+:root[data-theme="test"] .week div:not(.zero)::after{content:attr(data-m);position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);color:#333;font:700 18px/1 "Caveat",cursive}
+:root[data-theme="test"] .week div.today::after{color:var(--red)}
+:root[data-theme="test"] .weeklab{position:relative;gap:10px;padding:0 22px 0 34px;margin-top:8px;font-family:"Noto Serif TC",Georgia,serif;font-size:12px;color:var(--ink)}
+:root[data-theme="test"] .weeklab::before{content:"（分）";position:absolute;left:30px;bottom:calc(100% + 162px)}
+:root[data-theme="test"] .weeklab::after{content:"O";position:absolute;left:8px;top:-4px;font-style:italic}
+:root[data-theme="test"] .weeklab span:last-child::after{content:"（日）";position:absolute;right:-14px;top:0}
+@media (max-width:760px){
+  :root[data-theme="test"] .week{gap:4px;padding:30px 14px 0 26px}
+  :root[data-theme="test"] .week::before{left:9px}:root[data-theme="test"] .week::after{left:15px}
+  :root[data-theme="test"] .week div:not(.zero)::after{font-size:15px}
+  :root[data-theme="test"] .weeklab{gap:4px;padding:0 14px 0 26px}
+  :root[data-theme="test"] .weeklab::before{left:22px}:root[data-theme="test"] .weeklab::after{left:3px}
+  :root[data-theme="test"] .weeklab span:last-child::after{top:16px;right:-6px}
+}
 :root[data-theme="test"] .view::before{content:"英文學習紀錄　階段測驗卷";display:flex;justify-content:space-between;font:700 13px "Noto Serif TC",serif;letter-spacing:.2em;border-bottom:3px double var(--ink);padding-bottom:8px;margin-bottom:22px}
 :root[data-theme="test"] .view::after{content:"班級＿＿＿　座號＿＿＿　姓名＿＿＿＿＿＿";position:absolute;right:0;top:0;font:500 13px "Noto Serif TC",serif;letter-spacing:.08em;color:var(--ink-2)}
 :root[data-theme="test"] .view{position:relative;counter-reset:q}
@@ -1195,6 +1249,7 @@ body.sheetmode main{margin:0 auto;max-width:1120px}
   <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></symbol>
 </svg>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>
 <div class="app">
   <nav class="spine" aria-label="主要導覽">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><i style="top:4px;background:var(--p2)"></i><i style="top:13px;background:var(--p5)"></i><i style="top:21px;background:var(--p6)"></i></span>英文學習紀錄</div>
@@ -1755,7 +1810,7 @@ function vToday(){
 function minutesByDay(n=14){ const t=today(); const arr=[]; for(let i=n-1;i>=0;i--){ const d=addDays(t,-i); arr.push([d, RV().filter(r=>r.date===d).reduce((a,r)=>a+(+r.min||0),0)]); } return arr; }
 function weekBars(){
   const arr = minutesByDay(14); const max = Math.max(30, ...arr.map(a=>a[1])); const t=today();
-  return `<div class="week" role="img" aria-label="近 14 天每日練習分鐘">${arr.map(([d,m])=>`<div class="${d===t?"today":""} ${m?"":"zero"}" style="height:${m?Math.max(4,m/max*100):2}%" title="${fmtShort(d)}：${m} 分鐘"></div>`).join("")}</div><div class="weeklab">${arr.map(([d,m],i)=>`<span>${i%2===1||arr.length<10?`${parseD(d).getDate()}`:""}</span>`).join("")}</div>`;
+  return `<div class="week" role="img" aria-label="近 14 天每日練習分鐘">${arr.map(([d,m])=>`<div class="${d===t?"today":""} ${m?"":"zero"}" data-m="${m}" style="height:${m?Math.max(4,m/max*100):2}%" title="${fmtShort(d)}：${m} 分鐘"></div>`).join("")}</div><div class="weeklab">${arr.map(([d,m],i)=>`<span>${i%2===1||arr.length<10?`${parseD(d).getDate()}`:""}</span>`).join("")}</div>`;
 }
 
 function vRecords(){
