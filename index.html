@@ -280,7 +280,7 @@ dialog::backdrop{background:#0F172A66;backdrop-filter:blur(2px)}
 .scale div{display:flex;justify-content:space-between}
 .chart{width:100%;height:auto;display:block;overflow:visible}
 .wkstrip{display:none}
-.chart .axes,.chart .rng,.chart .last,.lg-rng{display:none}
+.chart .axes,.chart .rng,.chart .last,.chart .tags,.lg-rng,.lv{display:none}
 .chart text{font-family:var(--font);font-size:calc(11px*var(--fs,1));fill:var(--ink-3)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:calc(13px*var(--fs,1));color:var(--ink-2);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
@@ -1321,6 +1321,172 @@ kbd{font:600 11px/1 var(--font);padding:4px 6px;border:1px solid var(--rule);bor
 :root[data-theme="test"] .toc-l a:hover span{background:radial-gradient(circle at 40% 40%,#4A4A4A,#111 70%);border-color:#111;color:#fff}
 :root[data-theme="test"] .keys kbd{border:1.5px solid var(--ink);border-radius:0;background:#fff;box-shadow:none;font-family:var(--font)}
 :root[data-theme="test"] .aside-dl .btn{border-radius:0;border:1.5px solid var(--ink)}
+/* ---------- 分數走勢與使用說明：預設、紙本、深色、手帳風 ---------- */
+:root:not([data-theme="note"],[data-theme="test"]) .chart .serL polyline{stroke:var(--p1)}
+:root:not([data-theme="note"],[data-theme="test"]) .chart .serR polyline{stroke:var(--p6)}
+:root:not([data-theme="note"],[data-theme="test"]) .chart .serL circle{fill:var(--p1)}
+:root:not([data-theme="note"],[data-theme="test"]) .chart .serR circle{fill:var(--p6)}
+:root:not([data-theme="note"],[data-theme="test"]) .chart .bandL{fill:var(--p1)}
+:root:not([data-theme="note"],[data-theme="test"]) .chart .bandR{fill:var(--p6)}
+:root:not([data-theme="note"],[data-theme="test"]) .chart{width:89%}
+:root:not([data-theme="note"],[data-theme="test"]) .chart .tags{display:inline}
+:root:not([data-theme="note"],[data-theme="test"]) .chart .tag text{font-size:13px;font-weight:700}
+:root:not([data-theme="note"],[data-theme="test"]) .chart .tag .tg-v{font-size:16px}
+:root:not([data-theme="note"],[data-theme="test"]) .help{counter-reset:hs}
+:root:not([data-theme="note"],[data-theme="test"]) .help-sec{counter-increment:hs;margin:0}
+/* 預設: a file card. The latest scores are index tabs on its edge, guide sections are tabbed cards */
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .chartbox{padding:22px 18px 14px 18px;background:var(--paper);border:1px solid var(--rule);border-radius:12px}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .chart polyline{stroke-width:2.8}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .chart circle{r:4px;stroke:var(--paper);stroke-width:1.5}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .chart polygon{opacity:.14}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .chart .tag rect{rx:5px}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .chart .tL rect{fill:var(--p1)}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .chart .tR rect{fill:#C2472D}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .chart .tag text{fill:#fff}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help{display:grid;gap:60px;padding-top:26px}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help-sec{--c:var(--p1);scroll-margin-top:52px;position:relative;padding:22px 26px 24px;background:var(--paper);border:1px solid var(--rule);border-radius:0 12px 12px 12px}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) :is(.help-sec,.toc-l a):nth-child(7n+2){--c:#0F7A70}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) :is(.help-sec,.toc-l a):nth-child(7n+3){--c:var(--p3)}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) :is(.help-sec,.toc-l a):nth-child(7n+4){--c:var(--p4)}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) :is(.help-sec,.toc-l a):nth-child(7n+5){--c:#96660A}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) :is(.help-sec,.toc-l a):nth-child(7n+6){--c:#C2472D}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) :is(.help-sec,.toc-l a):nth-child(7n){--c:var(--p7)}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help-sec::before{content:counter(hs,decimal-leading-zero);position:absolute;left:-1px;bottom:100%;min-width:64px;padding:3px 14px;border-radius:8px 8px 0 0;background:var(--c);color:#fff;font-weight:700;font-size:14px;text-align:center}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help-sec h2.sec{font-size:20px;margin-bottom:8px}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help ul{list-style:none;padding:0;gap:0}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help ul li{padding:11px 0;border-top:1px solid var(--rule-soft)}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help ul li:first-child{border-top:0}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help ol{padding-left:24px;gap:10px}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help ol li::marker{color:var(--c);font-weight:700}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .toc-l a{--c:var(--p1);align-items:center}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .toc-l a span{padding:1px 7px;border-radius:4px;background:var(--c);color:#fff}
+:root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .aside-card h3{font-size:16px;letter-spacing:0;color:var(--ink)}
+/* 紙本: a printed book. The chart is a captioned figure, the guide has chapters and a contents page */
+:root[data-theme="paper"] .chartbox,:root[data-theme="paper"] .chartbox+.legend{--p1:#2F4F73;--p6:#A4472B}
+:root[data-theme="paper"] .chartbox{padding:20px 0 0 4px;border-top:2px solid var(--ink)}
+:root[data-theme="paper"] .chartbox::after{content:"圖　聽力與閱讀每週估計分數";display:block;margin:12px 0 0 -4px;padding:9px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font:700 15px "Noto Serif TC",Georgia,serif;text-align:center}
+:root[data-theme="paper"] .chart .gl{stroke:var(--dash)!important;stroke-dasharray:1 4}
+:root[data-theme="paper"] .chart polygon{display:none}
+:root[data-theme="paper"] .chart .rng{display:inline;fill:none;stroke-width:1.1;opacity:.6}
+:root[data-theme="paper"] .chart .serL{transform:translateX(-3px)}
+:root[data-theme="paper"] .chart .serR{transform:translateX(3px)}
+:root[data-theme="paper"] .chart .serL .rng{stroke:var(--p1)}
+:root[data-theme="paper"] .chart .serR .rng{stroke:var(--p6)}
+:root[data-theme="paper"] .chart polyline{stroke-width:1.8}
+:root[data-theme="paper"] .chart .serR polyline{stroke-dasharray:.014 .009;stroke-linecap:butt}
+:root[data-theme="paper"] .chart circle{r:3.6px}
+:root[data-theme="paper"] .chart .serR circle{fill:var(--paper);stroke:var(--p6);stroke-width:1.8}
+:root[data-theme="paper"] .chart text{font-family:Georgia,"Noto Serif TC",serif;fill:var(--ink-2)}
+:root[data-theme="paper"] .chart .tag rect{display:none}
+:root[data-theme="paper"] .chart .tL text{fill:var(--p1)}
+:root[data-theme="paper"] .chart .tR text{fill:var(--p6)}
+:root[data-theme="paper"] .chart .tag text:first-of-type{transform:translateX(-6px)}
+:root[data-theme="paper"] .chart .tag .tg-v{font-size:19px}
+:root[data-theme="paper"] .chartbox+.legend{justify-content:center}
+:root[data-theme="paper"] .legend span:nth-child(2) i[style*="--p6"]{width:16px;background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 6px)}
+:root[data-theme="paper"] .lg-band{display:none}
+:root[data-theme="paper"] .lg-rng{display:inline}
+:root[data-theme="paper"] .help{display:grid;gap:60px}
+:root[data-theme="paper"] .help-sec h2.sec{display:block;margin-bottom:20px;padding-bottom:14px;border-bottom:3px double var(--dash);font:900 26px/1.4 "Noto Serif TC",Georgia,serif;text-align:center}
+:root[data-theme="paper"] .help-sec h2.sec::before{content:"第" counter(hs,cjk-ideographic) "章";display:block;margin-bottom:2px;color:#8A4B2A;font-size:15px;font-weight:700}
+:root[data-theme="paper"] .help :is(ul,ol){gap:12px;line-height:1.85}
+:root[data-theme="paper"] .help ul{list-style:"—　";padding-left:32px}
+:root[data-theme="paper"] .help ul li::marker{color:var(--dash)}
+:root[data-theme="paper"] .help b{font-family:"Noto Serif TC",Georgia,serif}
+:root[data-theme="paper"] #h0 ol{counter-reset:st;list-style:none;padding:0;gap:0}
+:root[data-theme="paper"] #h0 li{counter-increment:st;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:baseline;padding:10px 0;border-bottom:1px dotted var(--dash)}
+:root[data-theme="paper"] #h0 li::before{content:counter(st);font:900 30px/1 Georgia,"Noto Serif TC",serif;color:#8A4B2A}
+:root[data-theme="paper"] .aside-card{padding:14px 2px 18px;background:none;border:0;border-top:2px solid var(--ink);border-radius:0}
+:root[data-theme="paper"] .aside-card h3{font:700 18px "Noto Serif TC",Georgia,serif;letter-spacing:0;color:var(--ink)}
+:root[data-theme="paper"] .toc-l{display:grid;grid-template:none;grid-auto-flow:row}
+:root[data-theme="paper"] .toc-l a{margin:0;padding:5px 0;border-radius:0}
+:root[data-theme="paper"] .toc-l a::after{content:"";order:1;flex:1;border-bottom:1.5px dotted var(--dash)}
+:root[data-theme="paper"] .toc-l a span{order:2;font:700 15px Georgia,serif;color:var(--ink-2)}
+:root[data-theme="paper"] .toc-l a:hover{background:none;color:#8A4B2A}
+:root[data-theme="paper"] .toc a{border-radius:0;border-width:0 0 1px;background:none;padding:4px 2px;margin-right:10px}
+/* 深色: a night instrument panel. Lit readouts on a sunk plate, the guide as a two-column manual */
+:root[data-theme="dark"] .chartbox{padding:24px 16px 14px 16px;background:#100F0D;border:1px solid var(--rule);border-radius:8px}
+:root[data-theme="dark"] .chart .gl{stroke:#2A2824!important}
+:root[data-theme="dark"] .chart polyline{stroke-width:2.8}
+:root[data-theme="dark"] .chart polygon{opacity:.2}
+:root[data-theme="dark"] .chart circle{r:3px}
+:root[data-theme="dark"] .chart :is(.serL,.serR) circle:last-of-type{r:5.5px;fill:#100F0D;stroke:var(--p1);stroke-width:3}
+:root[data-theme="dark"] .chart .serR circle:last-of-type{stroke:var(--p6)}
+:root[data-theme="dark"] .chart .tgt{stroke:var(--p5)!important;opacity:.8}
+:root[data-theme="dark"] .chart .tgt-t{fill:var(--p5)}
+:root[data-theme="dark"] .chart .tag rect{display:none}
+:root[data-theme="dark"] .chart .tag text{fill:var(--ink-2)}
+:root[data-theme="dark"] .chart .tag .tg-v{font-size:25px;transform:translateY(3px)}
+:root[data-theme="dark"] .chart .tL .tg-v{fill:var(--p1)}
+:root[data-theme="dark"] .chart .tR .tg-v{fill:var(--p6)}
+:root[data-theme="dark"] .help{max-width:none}
+:root[data-theme="dark"] .help-sec{display:grid;grid-template-columns:148px minmax(0,1fr);gap:0 28px;padding:28px 0;border-top:1px solid var(--rule)}
+:root[data-theme="dark"] .help-sec:first-child{padding-top:20px}
+:root[data-theme="dark"] .help-sec h2.sec{display:block;margin:0;font-size:18px;line-height:1.4}
+:root[data-theme="dark"] .help-sec h2.sec::before{content:counter(hs,decimal-leading-zero);display:block;margin-bottom:6px;color:var(--p5);font-size:30px;font-weight:500;line-height:1}
+:root[data-theme="dark"] .help :is(ul,ol){padding:0;gap:0;list-style:none}
+:root[data-theme="dark"] .help li{padding:0 0 14px}
+:root[data-theme="dark"] .help li:last-child{padding-bottom:0}
+:root[data-theme="dark"] .help li+li{padding-top:14px;border-top:1px solid var(--rule-soft)}
+:root[data-theme="dark"] #h0 ol{counter-reset:st}
+:root[data-theme="dark"] #h0 li{counter-increment:st;display:grid;grid-template-columns:26px minmax(0,1fr)}
+:root[data-theme="dark"] #h0 li::before{content:counter(st);color:var(--p5);font-weight:700}
+:root[data-theme="dark"] .aside-card{background:#100F0D;border-radius:8px}
+:root[data-theme="dark"] .aside-card h3{font-size:15px;letter-spacing:0;color:var(--ink)}
+:root[data-theme="dark"] .toc-l a span{color:var(--p5);font-size:13px}
+/* 手帳風: a graph taped into the page, coloured by hand. The guide is a set of handwritten notes */
+:root[data-theme="journal"] .chartbox,:root[data-theme="journal"] .chartbox+.legend{--p1:#3E7F78;--p6:#CF5A48}
+:root[data-theme="journal"] .chartbox{position:relative;margin-top:20px;padding:34px 18px 12px 12px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 12px 20px -18px var(--shadow)}
+:root[data-theme="journal"] .chartbox::before,:root[data-theme="journal"] .chartbox::after{content:"";position:absolute;top:-12px;width:96px;height:24px;background:repeating-linear-gradient(-45deg,#F3D27A 0 7px,#F9E5AF 7px 14px)}
+:root[data-theme="journal"] .chartbox::before{left:28px;transform:rotate(-3deg)}
+:root[data-theme="journal"] .chartbox::after{right:28px;transform:rotate(2deg);background:repeating-linear-gradient(90deg,#A9C6B1 0 6px,#CADCCF 6px 12px)}
+:root[data-theme="journal"] .chart .gl{stroke:var(--dash)!important;stroke-dasharray:1 6;stroke-linecap:round}
+:root[data-theme="journal"] .chart polygon{opacity:.24;filter:url(#pencil)}
+:root[data-theme="journal"] .chart polyline{stroke-width:3.2}
+:root[data-theme="journal"] .chart circle{r:4.5px;stroke:var(--paper);stroke-width:2}
+:root[data-theme="journal"] .chart text{font:700 16px "Caveat","LXGW WenKai TC",cursive;fill:var(--ink-2)}
+:root[data-theme="journal"] .chart .tgt{stroke:#B98A14!important;opacity:1;stroke-width:1.6;stroke-dasharray:7 6}
+:root[data-theme="journal"] .chart .tgt-t{fill:#8A6408}
+:root[data-theme="journal"] .chart .tag rect{display:none}
+:root[data-theme="journal"] .chart .tag text{font-size:18px;transform:translateX(-6px)}
+:root[data-theme="journal"] .chart .tag .tg-v{font-size:27px}
+:root[data-theme="journal"] .chart .tL text{fill:#2F6963}
+:root[data-theme="journal"] .chart .tR text{fill:#B94A3B}
+:root[data-theme="journal"] .legend i{height:6px;border-radius:4px 2px 5px 2px}
+:root[data-theme="journal"] .help{display:grid;gap:44px}
+:root[data-theme="journal"] .help-aside .keys kbd{border:1.5px solid var(--dash);border-radius:6px;background:#FFF3C9;box-shadow:none}
+:root[data-theme="journal"] .help-aside .aside-dl .btn{border:1.5px dashed var(--dash)}
+:root[data-theme="journal"] .help-aside .toc-l a span{border-width:1.5px;border-color:var(--dash)}
+:root[data-theme="journal"] .help-sec h2.sec{align-items:center;gap:14px;margin-bottom:16px;padding-bottom:4px;border-bottom:1.5px dashed var(--dash);font-size:calc(20px*var(--fs,1))}
+:root[data-theme="journal"] .help-sec h2.sec::before{content:counter(hs);flex:none;min-width:46px;padding:2px 12px 0;background:var(--wt,var(--tape1));color:var(--ink);font:700 28px/1.15 "Caveat",cursive;text-align:center;transform:rotate(-4deg);clip-path:polygon(0 0,100% 0,95% 17%,100% 33%,95% 50%,100% 67%,95% 83%,100% 100%,0 100%,5% 83%,0 67%,5% 50%,0 33%,5% 17%)}
+:root[data-theme="journal"] .help-sec:nth-child(3n+2){--wt:var(--tape2)}
+:root[data-theme="journal"] .help-sec:nth-child(3n){--wt:var(--tape3)}
+:root[data-theme="journal"] .help ul{list-style:none;padding-left:4px;gap:14px}
+:root[data-theme="journal"] .help ul li{position:relative;padding-left:26px}
+:root[data-theme="journal"] .help ul li::before{content:"";position:absolute;left:2px;top:.55em;width:11px;height:11px;border-radius:52% 48% 55% 45%/50% 56% 44% 50%;background:var(--wt,var(--tape1))}
+:root[data-theme="journal"] .help ul li>b:first-child{background:linear-gradient(transparent 62%,var(--hl) 62% 94%,transparent 94%)}
+:root[data-theme="journal"] #h0 ol{counter-reset:st;list-style:none;padding:20px 24px;gap:12px;background:#FFF3C9;box-shadow:0 14px 18px -16px var(--shadow);transform:rotate(-.5deg)}
+:root[data-theme="journal"] #h0 li{counter-increment:st;display:grid;grid-template-columns:32px minmax(0,1fr);align-items:baseline}
+:root[data-theme="journal"] #h0 li::before{content:counter(st);color:#C4524B;font:700 28px/1 "Caveat",cursive}
+@media (max-width:760px){
+  :root:not([data-theme="note"],[data-theme="test"]) .chart text{font-size:21px}
+  :root:not([data-theme="note"],[data-theme="test"]) .chart .tags{display:none}
+  :root:not([data-theme="note"],[data-theme="test"]) .lv{display:inline;color:var(--ink);font-size:1.2em}
+  :root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .chartbox{padding:14px 10px 10px 8px}
+  :root[data-theme="paper"] .chartbox{padding:14px 4px 0 0}
+  :root[data-theme="paper"] .chartbox::after{margin-right:-4px}
+  :root:not([data-theme="note"],[data-theme="test"]) .chart{width:100%}
+  :root[data-theme="dark"] .chartbox{padding:16px 10px 10px 8px}
+  :root[data-theme="journal"] .chartbox{padding:26px 8px 10px 6px}
+  :root[data-theme="journal"] .chart text{font-size:26px}
+  :root:not([data-theme="note"],[data-theme="test"],[data-theme="journal"],[data-theme="paper"],[data-theme="dark"]) .help-sec{padding:18px 16px;scroll-margin-top:104px}
+  :root[data-theme="dark"] .help-sec{grid-template-columns:minmax(0,1fr);gap:14px}
+  :root[data-theme="dark"] .help-sec h2.sec{display:flex;align-items:baseline;gap:12px}
+  :root[data-theme="dark"] .help-sec h2.sec::before{margin:0;font-size:24px}
+  :root[data-theme="paper"] .help{gap:46px}
+  :root[data-theme="paper"] .help ul{padding-left:28px}
+  :root[data-theme="journal"] #h0 ol{padding:16px 14px}
+}
 /* ---------- 番茄鐘與待辦 ---------- */
 .focusgrid{display:grid;gap:44px;max-width:620px;margin:0 auto}
 .tm{--tmc:var(--toeic);display:grid;justify-items:center;gap:18px;padding:22px 22px 26px}
@@ -2370,8 +2536,13 @@ function trendChart(){
   const md = mocks.flatMap(r=>[r.lScore?`<rect x="${x(r.date)-4}" y="${y(r.lScore)-4}" width="8" height="8" style="fill:var(--paper)" stroke="var(--p1)" stroke-width="2"><title>${fmtShort(r.date)} 模考聽力 ${r.lScore}</title></rect>`:"", r.rScore?`<rect x="${x(r.date)-4}" y="${y(r.rScore)-4}" width="8" height="8" style="fill:var(--paper)" stroke="var(--p6)" stroke-width="2"><title>${fmtShort(r.date)} 模考閱讀 ${r.rScore}</title></rect>`:""]).join("");
   /* handwritten latest scores, 筆記風 only: the higher one sits above its point, the lower one below */
   const li = pts.at(-1).p, last = (k,n,c) => { if(!li[k]) return ""; const o = li[k==="L"?"R":"L"], up = !o || li[k].mid>o.mid || (li[k].mid===o.mid && k==="L"); return `<text class="last" x="${W-pr+8}" y="${(y(li[k].mid)+(up?-13:25)).toFixed(1)}" text-anchor="end" style="fill:${c}">${n} ${round5(li[k].mid)}</text>`; };
-  return `<div class="chartbox"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="聽力與閱讀每週估計分數走勢">${axes}${grid}<line class="tgt" x1="${pl}" x2="${W-pr}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--ink)" stroke-dasharray="5 5" opacity=".5"/><text class="tgt-t" x="${pl+8}" y="${y(tgt)-6}">目標每科 ${tgt}</text>${band("L","#2F6FDB")}${band("R","#DD5A3E")}<g class="serL">${range("L")}${line("L","#2F6FDB")}</g><g class="serR">${range("R")}${line("R","#DD5A3E")}</g>${md}${xl}${last("L","聽力","#2747A8")}${last("R","閱讀","#C8324B")}</svg></div>
-  <div class="legend"><span><i style="--c:var(--p1)"></i>聽力估計</span><span><i style="--c:var(--p6)"></i>閱讀估計</span><span><i style="--c:transparent;border:2px solid var(--ink-3);width:9px;height:9px;border-radius:1px"></i>模考實際分數</span><span class="lg-band">色帶為估計區間</span><span class="lg-rng">上下短線之間為估計區間</span></div>`;
+  /* latest scores beside the last points, kept 30 units apart so they never overlap (預設, 紙本, 深色) */
+  const tg = [["L","聽力"],["R","閱讀"]].filter(([k])=>li[k]).map(([k,n])=>({k,n,v:round5(li[k].mid),y:y(li[k].mid)})).sort((a,b)=>a.y-b.y);
+  if(tg[1] && tg[1].y-tg[0].y<30){ const m=(tg[0].y+tg[1].y)/2; tg[0].y=m-15; tg[1].y=m+15; }
+  const tags = `<g class="tags" aria-hidden="true">${tg.map(o=>`<g class="tag t${o.k}" transform="translate(${W-pr+12} ${o.y.toFixed(1)})"><rect y="-13" width="84" height="26"/><text x="10" y="5">${o.n}</text><text class="tg-v" x="42" y="6">${o.v}</text></g>`).join("")}</g>`;
+  const lv = k => li[k] ? ` <b class="lv">${round5(li[k].mid)}</b>` : "";
+  return `<div class="chartbox"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="聽力與閱讀每週估計分數走勢">${axes}${grid}<line class="tgt" x1="${pl}" x2="${W-pr}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--ink)" stroke-dasharray="5 5" opacity=".5"/><text class="tgt-t" x="${pl+8}" y="${y(tgt)-6}">目標每科 ${tgt}</text>${band("L","#2F6FDB")}${band("R","#DD5A3E")}<g class="serL">${range("L")}${line("L","#2F6FDB")}</g><g class="serR">${range("R")}${line("R","#DD5A3E")}</g>${md}${xl}${last("L","聽力","#2747A8")}${last("R","閱讀","#C8324B")}${tags}</svg></div>
+  <div class="legend"><span><i style="--c:var(--p1)"></i>聽力估計${lv("L")}</span><span><i style="--c:var(--p6)"></i>閱讀估計${lv("R")}</span><span><i style="--c:transparent;border:2px solid var(--ink-3);width:9px;height:9px;border-radius:1px"></i>模考實際分數</span><span class="lg-band">色帶為估計區間</span><span class="lg-rng">上下短線之間為估計區間</span></div>`;
 }
 
 /* ---- review ---- */
